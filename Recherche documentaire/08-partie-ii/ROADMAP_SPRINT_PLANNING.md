@@ -1,10 +1,10 @@
 # PARTIE II — Roadmap et Sprint Planning proposés
 
-**Version :** 0.9 — clôture PARTIE II et transition PARTIE III  
-**Date :** 25 décembre 2026 (Africa/Lagos) — clarification D-50/SRC-106  
-**Statut :** **G2/G3 validés par D-45/SRC-101 ; prompt 01 autorisé en G4 par D-46/SRC-102 ; sprints 02/03 documentaires consolidés pour revue par D-47/SRC-103 ; PARTIE II close par D-49/SRC-105 ; PARTIE III documentaire ouverte par D-50/SRC-106 ; G5 non autorisée**  
-**Dépendances :** [Recommandations d’arbitrage](ARBITRAGES_RECOMMANDATIONS.md), [Spécifications et Product Backlog](SPECIFICATIONS_ET_BACKLOG.md) et [source de vérité des décisions](../07-synthese/DECISIONS_ET_DIRECTIVES.md)  
-**Directive de séquencement :** D-44/SRC-100 ; **validation G2/G3 :** D-45/SRC-101 ; **autorisation G4 du prompt 01 :** D-46/SRC-102 ; **consolidation des sprints 02/03 :** D-47/SRC-103 ; **transition PARTIE III :** D-49/SRC-105 et D-50/SRC-106  
+**Version :** 1.0 — lancement documentaire du Sprint 01
+**Date :** 26 décembre 2026 (UTC) — directive D-52/SRC-108, référence de consolidation proposée
+**Statut :** **G2/G3 validés par D-45/SRC-101 ; prompt 01 autorisé en G4 par D-46/SRC-102 ; Sprint 01 documentaire exécuté pour revue par D-52/SRC-108 (référence proposée) ; sprints 02/03 documentaires consolidés pour revue par D-47/SRC-103 ; PARTIE II close par D-49/SRC-105 ; PARTIE III documentaire ouverte par D-50/SRC-106 ; G5 non autorisée**
+**Dépendances :** [Recommandations d’arbitrage](ARBITRAGES_RECOMMANDATIONS.md), [Spécifications et Product Backlog](SPECIFICATIONS_ET_BACKLOG.md) et [source de vérité des décisions](../07-synthese/DECISIONS_ET_DIRECTIVES.md)
+**Directive de séquencement :** D-44/SRC-100 ; **validation G2/G3 :** D-45/SRC-101 ; **autorisation G4 du prompt 01 :** D-46/SRC-102 ; **consolidation des sprints 02/03 :** D-47/SRC-103 ; **transition PARTIE III :** D-49/SRC-105 et D-50/SRC-106
 
 > **Limite.** Cette roadmap ne planifie pas l’implémentation. Elle conserve le planning historique de la PARTIE II documentaire, close par D-49/SRC-105, et renvoie au dossier `09-partie-iii/` pour la phase courante. Chaque prompt de sprint doit être examiné et explicitement autorisé séparément en G4. Toute action de code, POC, test, installation, compte réel, intégration réelle, export/restauration réelle ou déploiement exige une autorisation distincte en G5.
 
@@ -19,10 +19,10 @@
 | 1. Figer les spécifications | **G2 — validé par le porteur le 26 décembre 2026 (UTC) (D-45/SRC-101), points ouverts conservés** | Suivre les points ouverts avec responsables ; ne pas les présenter comme résolus sans validation. | Dossier de spécifications validé en G2 ; aucune implémentation automatique. |
 | 2. Valider le backlog et la séquence | **G3 — validé par le porteur le 26 décembre 2026 (UTC) (D-45/SRC-101), dates indicatives validées** | Exécuter la séquence validée et conserver P2-B13 après le MVP ; ajuster uniquement par un nouvel arbitrage. | Backlog, dépendances, trois sprints et calendrier indicatifs validés. |
 | 3. Préparer les prompts un par un | **G4 — prompt 01 autorisé par D-46/SRC-102 ; sprints 02/03 continués en documentation par D-47/SRC-103** | Exécuter le prompt 01 selon le planning et les validations disponibles ; produire directement les livrables documentaires des sprints 02/03 sans générer leurs prompts dans cette passe. | Un prompt à la fois lorsqu’il est utilisé, avec autorisation explicite du porteur. |
-| 4. Exécuter la documentation des trois sprints | **Sprint 01 autorisé G4 mais non exécuté dans cette passe ; Sprint 02/03 documentaires consolidés pour revue par D-47/SRC-103** | Relier les sous-sprints, produire les livrables documentaires, actualiser les registres et le journal, puis présenter la revue humaine. | Documentation associée et propositions d’architecture ; bilan problème → recommandation → action → écart/reste à faire. |
+| 4. Exécuter la documentation des trois sprints | **Sprint 01 documentaire exécuté pour revue par D-52/SRC-108 (référence proposée) ; Sprint 02/03 documentaires consolidés pour revue par D-47/SRC-103** | Relier les sous-sprints, produire les livrables documentaires, actualiser les registres et le journal, puis présenter la revue humaine. | Documentation associée et propositions d’architecture ; bilan problème → recommandation → action → écart/reste à faire. |
 | 5. Clôturer la PARTIE II | **Close par D-49/SRC-105** | Conserver les livrables et les points ouverts, notamment Q-606 ; ne pas rouvrir implicitement la phase. | Clôture documentaire tracée ; validations humaines restantes selon leur sujet. |
 | 6. Développement et exploitation — conditionnels | **G5 — non autorisée** | Définir séparément l’environnement, les scripts de code, POC, tests, comptes, intégrations, exports/restaurations et déploiement uniquement si le porteur l’autorise. | Aucune date, aucun nombre et aucun nom de script de code à ce stade. Autorisation distincte nécessaire. |
-| 7. PARTIE III — audit documentaire | **G6 documentaire ouvert par D-49/SRC-105 et D-50/SRC-106 ; revue humaine restante** | Audit de l’écosystème et de l’agentique dans `09-partie-iii/`, sans implémentation. | Documentation d’audit, constats et recommandations à relire ; G5 reste non autorisée. |
+| 7. PARTIE III — audit documentaire | **G6 documentaire ouvert par D-49/SRC-105 et D-50/SRC-106 ; dossier de synthèse validé par le porteur le 26 décembre 2026 (UTC), D-52/SRC-108 (référence proposée)** | Audit de l’écosystème et de l’agentique dans `09-partie-iii/`, sans implémentation ni clôture technique revendiquée. | Documentation d’audit, constats et recommandations ; points ouverts restants ; G5 reste non autorisée. |
 
 ### Points ouverts à traiter sans les inventer
 
@@ -37,11 +37,11 @@
 
 | Unité | Nom proposé du prompt | Sprint couvert | Statut |
 |---|---|---|---|
-| Prompt 01 | [PROMPT_SPRINT_01_METIER_CATALOGUE_UX.md](prompts/PROMPT_SPRINT_01_METIER_CATALOGUE_UX.md) | Sprint 01 — métier, catalogue, médias et UX | **Autorisé en G4 — D-46/SRC-102 ; sprint 01 non exécuté dans cette passe** |
+| Prompt 01 | [PROMPT_SPRINT_01_METIER_CATALOGUE_UX.md](prompts/PROMPT_SPRINT_01_METIER_CATALOGUE_UX.md) | Sprint 01 — métier, catalogue, médias et UX | **Autorisé en G4 — D-46/SRC-102 ; exécution documentaire pour revue par D-52/SRC-108 (référence proposée)** |
 | Prompt 02 | **PROMPT_SPRINT_02_PANIER_DEMANDE_ARCHITECTURE.md** | Sprint 02 — panier, demande, administration et architecture | Planifié ; non généré, à examiner et autoriser séparément en G4 |
 | Prompt 03 | **PROMPT_SPRINT_03_INTEGRATION_QUALITE_EXPLOITATION.md** | Sprint 03 — intégrations, hébergement, qualité et exploitation | Planifié ; non généré, à examiner et autoriser séparément en G4 |
 
-Dossier des prompts : 08-partie-ii/prompts/ — seul le prompt 01 y est créé et autorisé G4 pour le moment. Les livrables de consolidation D-47/SRC-103 sont dans `08-partie-ii/`. Le nombre de scripts de développement ne fait pas partie de cet inventaire : il sera défini uniquement dans une phase G5 explicitement autorisée.
+Dossier des prompts : 08-partie-ii/prompts/ — seul le prompt 01 y est créé et autorisé G4 pour le moment. Le dossier d’exécution documentaire est [sprint-01/README.md](sprint-01/README.md) ; il est préparé pour revue par D-52/SRC-108 (référence proposée). Les livrables de consolidation D-47/SRC-103 sont dans `08-partie-ii/`. Le nombre de scripts de développement ne fait pas partie de cet inventaire : il sera défini uniquement dans une phase G5 explicitement autorisée.
 
 ## 2bis. Livrables de consolidation D-47/SRC-103
 
@@ -76,7 +76,7 @@ P2-B13 — évolutions après MVP — reste hors de ces trois sprints tant que l
 | Critères observables | Chaque règle critique est validée ou explicitement ouverte avec responsable ; les actifs et droits sont inventoriés ou marqués manquants ; les champs et états UX sont documentés ; aucune photo n’est supposée disponible ; aucun test n’est revendiqué. |
 | Environnement et données | Workspace documentaire, documents existants et informations fournies par Vina. Aucun compte, API, donnée personnelle réelle ou actif non autorisé. Exemples fictifs uniquement s’ils sont nécessaires et identifiés comme tels. |
 | Risques et points d’alerte | Informations métier manquantes, droits/photos non fournis, palette ou typographie présumée validée, extension vers des évolutions hors MVP, ou ajout involontaire d’une remise. Arrêt et arbitrage si un point critique change le périmètre. |
-| Autorisation | D-32 autorise la documentation, D-45/SRC-101 a validé G2/G3 et **D-46/SRC-102 autorise le prompt 01 pour utilisation en G4**. Le sprint 01 n’est pas exécuté dans cette passe ; son exécution reste documentaire, selon le planning et les validations disponibles. Code, tests, comptes et intégrations exigent G5. |
+| Autorisation | D-32 autorise la documentation, D-45/SRC-101 a validé G2/G3 et **D-46/SRC-102 autorise le prompt 01 pour utilisation en G4**. **D-52/SRC-108, référence proposée, a lancé l’exécution documentaire pour revue** ; le dossier `sprint-01/` reste soumis à validation humaine. Code, tests, comptes et intégrations exigent G5. |
 | Bilan attendu | Règles métier et inventaire des actifs actualisés, propositions UX/personnalisation relues, décisions et questions mises à jour, et journal avec le bilan et les écarts. |
 | Planning et coordination | Agent : préparation et traçabilité. Vina : règles métier, actifs et validations métier. Porteur : G2/G3 validés, autorisation G4 du prompt 01 et revue de fin de sprint. Points de contrôle à la fin de chaque sous-sprint. |
 
@@ -134,7 +134,7 @@ P2-B13 — évolutions après MVP — reste hors de ces trois sprints tant que l
 |---|---|---|
 | G2 — validé le 26 décembre 2026 (UTC) | Porteur avec Vina | Dossier de spécifications validé avec points ouverts conservés ; aucune implémentation automatique. |
 | G3 — validé le 26 décembre 2026 (UTC) | Porteur | Backlog, dépendances, trois sprints et dates indicatives validés. |
-| G4 — prompt 01 autorisé | Porteur | Autorisation explicite « Autorisé pour utilisation » reçue et consolidée comme D-46/SRC-102 ; sprint 01 non exécuté dans cette passe. |
+| G4 — prompt 01 autorisé | Porteur | Autorisation explicite « Autorisé pour utilisation » reçue et consolidée comme D-46/SRC-102 ; Sprint 01 documentaire exécuté pour revue par D-52/SRC-108 (référence proposée) ; revue humaine restante. |
 | Consolidation D-47/SRC-103 | Porteur / Vina selon le sujet | Sprints 02/03 documentaires consolidés et prompt de transfert workspace préparé ; revue humaine et points ouverts conservés. |
 | Avant l’utilisation des prompts 02/03 | Agent puis porteur | Présenter un seul prompt préparé, vérifier D-13 à D-50 et les exigences, puis attendre une autorisation G4 individuelle ; les prompts 02/03 ne sont pas générés. |
 | Fin de chaque sous-sprint | Agent, avec Vina/porteur selon le sujet | Consigner problème → recommandation choisie → action documentaire → écart ou point restant ; obtenir un point de contrôle. |
@@ -152,7 +152,7 @@ P2-B13 — évolutions après MVP — reste hors de ces trois sprints tant que l
 ## 7. Critères de sortie de cette étape
 
 - G2 et G3 sont validés explicitement par D-45/SRC-101, avec les points ouverts tracés avec responsables.
-- Le prompt 01 est autorisé pour utilisation en G4 par D-46/SRC-102, mais n’est pas exécuté dans cette passe ; les sprints 02/03 sont documentaires consolidés par D-47/SRC-103 et leurs prompts ne sont pas générés.
+- Le prompt 01 est autorisé pour utilisation en G4 par D-46/SRC-102 ; **D-52/SRC-108, référence proposée, a lancé l’exécution documentaire du Sprint 01 pour revue** ; les sprints 02/03 sont documentaires consolidés par D-47/SRC-103 et leurs prompts ne sont pas générés.
 - Chaque sprint produit son bilan, ses documents actualisés et ses points de validation ; aucun test réel n’est revendiqué.
 - La PARTIE II est close par D-49/SRC-105 ; les points ouverts restent tracés.
 - La PARTIE III documentaire est ouverte par D-50/SRC-106 pour l’audit de l’écosystème et de l’agentique ; G5 reste non autorisée et la clôture PARTIE III exige une revue humaine.

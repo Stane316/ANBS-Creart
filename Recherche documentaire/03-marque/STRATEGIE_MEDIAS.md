@@ -1,10 +1,11 @@
 # Stratégie médias et photographique — ANBS’ Créart
 
-**Version :** 0.4 — directives SRC-95/SRC-97 — réconciliation PARTIE II  
-**Date :** 25 décembre 2026  
-**Phase :** 3 — direction photo, narration, optimisation et droits  
-**Statut :** propositions de travail ; originaux à conserver et droits/consentements photos/vidéos à inventorier ; aucun audit réel  
+**Version :** 0.5 — manifeste Sprint 01 à relire
+**Date :** 26 décembre 2026 (UTC)
+**Phase :** 3 — direction photo, narration, optimisation et droits ; actualisation Sprint 01
+**Statut :** propositions de travail ; manifeste partiel préparé ; originaux à conserver et droits/consentements photos/vidéos à inventorier ; aucun audit réel
 **Dépendance :** inventaire des actifs et transmission des vraies photos par Vina
+**Manifeste détaillé :** [01_2_MANIFESTE_MEDIAS.md](../08-partie-ii/sprint-01/01_2_MANIFESTE_MEDIAS.md)
 
 > **Limite centrale.** Le blueprint indique que de nombreuses photos existent, mais aucun fichier photo ANBS’ Créart n’était accessible avant cette phase. Les trois moodboards génératifs de [TERRITOIRES_CREATIFS.md](TERRITOIRES_CREATIFS.md) ne sont pas des photos de création et ne doivent pas alimenter le catalogue. Aucun droit photographique n’a été vérifié.
 

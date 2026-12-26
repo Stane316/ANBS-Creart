@@ -1,10 +1,11 @@
 # Parcours utilisateurs — ANBS’ Créart
 
-**Version :** 0.6 — directives SRC-95/SRC-97 — réconciliation PARTIE II  
-**Date :** 25 décembre 2026  
-**Phase :** 4 — architecture de l’information et UX  
-**Statut :** scénarios actualisés avec SRC-95 ; tests après spécification/implémentation, aucun test réalisé  
+**Version :** 0.7 — Sprint 01 documentaire à relire
+**Date :** 26 décembre 2026 (UTC)
+**Phase :** 4 — architecture de l’information et UX ; actualisation Sprint 01
+**Statut :** scénarios actualisés avec SRC-95 ; Sprint 01 documentaire préparé pour revue ; tests après spécification/implémentation, aucun test réalisé
 **Objectif :** relier les parcours critiques de bout en bout sans présumer la technologie
+**Livrable Sprint 01 :** [01_3_PERSONNALISATION_UX.md](../08-partie-ii/sprint-01/01_3_PERSONNALISATION_UX.md)
 
 > **Limite.** Les profils et parcours sont à confronter à Vina. Les principes panier serveur (D-15/D-34), récapitulatif stable et repli click-to-chat (D-42), formulaire minimal et administration sont actés ; les règles de prix, disponibilité, champs et statuts restent à spécifier. Aucun test utilisateur ou test sur appareil n’a été réalisé.
 

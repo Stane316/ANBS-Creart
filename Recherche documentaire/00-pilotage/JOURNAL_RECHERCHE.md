@@ -1,7 +1,7 @@
 # Journal de recherche — ANBS’ Créart
 
-**Version :** 2.2 — directive de transfert ANBS  
-**Phase en cours :** PARTIE III documentaire ouverte par D-50/SRC-106 ; prompt de transfert integral ANBS préparé pour relecture par D-51/SRC-107 ; G5 non autorisée, aucune implémentation, test ou déploiement exécuté
+**Version :** 2.3 — lancement documentaire du Sprint 01
+**Phase en cours :** PARTIE III documentaire ouverte par D-50/SRC-106 ; prompt de transfert integral ANBS préparé pour relecture par D-51/SRC-107 ; **Sprint 01 documentaire exécuté pour revue par D-52/SRC-108 (référence proposée)** ; G5 non autorisée, aucune implémentation, test ou déploiement exécuté
 
 ## 25 décembre 2026
 
@@ -257,7 +257,7 @@ Contrôle rejoué après la validation des bilans fournis : **52 fichiers (49 Ma
 
 ### Prochaine action
 
-**Prochaine action :** la PARTIE II est close par D-49/SRC-105 et la PARTIE III documentaire est ouverte par D-50/SRC-106 pour l’audit de l’écosystème et de l’agentique. Le dossier `09-partie-iii/` contient le plan, l’audit initial et le bilan à relire. Le prompt Sprint 01 reste autorisé en G4 mais non exécuté dans cette passe ; les prompts 02/03 ne sont pas générés. G2, G3 et les dates indicatives sont validés par D-45/SRC-101, avec les points ouverts conservés. Q-606 reste ouvert. G5 reste non autorisée : toute implémentation, tout test réel, tout compte ou intégration exige une autorisation distincte.
+**Prochaine action — historique avant la passe Sprint 01 :** à la consolidation D-51, la PARTIE II était close par D-49/SRC-105 et la PARTIE III documentaire était ouverte par D-50/SRC-106 pour l’audit de l’écosystème et de l’agentique. Le dossier `09-partie-iii/` contenait le plan, l’audit initial et le bilan à relire. Le prompt Sprint 01 était autorisé en G4 mais non exécuté ; les prompts 02/03 n’étaient pas générés. Cette formulation est conservée comme historique : **D-52/SRC-108, référence proposée, a ensuite lancé l’exécution documentaire du Sprint 01 pour revue**, comme consigné dans la section ci-dessous. Q-606 reste ouvert. G5 reste non autorisée.
 
 ### Contrôle documentaire
 
@@ -288,3 +288,29 @@ Ce contrôle ne vaut pas validation humaine de l’audit, clôture de la PARTIE 
 - Le livrable `08-partie-ii/PROMPT_TRANSFERT_INTEGRAL_NOUVELLE_CONVERSATION.md` est créé pour relecture, non exécuté.
 - L’inventaire en lecture seule ne trouve aucun dépôt Git actif, aucun code/configuration projet et aucune URL de dépôt GitHub du projet ANBS. Les URL GitHub relevées concernent des sources de polices.
 - G5 reste non autorisée ; Q-606 et les points ouverts restent conservés.
+
+### Sprint 01 — exécution documentaire et revue — 26 décembre 2026 (UTC)
+
+- Le porteur a validé le dossier PARTIE III, confirmé le transfert documentaire puis demandé explicitement de passer au périmètre du Sprint 01. Cette directive est consolidée comme **D-52/SRC-108, référence proposée**, sans présenter les livrables comme validés.
+- Le prompt v0.2 `08-partie-ii/prompts/PROMPT_SPRINT_01_METIER_CATALOGUE_UX.md` est appliqué uniquement en documentation/architecture de l’information. Les éléments traités sont P2-B01, P2-B02, P2-B03, P2-B05, P2-B09 et P2-B10 ; P2-B13 est exclu.
+- Création du dossier `08-partie-ii/sprint-01/` avec `README.md`, `01_1_REGLES_METIER.md`, `01_2_CATALOGUE.md`, `01_2_MANIFESTE_MEDIAS.md`, `01_3_PERSONNALISATION_UX.md` et `BILAN_SPRINT_01.md`.
+- Les cadres D-13, D-18 à D-21, D-24 à D-26, D-35 à D-40, D-43 à D-46 sont appliqués sans les rouvrir. Les règles métier manquantes, les catégories, les prix, les suppléments, les variantes, les quantités, l’annulation, la capacité, les champs exacts, le consentement et les droits restent ouverts avec responsables proposés.
+- Le manifeste identifie le blueprint racine et les trois moodboards génératifs ; aucune photo produit, vidéo, logo, original de création, droit ou consentement réel n’est disponible. Les moodboards ne sont pas utilisés comme actifs produit.
+- Le suivi financier est documenté comme un registre manuel léger hors site, sans paiement en ligne ni logiciel comptable complet. Le formulaire reste minimal, avec photo facultative et sélecteur simple de lots ou aucun choix.
+- Les états UX, le responsive et l’accessibilité sont documentés comme cibles WCAG 2.2 AA à évaluer plus tard ; aucun test ou audit n’est revendiqué.
+
+**Bilan problème → recommandation choisie → action documentaire → écart/reste à faire :**
+
+| Problème | Recommandation choisie | Action documentaire | Écart ou point restant |
+|---|---|---|---|
+| Statuts obsolètes « Sprint 01 non exécuté » | Traçabilité D-52/SRC-108 proposée et distinction entre exécution documentaire et validation | Registres, navigation et dossier Sprint 01 actualisés | Revue et confirmation du porteur |
+| Règles métier incomplètes | Conserver les cadres, ouvrir chaque valeur manquante avec responsable | 01.1 et registre des questions/risques | Validation Vina de R-01 à R-11 |
+| Aucun média produit ni droit | Inventaire limité aux fichiers présents et manifeste des manquants | 01.2 manifeste et inventaire actualisé | Originaux, associations, auteurs, licences et consentements à fournir |
+| Formulaire et lots incertains | Proposition minimale, photo facultative, choix simple ou aucun lot | 01.3 et parcours documentés | Champs, consentement et lots réels à valider |
+| Suivi financier et UX non tranchés | Registre manuel externe et critères UX comme cibles futures | 01.1 et 01.3 | Rubriques, conservation, tests et autorisations futures |
+
+**Non réalisé :** aucun code, script applicatif, POC, schéma SQL, compte, configuration, environnement technique, test applicatif, intégration WhatsApp, export, restauration, déploiement, `ARCHITECTURE_CIBLE.md`, validation métier, audit WCAG ou conformité. G5 reste non autorisée.
+
+### Prochaine action après le Sprint 01
+
+Le dossier `08-partie-ii/sprint-01/BILAN_SPRINT_01.md` est présenté pour revue du porteur. La prochaine action est une revue humaine des règles, du manifeste, du formulaire, du suivi financier et des critères UX. Aucun prompt 02/03 n’est autorisé par cette passe, aucune action G5 n’est demandée et Q-606 reste ouvert.

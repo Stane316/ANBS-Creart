@@ -2,9 +2,9 @@
 
 > **Note de transition PARTIE II (25 décembre 2026) :** les formulations antérieures ci-dessous sont conservées comme historique à SRC-96/SRC-97. Les statuts courants sont : PARTIE II documentaire autorisée (D-32/SRC-98) ; panier serveur confirmé (D-34) ; Bénin, français uniquement et franc CFA confirmés (D-37) ; Q-606 reste ouvert pour le fournisseur final ; Q-607/Q-608 sont encadrés par D-42/D-43. Les spécifications, le backlog et la roadmap restent à valider ; aucune implémentation.
 
-**Version :** 1.8 — consolidation SRC-95/SRC-97 — réconciliation PARTIE II  
-**Date :** 25 décembre 2026  
-**Statut :** base de cadrage historique consolidée avec D-13 à D-31/SRC-95/SRC-97 ; PARTIE I validée ; transition PARTIE II documentaire autorisée par D-32/SRC-98 ; aucune architecture implémentée  
+**Version :** 1.8 — consolidation SRC-95/SRC-97 — réconciliation PARTIE II
+**Date :** 25 décembre 2026
+**Statut :** base de cadrage historique consolidée avec D-13 à D-31/SRC-95/SRC-97 ; PARTIE I validée ; transition PARTIE II documentaire autorisée par D-32/SRC-98 ; aucune architecture implémentée
 **Nature :** audit documentaire et de cadrage de phase 1 ; les sources techniques de phase 2 sont dans `../02-commande/ETUDE_WHATSAPP.md` et le registre des sources ; les propositions de phase 3 sont dans `../03-marque/` ; les propositions UX de phase 4 sont dans `../04-ux/` ; les propositions techniques de phase 5 sont dans `../05-architecture/` ; les exigences de phase 6 sont dans `../06-qualite/` et `../07-synthese/`
 
 > **Note de consolidation du 25 décembre 2026 :** D-09 à D-12 restent des autorisations/validations historiques et limitées. Les directives SRC-95 actent D-13 à D-26 et confirment la phase 6 documentaire terminée. SRC-97 ajoute D-27 à D-31 : Supabase + PostgreSQL, React + TypeScript + Tailwind CSS/CSS, Cloud API, exclusion de Shopify/WordPress et benchmark Netlify/Vercel/Cloudflare. Le panier reste serveur (D-15), le paiement en ligne est exclu (D-14), T2 est préféré (D-19) et les documents Digital Experience sont mis de côté (D-20). À cette date, la directive impose l’arrêt après PARTIE I ; SRC-98 autorise ensuite la PARTIE II documentaire. `ARCHITECTURE_CIBLE.md` reste absent sans validation humaine explicite. Aucun code, test ou déploiement n’a été réalisé.
@@ -16,7 +16,7 @@
 
 | Source | État | Utilisation dans cet audit |
 |---|---|---|
-| [BLUEPRINT_ANBS_CREART.md](../uploads/BLUEPRINT_ANBS_CREART.md), version 0.1, 25 décembre 2026 | Fichier transmis et intégralement lu dans `/home/user/uploads/` | Cadrage produit, métier, UX, architecture conceptuelle, MVP et questions ouvertes |
+| [BLUEPRINT_ANBS_CREART.md](../../BLUEPRINT_ANBS_CREART.md), version 0.1, 25 décembre 2026 | Fichier transmis et intégralement lu ; chemin effectif vérifié à la racine du workspace, l’ancien chemin `/home/user/uploads/` restant historique | Cadrage produit, métier, UX, architecture conceptuelle, MVP et questions ouvertes |
 | Prompt maître « RECHERCHE APPROFONDIE, INGÉNIERIE DOCUMENTAIRE ET PRÉPARATION À LA CONSTRUCTION », version 1.0, 25 décembre 2026 (SRC-02) | Directive reçue dans la conversation | Directives structurantes, règles de recherche, exigences documentaires et première action attendue |
 | Inventaire du workspace | Un seul fichier accessible : le blueprint transmis | Aucun autre briefing, brainstorm, dossier Digital Experience, photo, logo ou catalogue n’a été consulté |
 

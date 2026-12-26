@@ -1,8 +1,8 @@
 # PARTIE III — Audit de l’écosystème et de l’agentique
 
-**Version :** 0.2 — audit initial harmonisé avec la transition  
-**Date :** 25 décembre 2026 (Africa/Lagos)  
-**Statut :** **audit documentaire initial réalisé pour revue ; PARTIE III ouverte et non clôturée ; G6 limité à cette documentation ; G5 non autorisée**  
+**Version :** 0.3 — dossier de synthèse validé par le porteur
+**Date :** 26 décembre 2026 (UTC) — directive D-52/SRC-108, référence de consolidation proposée
+**Statut :** **audit documentaire initial réalisé pour revue ; dossier de synthèse validé par le porteur le 26 décembre 2026 (UTC), sans clôture technique revendiquée ; G6 limité à cette documentation ; G5 non autorisée**
 **Décisions :** D-49/SRC-105 (clôture de la PARTIE II) et D-50/SRC-106 (périmètre écosystème/agentique et portée strictement documentaire).
 
 > **Limite essentielle.** Cet audit porte sur les documents et le workspace accessible. Il ne constitue ni un test de l’application, ni un audit de sécurité, ni une mesure de performance, ni une validation juridique, ni un choix de fournisseur. Les technologies sont des choix documentaires lorsqu’ils sont indiqués ; elles ne sont pas installées, configurées ou testées.

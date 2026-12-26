@@ -1,9 +1,10 @@
 # Règles métier — ANBS’ Créart
 
-**Version :** 0.7 — consolidation des directives SRC-95/SRC-97 — réconciliation PARTIE II  
-**Date :** 25 décembre 2026  
-**Statut :** principes actés distingués des règles commerciales encore à écrire avec Vina ; implémentation non réalisée  
+**Version :** 0.8 — Sprint 01 documentaire à relire
+**Date :** 26 décembre 2026 (UTC)
+**Statut :** principes actés distingués des règles commerciales encore à écrire avec Vina ; Sprint 01 documentaire préparé pour revue ; implémentation non réalisée
 **Source de vérité :** [DECISIONS_ET_DIRECTIVES.md](../07-synthese/DECISIONS_ET_DIRECTIVES.md)
+**Livrable Sprint 01 :** [01_1_REGLES_METIER.md](../08-partie-ii/sprint-01/01_1_REGLES_METIER.md)
 
 
 > **Note SRC-97 :** le statut courant retient Supabase + PostgreSQL (D-27), React + TypeScript + Tailwind CSS/CSS (D-29) et WhatsApp Cloud API (D-30) ; Shopify et WordPress sont exclus (D-28) ; Netlify/Vercel sont privilégiés pour le benchmark et Cloudflare reste un comparateur (D-31). Les formulations historiques « Supabase piste principale », « Cloud API non retenu » et les options Shopify/WordPress restent tracées comme historique. Q-606 reste ouvert pour le fournisseur final ; Q-607 et Q-608 sont encadrés par D-42/D-43, avec leurs détails à spécifier. Cette note ne vaut ni code, test, compte, intégration, déploiement ni implémentation ; la PARTIE II documentaire est autorisée par D-32/SRC-98.
@@ -130,4 +131,4 @@ Le modèle conceptuel ne préjuge pas d’un schéma SQL, d’un CMS ou d’une 
 - Les tâches d’administration sont cartographiées dans `PROFILS_SCENARIOS.md` et `../04-ux/ADMINISTRATION_MOBILE.md`.
 - Les actifs et droits sont à inventorier dans `INVENTAIRE_ACTIFS.md`, sans association supposée image/produit.
 
-**Prochaine étape :** implémentation et spécifications selon D-22/D-23, avec les points R-01 à R-11 à compléter avec Vina au besoin. Ne pas bloquer sur les choix déjà actés ; toute donnée réelle, tout secret ou toute production reste soumis à autorisation explicite.
+**Prochaine étape :** revue humaine du dossier Sprint 01 et validation des points R-01 à R-11 avec Vina, selon D-52/SRC-108 (référence proposée). Ne pas bloquer sur les choix déjà actés ; aucune implémentation, donnée réelle, secret, test ou production n’est autorisé par cette actualisation.

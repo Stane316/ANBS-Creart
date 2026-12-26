@@ -1,8 +1,8 @@
 # PARTIE III — Plan d’audit de l’écosystème et de l’agentique
 
-**Version :** 0.2 — plan relu pour la transition  
-**Date :** 25 décembre 2026 (Africa/Lagos)  
-**Statut :** **plan documentaire ouvert par D-50/SRC-106 ; PARTIE III non clôturée ; G6 limité à la documentation ; G5 non autorisée**  
+**Version :** 0.3 — validation du dossier par le porteur
+**Date :** 26 décembre 2026 (UTC) — directive D-52/SRC-108, référence de consolidation proposée
+**Statut :** **plan documentaire ouvert par D-50/SRC-106 ; dossier de synthèse validé par le porteur le 26 décembre 2026 (UTC), sans clôture technique revendiquée ; G6 limité à la documentation ; G5 non autorisée**
 **Décisions d’entrée :** [D-49/SRC-105](../07-synthese/DECISIONS_ET_DIRECTIVES.md) pour la clôture de la PARTIE II et [D-50/SRC-106](../07-synthese/DECISIONS_ET_DIRECTIVES.md) pour le périmètre et la portée de la transition.
 
 ## 1. Objectif
@@ -97,4 +97,4 @@ Aucun de ces usages n’est présenté comme intégré, configuré ou validé.
 - **Porteur** : arbitrages, périmètre des usages agentiques, autorisations et revue finale.
 - **Conseil compétent** : analyse juridique applicable avant production ou données réelles.
 
-La présente passe ne coche aucune validation humaine et ne clôt pas la PARTIE III.
+La présente passe a reçu la validation du dossier de synthèse de la PARTIE III par le porteur le 26 décembre 2026 (UTC), référence D-52/SRC-108 proposée ; elle ne coche aucune validation technique, ne clôt pas techniquement la PARTIE III et n’autorise pas G5.

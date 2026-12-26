@@ -1,10 +1,11 @@
 # Architecture de l’information — ANBS’ Créart
 
-**Version :** 0.6 — directives SRC-95/SRC-97 — réconciliation PARTIE II  
-**Date :** 25 décembre 2026  
-**Phase :** 4 — architecture de l’information et UX  
-**Statut :** propositions UX actualisées avec les directives ; arborescence simple à valider avant spécialisation ; aucun test réalisé  
+**Version :** 0.7 — Sprint 01 documentaire à relire
+**Date :** 26 décembre 2026 (UTC)
+**Phase :** 4 — architecture de l’information et UX ; actualisation Sprint 01
+**Statut :** propositions UX actualisées ; arborescence simple et taxonomie réelle à valider avant spécialisation ; aucun test réalisé
 **Périmètre :** arborescence, hiérarchie des contenus, catégories, navigation et états
+**Livrable Sprint 01 :** [01_2_CATALOGUE.md](../08-partie-ii/sprint-01/01_2_CATALOGUE.md) et [01_3_PERSONNALISATION_UX.md](../08-partie-ii/sprint-01/01_3_PERSONNALISATION_UX.md)
 
 > **Réserve de dépendance.** D-10 trace l’autorisation historique de la phase 4. D-12 valide les bilans fournis, puis SRC-95 acte les directives et confirme la phase 6 documentaire terminée, sans clôture automatique des autres phases. Q-401 reste une réserve historique ; Q-402 est partielle car T2 est préféré (D-19), mais la palette et les actifs finaux restent ouverts. Voir [DECISIONS_ET_DIRECTIVES.md](../07-synthese/DECISIONS_ET_DIRECTIVES.md).
 
@@ -129,7 +130,7 @@ Sources : W3C WCAG 2.2 et pages Understanding, notamment [SRC-40](https://www.w3
 
 ## 8. Sources et non-réalisé
 
-- Cadrage : `../uploads/BLUEPRINT_ANBS_CREART.md` (SRC-01), arbitrages D-02 à D-05 et informations I-01 à I-04.
+- Cadrage : `../../BLUEPRINT_ANBS_CREART.md` à la racine du workspace (SRC-01) ; l’ancien chemin `uploads/BLUEPRINT_ANBS_CREART.md` reste une trace historique. Arbitrages D-02 à D-05 et informations I-01 à I-04.
 - Phase 2 : [SPECIFICATION_PANIER.md](../02-commande/SPECIFICATION_PANIER.md), [ETUDE_WHATSAPP.md](../02-commande/ETUDE_WHATSAPP.md) et [SCENARIOS_PANIER.md](../02-commande/SCENARIOS_PANIER.md).
 - Phase 3 : `../03-marque/PLATEFORME_MARQUE.md` et les trois autres livrables, tous des propositions.
 - Autorisation de phase 4 : message du porteur du 25 décembre 2026, tracé comme D-10 et SRC-53 ; réserve Q-401 à conserver.

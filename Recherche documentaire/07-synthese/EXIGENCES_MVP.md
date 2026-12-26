@@ -1,9 +1,9 @@
 # Exigences du MVP — ANBS’ Créart
 
-**Version :** 0.9 — transition PARTIE III  
-**Date :** 25 décembre 2026 (Africa/Lagos) — clarification D-50/SRC-106  
-**Statut :** **synthèse PARTIE I actualisée ; PARTIE II close par D-49/SRC-105 ; PARTIE III documentaire ouverte par D-50/SRC-106 pour l’audit de l’écosystème et de l’agentique ; G2/G3 validés, prompt 01 autorisé en G4 ; implémentation non réalisée**  
-**Base :** décisions D-01 à D-50, directives consolidées dans [DECISIONS_ET_DIRECTIVES.md](DECISIONS_ET_DIRECTIVES.md), sources SRC-95 à SRC-106  
+**Version :** 0.9 — transition PARTIE III
+**Date :** 25 décembre 2026 (Africa/Lagos) — clarification D-50/SRC-106
+**Statut :** **synthèse PARTIE I actualisée ; PARTIE II close par D-49/SRC-105 ; PARTIE III documentaire ouverte par D-50/SRC-106 pour l’audit de l’écosystème et de l’agentique ; G2/G3 validés, prompt 01 autorisé en G4 ; implémentation non réalisée**
+**Base :** décisions D-01 à D-50, directives consolidées dans [DECISIONS_ET_DIRECTIVES.md](DECISIONS_ET_DIRECTIVES.md), sources SRC-95 à SRC-106
 
 > **Validation documentaire, pas validation de solution.** Les choix explicitement actés sont repris ci-dessous, avec SRC-97 et les décisions PARTIE II : Supabase + PostgreSQL D-27, React + TypeScript + Tailwind CSS/CSS D-29, Cloud API D-30, exclusions Shopify/WordPress D-28 et benchmark Netlify/Vercel/Cloudflare D-31. Ils ne valent pas architecture implémentée, test, déploiement ou conformité juridique. Le document [DECISIONS_ET_DIRECTIVES.md](DECISIONS_ET_DIRECTIVES.md) fait foi pour les statuts détaillés et les points encore ouverts ; la PARTIE II documentaire est autorisée par D-32/SRC-98 et **G2/G3 sont validés par D-45/SRC-101**, avec les points ouverts conservés ; les sprints 02/03 sont documentaires consolidés pour revue par D-47/SRC-103.
 
@@ -96,7 +96,7 @@ Les questions Q-601 à Q-605 ne sont pas toutes équivalentes : Q-602 est résol
 
 ## 5. Préparation à la conception et mode de travail
 
-Cette phase fournit les exigences fonctionnelles et les choix documentaires. La PARTIE II est close par D-49/SRC-105 et **G2/G3 ainsi que les dates indicatives sont validés par D-45/SRC-101**. Le prompt Sprint 01 est autorisé en G4 par D-46/SRC-102 mais non exécuté dans cette passe ; les sprints 02/03 sont documentaires consolidés pour revue par D-47/SRC-103. D-50/SRC-106 ouvre la PARTIE III documentaire pour l’audit de l’écosystème et de l’agentique. Ce document ne crée pas de schéma SQL et ne produit pas de code. Toute implémentation exige une autorisation explicite distincte en G5, qui reste non autorisée.
+Cette phase fournit les exigences fonctionnelles et les choix documentaires. La PARTIE II est close par D-49/SRC-105 et **G2/G3 ainsi que les dates indicatives sont validés par D-45/SRC-101**. Le prompt Sprint 01 est autorisé en G4 par D-46/SRC-102 ; **D-52/SRC-108, référence proposée, a lancé l’exécution documentaire du Sprint 01 pour revue dans `08-partie-ii/sprint-01/`**. Les sprints 02/03 sont documentaires consolidés pour revue par D-47/SRC-103. D-50/SRC-106 ouvre la PARTIE III documentaire pour l’audit de l’écosystème et de l’agentique. Ce document ne crée pas de schéma SQL et ne produit pas de code. Toute implémentation exige une autorisation explicite distincte en G5, qui reste non autorisée.
 
 Pour les prompts et sprints ultérieurs, le mode de travail historique D-23 reste : **problème → recommandation motivée → implémentation autorisée → bilan de l’écart et du résultat**. Il ne vaut pas autorisation actuelle : SRC-96 imposait alors l’arrêt après PARTIE I ; SRC-98 autorise la PARTIE II documentaire, et les actions avec données réelles, secrets, comptes, intégrations, tests ou production restent soumises à autorisation explicite.
 

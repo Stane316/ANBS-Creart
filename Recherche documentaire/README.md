@@ -2,7 +2,7 @@
 
 Dossier documentaire pour le projet ANBS’ Créart, marque de créations artisanales au crochet portée par Vina.
 
-**État actuel :** **PARTIE II close par D-49/SRC-105 ; PARTIE III documentaire ouverte par D-50/SRC-106 pour l’audit de l’écosystème et de l’agentique, avec une portée strictement documentaire ; G6 limité à cette documentation et G5 non autorisée.** PARTIE I et bilan validés, recommandations et G2/G3 tracés, prompt Sprint 01 autorisé en G4 mais non exécuté, sprints 02/03 documentaires consolidés pour revue et bilans fournis validés. D-13 à D-50/SRC-95 à SRC-106 sont consolidés dans [DECISIONS_ET_DIRECTIVES.md](07-synthese/DECISIONS_ET_DIRECTIVES.md). Q-606 reste ouvert ; aucun code, test réel, compte, intégration, export/restauration réel ou déploiement n’a été réalisé. Les phases antérieures restent tracées comme historique.
+**État actuel :** **PARTIE II close par D-49/SRC-105 ; PARTIE III documentaire ouverte par D-50/SRC-106 pour l’audit de l’écosystème et de l’agentique, avec une portée strictement documentaire ; dossier de synthèse PARTIE III validé par le porteur le 26 décembre 2026 (UTC), D-52/SRC-108 (référence proposée) ; G6 limité à cette documentation et G5 non autorisée. Sprint 01 documentaire exécuté pour revue par D-52/SRC-108 (référence proposée).** PARTIE I et bilan validés, recommandations et G2/G3 tracés, sprints 02/03 documentaires consolidés pour revue et bilans fournis validés. D-13 à D-52/SRC-95 à SRC-108 sont consolidés dans [DECISIONS_ET_DIRECTIVES.md](07-synthese/DECISIONS_ET_DIRECTIVES.md). Q-606 reste ouvert ; aucun code, test réel, compte, intégration, export/restauration réel ou déploiement n’a été réalisé. Les phases antérieures restent tracées comme historique.
 
 ## PARTIE II close — dossier historique
 
@@ -15,14 +15,15 @@ Dossier documentaire pour le projet ANBS’ Créart, marque de créations artisa
 - [Recommandations et décisions d’arbitrage](08-partie-ii/ARBITRAGES_RECOMMANDATIONS.md) — D-32 à D-43
 - [Spécifications et Product Backlog](08-partie-ii/SPECIFICATIONS_ET_BACKLOG.md) — dossier validé en G2/G3, avec points ouverts conservés
 - [Roadmap et Sprint Planning](08-partie-ii/ROADMAP_SPRINT_PLANNING.md) — trois sprints, neuf sous-sprints et dates indicatives validées en G3
-- [Prompt Sprint 01](08-partie-ii/prompts/PROMPT_SPRINT_01_METIER_CATALOGUE_UX.md) — autorisé en G4 par D-46/SRC-102, sprint 01 non exécuté dans cette passe
+- [Dossier Sprint 01](08-partie-ii/sprint-01/README.md) — livrables 01.1 à 01.3 et bilan préparés pour revue par D-52/SRC-108 (référence proposée)
+- [Prompt Sprint 01](08-partie-ii/prompts/PROMPT_SPRINT_01_METIER_CATALOGUE_UX.md) — autorisé en G4 par D-46/SRC-102 ; exécution documentaire pour revue par D-52/SRC-108 (référence proposée)
 
 ## PARTIE III — audit documentaire de l’écosystème et de l’agentique
 
 - [README de la PARTIE III](09-partie-iii/README.md) — navigation, gates et limites.
 - [Plan d’audit](09-partie-iii/PLAN_AUDIT_ECOSYSTEME_AGENTIQUE.md) — méthode et critères de sortie.
 - [Audit de l’écosystème et de l’agentique](09-partie-iii/AUDIT_ECOSYSTEME_ET_AGENTIQUE.md) — constats et usages conditionnels.
-- [Bilan documentaire PARTIE III](09-partie-iii/BILAN_PARTIE_III_DOCUMENTAIRE.md) — travail réalisé et revue humaine restante.
+- [Bilan documentaire PARTIE III](09-partie-iii/BILAN_PARTIE_III_DOCUMENTAIRE.md) — travail réalisé, validation du dossier par le porteur et points ouverts restants.
 - [Prompt de transfert integral pour nouvelle conversation](08-partie-ii/PROMPT_TRANSFERT_INTEGRAL_NOUVELLE_CONVERSATION.md) — prêt pour relecture, non exécuté.
 
 ## Commencer ici
@@ -43,7 +44,8 @@ Dossier documentaire pour le projet ANBS’ Créart, marque de créations artisa
 - [Recommandations pour chaque arbitrage](08-partie-ii/ARBITRAGES_RECOMMANDATIONS.md)
 - [Spécifications et Product Backlog conditionnels](08-partie-ii/SPECIFICATIONS_ET_BACKLOG.md)
 - [Roadmap et Sprint Planning](08-partie-ii/ROADMAP_SPRINT_PLANNING.md) — trois sprints, neuf sous-sprints et dates indicatives validées en G3
-- [Prompt Sprint 01](08-partie-ii/prompts/PROMPT_SPRINT_01_METIER_CATALOGUE_UX.md) — autorisé en G4 par D-46/SRC-102, sprint 01 non exécuté dans cette passe
+- [Dossier Sprint 01](08-partie-ii/sprint-01/README.md) — livrables 01.1 à 01.3 et bilan préparés pour revue par D-52/SRC-108 (référence proposée)
+- [Prompt Sprint 01](08-partie-ii/prompts/PROMPT_SPRINT_01_METIER_CATALOGUE_UX.md) — autorisé en G4 par D-46/SRC-102 ; exécution documentaire pour revue par D-52/SRC-108 (référence proposée)
 
 ### PARTIE III — audit documentaire
 
@@ -65,7 +67,7 @@ Dossier documentaire pour le projet ANBS’ Créart, marque de créations artisa
 - [Profils et scénarios](01-cadrage/PROFILS_SCENARIOS.md)
 - [Inventaire des actifs](01-cadrage/INVENTAIRE_ACTIFS.md)
 - [Bilan de la phase 1 — validation historique avec note de consolidation](01-cadrage/BILAN_PHASE_1.md)
-- [Blueprint source](uploads/BLUEPRINT_ANBS_CREART.md)
+- [Blueprint source](../BLUEPRINT_ANBS_CREART.md)
 
 ### Phase 2 — panier serveur et WhatsApp
 
@@ -131,11 +133,11 @@ Core Web Vitals sont une référence avec budgets à fixer. WCAG 2.2 AA est une 
 
 ## Transition PARTIE III — état courant
 
-**D-49/SRC-105 a clos la PARTIE II. D-50/SRC-106 a ensuite confirmé que la PARTIE III porte sur l’audit de l’écosystème et de l’agentique, avec une portée strictement documentaire.** Le dossier `09-partie-iii/` est donc le point d’entrée courant. G6 est limité à cette documentation ; G5 reste non autorisée. Q-606 et les autres points ouverts restent tracés, et la revue humaine de l’audit reste nécessaire. D-51/SRC-107 a ensuite demandé l’adaptation de la mission de transfert à ANBS’ Créart ; le prompt integral est prêt pour relecture, non exécuté.
+**D-49/SRC-105 a clos la PARTIE II. D-50/SRC-106 a ensuite confirmé que la PARTIE III porte sur l’audit de l’écosystème et de l’agentique, avec une portée strictement documentaire.** Le dossier `09-partie-iii/` reste le point d’entrée de cet audit. G6 est limité à cette documentation ; G5 reste non autorisée. **Le porteur a validé le dossier de synthèse de la PARTIE III le 26 décembre 2026 (UTC), référence D-52/SRC-108 proposée ; les points ouverts et les validations Vina restent à traiter.** D-51/SRC-107 a préparé le transfert documentaire pour relecture. **D-52/SRC-108, référence proposée, a ensuite lancé le Sprint 01 documentaire pour revue dans `08-partie-ii/sprint-01/`, sans rouvrir la PARTIE II ni autoriser G5.**
 
 ## Transition PARTIE II et mode de travail — historique
 
-**La PARTIE I et le bilan sont validés et la PARTIE II documentaire est autorisée (D-32/SRC-98).** Les recommandations sont validées (D-33 à D-43), avec le fournisseur final Q-606 encore ouvert. D-44/SRC-100 trace le séquencement en **trois sprints documentaires, neuf sous-sprints et trois prompts** avec dates indicatives du 4 au 22 janvier 2027, sans remises ni calcul de remise. **D-45/SRC-101 valide G2, G3 et ces dates indicatives.** Le prompt Sprint 01 est autorisé en G4 par D-46/SRC-102 mais non exécuté dans cette passe ; les sprints 02/03 sont documentaires consolidés pour revue par D-47/SRC-103 et leurs prompts ne sont pas générés. Le prompt de transfert workspace est prêt pour relecture. Les bilans fournis sont validés par D-48/SRC-104. La PARTIE II est close par D-49/SRC-105 ; à cette date, la PARTIE III était autorisée comme phase suivante avec périmètre à confirmer, puis D-50/SRC-106 a confirmé l’audit documentaire de l’écosystème et de l’agentique. G5 reste non autorisée : toute implémentation doit être autorisée séparément.
+**La PARTIE I et le bilan sont validés et la PARTIE II documentaire est autorisée (D-32/SRC-98).** Les recommandations sont validées (D-33 à D-43), avec le fournisseur final Q-606 encore ouvert. D-44/SRC-100 trace le séquencement en **trois sprints documentaires, neuf sous-sprints et trois prompts** avec dates indicatives du 4 au 22 janvier 2027, sans remises ni calcul de remise. **D-45/SRC-101 valide G2, G3 et ces dates indicatives.** Le prompt Sprint 01 est autorisé en G4 par D-46/SRC-102 ; **D-52/SRC-108, référence proposée, a lancé son exécution documentaire pour revue** ; les sprints 02/03 sont documentaires consolidés pour revue par D-47/SRC-103 et leurs prompts ne sont pas générés. Le prompt de transfert workspace est prêt pour relecture. Les bilans fournis sont validés par D-48/SRC-104. La PARTIE II est close par D-49/SRC-105 ; à cette date, la PARTIE III était autorisée comme phase suivante avec périmètre à confirmer, puis D-50/SRC-106 a confirmé l’audit documentaire de l’écosystème et de l’agentique. G5 reste non autorisée : toute implémentation doit être autorisée séparément.
 
 Les directives historiques D-22/D-23 restent conservées comme antérieures : **problème → recommandation motivée → implémentation autorisée dans les livrables → bilan de l’écart ou du reste à faire**. Elles ne valent pas autorisation d’implémentation ou de production. Ne pas exécuter d’action avec des données réelles ou des secrets, ni de déploiement sans autorisation explicite.
 

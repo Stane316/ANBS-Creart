@@ -1,9 +1,9 @@
 # PROMPT DE TRANSFERT INTÉGRAL — ANBS’ CRÉART
 
-**Version :** 0.1 — préparation pour une nouvelle conversation  
-**Date :** 25 décembre 2026 (Africa/Lagos)  
-**Statut :** **PRÊT POUR RELECTURE — NON EXÉCUTÉ ; aucune implémentation, aucun accès GitHub et aucune opération Git présumés**  
-**Directive :** D-51/SRC-107 — adaptation de la mission reçue au projet ANBS’ Créart  
+**Version :** 0.1 — préparation pour une nouvelle conversation
+**Date :** 25 décembre 2026 (Africa/Lagos)
+**Statut :** **PRÊT POUR RELECTURE — NON EXÉCUTÉ ; aucune implémentation, aucun accès GitHub et aucune opération Git présumés**
+**Directive :** D-51/SRC-107 — adaptation de la mission reçue au projet ANBS’ Créart
 **Nature :** prompt documentaire autonome, pas un script de développement
 
 ## PARTIE I — État de préparation du transfert
@@ -14,12 +14,12 @@
 - Les phases ANBS réellement documentées sont les phases 1 à 6 : cadrage métier/publics/actifs ; panier serveur et WhatsApp ; marque/identité/typographie/médias ; architecture de l’information et UX ; architecture technique/données/sécurité/coûts ; exigences transverses/validation/synthèse.
 - La PARTIE I est validée. La PARTIE II documentaire est close par **D-49/SRC-105**. La PARTIE III documentaire est ouverte par **D-50/SRC-106** pour l’audit de l’écosystème et de l’agentique, avec G6 limité à cette documentation et **G5 non autorisée**.
 - Les choix React + TypeScript, Tailwind CSS/CSS, Supabase + PostgreSQL et WhatsApp Cloud API sont documentaires et non implémentés. Shopify et WordPress sont exclus. Le fournisseur final d’hébergement **Q-606 reste ouvert**.
-- Les trois sprints documentaires et leurs neuf sous-sprints sont reliés. Le prompt Sprint 01 est autorisé en G4 par D-46/SRC-102 mais non exécuté ; les prompts 02/03 ne sont pas générés. Les dates de janvier 2027 restent indicatives.
+- Les trois sprints documentaires et leurs neuf sous-sprints sont reliés. Le prompt Sprint 01 est autorisé en G4 par D-46/SRC-102 ; **D-52/SRC-108, référence proposée, a lancé son exécution documentaire pour revue dans `sprint-01/`**. Les prompts 02/03 ne sont pas générés. Les dates de janvier 2027 restent indicatives.
 - L’inspection en lecture seule ne trouve aucun dépôt Git actif, aucun code applicatif, aucun manifeste ou configuration projet, et aucune URL de dépôt GitHub du projet ANBS. Les URL GitHub présentes dans les sources concernent des polices, pas le dépôt du projet.
 
 ### Sources effectivement accessibles
 
-Le prompt utilise notamment `README.md`, `INDEX.md`, `uploads/BLUEPRINT_ANBS_CREART.md`, `07-synthese/DECISIONS_ET_DIRECTIVES.md`, `07-synthese/REFERENTIEL_GLOBAL_PARTIE_I.md`, `07-synthese/INVENTAIRE_SOURCES_ET_RECHERCHES.md`, les registres de `00-pilotage/`, les livrables de `08-partie-ii/`, le dossier `09-partie-iii/` et les documents techniques, UX et qualité des dossiers `01-cadrage/` à `06-qualite/`.
+Le prompt utilise notamment `README.md`, `INDEX.md`, `BLUEPRINT_ANBS_CREART.md` à la racine du workspace (ancien chemin `uploads/BLUEPRINT_ANBS_CREART.md` conservé comme historique), `07-synthese/DECISIONS_ET_DIRECTIVES.md`, `07-synthese/REFERENTIEL_GLOBAL_PARTIE_I.md`, `07-synthese/INVENTAIRE_SOURCES_ET_RECHERCHES.md`, les registres de `00-pilotage/`, les livrables de `08-partie-ii/`, le dossier `09-partie-iii/` et les documents techniques, UX et qualité des dossiers `01-cadrage/` à `06-qualite/`.
 
 ### Éléments non récupérables ou non transposables sans preuve
 
@@ -70,7 +70,7 @@ Périmètre commercial et produit acté :
 - Les phases ANBS documentées sont : 1) cadrage métier, publics et actifs ; 2) panier serveur et WhatsApp ; 3) marque, identité, typographie et médias ; 4) architecture de l’information et UX ; 5) architecture technique, données, sécurité et coûts ; 6) exigences transverses, validation et synthèse.
 - La PARTIE II documentaire est close par D-49/SRC-105.
 - La PARTIE III documentaire est ouverte par D-50/SRC-106 pour l’audit de l’écosystème et de l’agentique. G6 est limité à cette documentation ; G5 reste non autorisée.
-- Le prompt Sprint 01 est autorisé en G4 par D-46/SRC-102 mais non exécuté. Les prompts 02/03 ne sont pas générés. Les sprints 02/03 ont été consolidés en documentation par D-47/SRC-103.
+- Le prompt Sprint 01 est autorisé en G4 par D-46/SRC-102 ; **D-52/SRC-108, référence proposée, a lancé son exécution documentaire pour revue dans `sprint-01/`**. Les prompts 02/03 ne sont pas générés. Les sprints 02/03 ont été consolidés en documentation par D-47/SRC-103.
 - Les dates indicatives validées en G3 par D-45/SRC-101 sont : Sprint 01 du 4 au 8 janvier 2027, Sprint 02 du 11 au 15 janvier, Sprint 03 du 18 au 22 janvier. Elles restent conditionnées aux validations et autorisations applicables.
 - Q-606 reste ouvert pour le fournisseur final d’hébergement. Q-607 encadre Cloud API/click-to-chat sans configuration réalisée.
 
@@ -99,7 +99,7 @@ Lis le tableau complet dans 07-synthese/DECISIONS_ET_DIRECTIVES.md et 00-pilotag
 - D-32 à D-43 : PARTIE II documentaire et recommandations validées avec les réserves et questions ouvertes correspondantes.
 - D-44 : aucune remise ni calcul de remise ; les « scripts » de sprint sont des prompts documentaires G4, pas des scripts de code ; trois sprints documentaires avec neuf sous-sprints et examen séparé des prompts.
 - D-45 : G2, G3 et les dates indicatives validés le 26 décembre 2026 (UTC), avec points ouverts conservés.
-- D-46 : seul le prompt Sprint 01 est autorisé en G4 ; non exécuté dans cette passe.
+- D-46 : seul le prompt Sprint 01 est autorisé en G4 ; à la consolidation D-46, il n’était pas exécuté, puis D-52/SRC-108 (référence proposée) a lancé son exécution documentaire pour revue.
 - D-47 : sprints 02/03 consolidés en documentation pour revue ; prompts 02/03 non générés.
 - D-48 : bilans fournis validés avec portée limitée, sans clôture automatique ni autorisation G5/G6.
 - D-49 : PARTIE II close et passage à la PARTIE III tracés.
@@ -133,10 +133,10 @@ Lis dans cet ordre, en adaptant les chemins à la racine réellement identifiée
 4. 00-pilotage/REGISTRE_DECISIONS.md, REGISTRE_SOURCES.md, REGISTRE_QUESTIONS_OUVERTES.md, REGISTRE_RISQUES.md et JOURNAL_RECHERCHE.md pour les décisions, preuves, points ouverts, risques et chronologie.
 5. 07-synthese/INVENTAIRE_SOURCES_ET_RECHERCHES.md pour l’inventaire et les limites de consultation.
 6. 08-partie-ii/README.md, ROADMAP_SPRINT_PLANNING.md, SPECIFICATIONS_ET_BACKLOG.md, PONTS_ENTRE_SOUS_SPRINTS.md et BILAN_PARTIE_II_DOCUMENTAIRE.md pour les gates, les trois sprints, les neuf sous-sprints et l’état de la PARTIE II.
-7. 08-partie-ii/prompts/PROMPT_SPRINT_01_METIER_CATALOGUE_UX.md pour le seul prompt Sprint 01 autorisé en G4, sans l’exécuter automatiquement.
+7. 08-partie-ii/prompts/PROMPT_SPRINT_01_METIER_CATALOGUE_UX.md pour le seul prompt Sprint 01 autorisé en G4 ; son exécution documentaire est tracée comme D-52/SRC-108 (référence proposée) dans `08-partie-ii/sprint-01/`, sans implémentation.
 8. 08-partie-ii/SPRINT_02_PANIER_DEMANDE_ARCHITECTURE.md et SPRINT_03_INTEGRATIONS_QUALITE_EXPLOITATION.md pour les livrables documentaires consolidés.
 9. 09-partie-iii/README.md, PLAN_AUDIT_ECOSYSTEME_AGENTIQUE.md, AUDIT_ECOSYSTEME_ET_AGENTIQUE.md et BILAN_PARTIE_III_DOCUMENTAIRE.md pour l’audit courant.
-10. Les documents détaillés de 01-cadrage/, 02-commande/, 03-marque/, 04-ux/, 05-architecture/ et 06-qualite/, ainsi que uploads/BLUEPRINT_ANBS_CREART.md pour l’historique source.
+10. Les documents détaillés de 01-cadrage/, 02-commande/, 03-marque/, 04-ux/, 05-architecture/ et 06-qualite/, ainsi que `BLUEPRINT_ANBS_CREART.md` à la racine du workspace pour l’historique source (ancien chemin `uploads/BLUEPRINT_ANBS_CREART.md` conservé comme trace).
 
 Le fichier uploads/MISSION — PRÉPARER LE TRANSFERT INTÉGRAL DU PROJET VERS UNE NOUVELLE CONVERSATION POUR LE DÉMARRAGE DU DÉVELOPPEMENT.md est la mission EKTS jointe. Il sert de modèle de méthode de transfert, pas de preuve d’un historique EKTS pour ANBS. Ne reprends pas ses 14 phases, DRI, ressources étudiants, Human Brilliance, phases A/B ou dépôt GitHub comme des faits ANBS. La mention « phase C » dans ce prompt est une adaptation de cette mission EKTS, pas la restitution d’un prompt phase C ANBS antérieur.
 

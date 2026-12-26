@@ -1,28 +1,28 @@
 # PARTIE III — Bilan documentaire de l’audit de l’écosystème et de l’agentique
 
-**Version :** 0.2 — contrôle PARTIE III initial daté  
-**Date :** 25 décembre 2026 (Africa/Lagos)  
-**Statut :** **bilan documentaire produit pour revue ; PARTIE III ouverte et non clôturée ; G6 limité à cette documentation ; G5 non autorisée**  
+**Version :** 0.3 — validation du dossier par le porteur
+**Date :** 26 décembre 2026 (UTC) — directive D-52/SRC-108, référence de consolidation proposée
+**Statut :** **dossier de synthèse validé par le porteur le 26 décembre 2026 (UTC) ; PARTIE III ouverte pour son audit documentaire, sans clôture technique revendiquée ; G6 limité à cette documentation ; G5 non autorisée**
 **Décisions d’entrée :** [D-49/SRC-105](../07-synthese/DECISIONS_ET_DIRECTIVES.md) pour la clôture de la PARTIE II et [D-50/SRC-106](../07-synthese/DECISIONS_ET_DIRECTIVES.md) pour le périmètre et la portée de la transition.
 
-> **Réserve essentielle.** Ce bilan décrit un travail documentaire et une inspection locale en lecture seule. Il ne constitue ni une validation humaine de l’audit, ni un test applicatif, ni un audit de sécurité, ni une analyse juridique, ni une autorisation d’implémentation. Les technologies citées sont des choix documentaires lorsqu’elles sont tracées, pas des services installés, configurés ou éprouvés.
+> **Réserve essentielle.** Ce bilan décrit un travail documentaire et une inspection locale en lecture seule. La validation reçue le 26 décembre 2026 (UTC) porte sur le dossier de synthèse et est tracée comme D-52/SRC-108, référence proposée ; elle ne constitue ni une clôture technique de l’audit, ni un test applicatif, ni un audit de sécurité, ni une analyse juridique, ni une autorisation d’implémentation. Les technologies citées sont des choix documentaires lorsqu’elles sont tracées, pas des services installés, configurés ou éprouvés.
 
 ## 1. Objet et résultat
 
 La clarification du porteur a fixé le périmètre de la PARTIE III à **l’audit de l’écosystème et de l’agentique**, avec une **transition strictement documentaire** (`perimetre_partie_iii = ecosysteme_agentique` ; `portee_transition = documentation`). D-49/SRC-105 a d’abord clos la PARTIE II ; D-50/SRC-106 trace ensuite distinctement cette clarification, sans la confondre avec la clôture et sans autoriser G5.
 
-Le dossier `09-partie-iii/` contient désormais une navigation, un plan d’audit, un audit initial et le présent bilan. Le socle documentaire est suffisamment structuré pour ouvrir une revue humaine. Le projet reste en revanche **non implémenté et non testé** dans le workspace accessible.
+Le dossier `09-partie-iii/` contient désormais une navigation, un plan d’audit, un audit initial et le présent bilan. Le socle documentaire a permis la validation du dossier de synthèse par le porteur le 26 décembre 2026 (UTC), référence D-52/SRC-108 proposée. Le projet reste en revanche **non implémenté et non testé** dans le workspace accessible.
 
 ## 2. Livrables produits
 
 | Livrable | Contenu | État |
 |---|---|---|
-| [README de la PARTIE III](README.md) | Navigation, gates, périmètre et exclusions | v0.2 — à relire |
-| [Plan d’audit de l’écosystème et de l’agentique](PLAN_AUDIT_ECOSYSTEME_AGENTIQUE.md) | Objectif, méthode, entrées, exclusions et critères de sortie | v0.2 — à relire |
-| [Audit de l’écosystème et de l’agentique](AUDIT_ECOSYSTEME_ET_AGENTIQUE.md) | Matrice des couches, dépendances, constats et usages conditionnels | v0.2 — audit initial, pas une validation technique |
-| [Bilan documentaire de la PARTIE III](BILAN_PARTIE_III_DOCUMENTAIRE.md) | Travail réalisé, résultats, limites et prochaine revue | v0.1 — produit pour revue |
+| [README de la PARTIE III](README.md) | Navigation, gates, périmètre et exclusions | v0.4 — dossier validé par le porteur |
+| [Plan d’audit de l’écosystème et de l’agentique](PLAN_AUDIT_ECOSYSTEME_AGENTIQUE.md) | Objectif, méthode, entrées, exclusions et critères de sortie | v0.3 — dossier validé, aucune implémentation |
+| [Audit de l’écosystème et de l’agentique](AUDIT_ECOSYSTEME_ET_AGENTIQUE.md) | Matrice des couches, dépendances, constats et usages conditionnels | v0.3 — audit initial, pas une validation technique |
+| [Bilan documentaire de la PARTIE III](BILAN_PARTIE_III_DOCUMENTAIRE.md) | Travail réalisé, résultats, limites et validation du dossier | v0.3 — dossier validé, points ouverts restants |
 
-Le blueprint source `uploads/BLUEPRINT_ANBS_CREART.md` reste inchangé. Les sections historiques de marque et de conception ne sont pas supprimées ; elles ne sont pas présentées comme le périmètre courant de cette passe.
+Le blueprint source `BLUEPRINT_ANBS_CREART.md` à la racine du workspace reste inchangé ; l’ancien chemin `uploads/BLUEPRINT_ANBS_CREART.md` est conservé comme trace historique. Les sections historiques de marque et de conception ne sont pas supprimées ; elles ne sont pas présentées comme le périmètre courant de cette passe.
 
 ## 3. Travaux réellement réalisés
 
@@ -71,19 +71,19 @@ Aucun usage n’est présenté comme intégré, configuré ou validé. La confir
 - **Q-505 :** analyse juridique applicable avant production ou données réelles.
 - **Q-601/Q-603/Q-604/Q-605 :** budgets de performance, environnements de test, sauvegardes/RPO/RTO et observabilité.
 - Règles métier, actifs et droits, champs de personnalisation, statuts, comptes et parcours UX selon les registres.
-- Revue du porteur du périmètre des usages agentiques et revue de Vina des règles métier, contenus et usages de l’administration.
+- Validation du dossier de synthèse reçue du porteur le 26 décembre 2026 (UTC), référence D-52/SRC-108 proposée ; revue de Vina des règles métier, contenus et usages de l’administration toujours nécessaire.
 
-Aucun de ces points n’est résolu par D-49 ou D-50.
+La validation du dossier de synthèse D-52/SRC-108 ne résout aucun de ces points ; elle ne vaut pas clôture technique.
 
 ## 7. Gates et limites
 
 | Gate / périmètre | État courant | Conséquence |
 |---|---|---|
 | PARTIE II | **Close par D-49/SRC-105** | Les livrables et réserves antérieurs restent tracés |
-| G6 — PARTIE III documentaire | **Ouvert par D-49/D-50 ; revue humaine restante** | Audit, analyse et recommandations documentaires uniquement |
+| G6 — PARTIE III documentaire | **Ouvert par D-49/D-50 ; dossier de synthèse validé par le porteur le 26 décembre 2026 (UTC), D-52/SRC-108 (référence proposée)** | Audit, analyse et recommandations documentaires uniquement ; la validation ne clôt pas techniquement l’audit |
 | G5 — implémentation | **Non autorisée** | Aucun code, POC, test réel, compte, intégration, export/restauration réel ou déploiement |
 | Fournisseur d’hébergement final | **Q-606 ouvert** | Netlify/Vercel/Cloudflare restent des comparateurs |
-| Validation de la PARTIE III | **Non réalisée dans cette passe** | Le présent bilan doit être relu avant toute clôture |
+| Validation de la PARTIE III | **Dossier de synthèse validé par le porteur le 26 décembre 2026 (UTC), D-52/SRC-108 (référence proposée)** | Les points ouverts et les validations Vina restent à traiter ; aucune clôture technique ou G5 n’est déduite |
 
 ## 8. Contrôle documentaire PARTIE III initial — historique
 
@@ -91,6 +91,6 @@ Contrôle global replayé à l’étape PARTIE III initial, avant la mission de 
 
 ## 9. Conclusion et prochaine action
 
-La PARTIE III documentaire est ouverte pour l’audit de l’écosystème et de l’agentique, mais elle n’est pas clôturée. La prochaine action est une **revue humaine** du [plan d’audit](PLAN_AUDIT_ECOSYSTEME_AGENTIQUE.md), de [l’audit initial](AUDIT_ECOSYSTEME_ET_AGENTIQUE.md) et du présent bilan, avec les validations de Vina et du porteur selon les sujets.
+La PARTIE III documentaire est ouverte pour l’audit de l’écosystème et de l’agentique. Le porteur a validé le dossier de synthèse le 26 décembre 2026 (UTC), référence D-52/SRC-108 proposée ; cette validation ne revendique pas une clôture technique de l’audit. La prochaine action documentaire est le Sprint 01 demandé par le porteur, tandis que les validations de Vina et les points ouverts restent à traiter selon les sujets.
 
 G5 reste non autorisée. Toute implémentation, tout test réel, tout compte, toute intégration, tout export/restauration réel ou tout déploiement exige une autorisation distincte.
