@@ -1,5 +1,5 @@
 /**
- * Lots de disponibilité — P2-B02, §3.
+ * Lots de disponibilité — P2-B05, §3.
  *
  * ⚠️  CONTENU DE DÉMONSTRATION NON VALIDÉ.
  *

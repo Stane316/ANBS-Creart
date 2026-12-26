@@ -27,6 +27,7 @@ const DESTINATION = import.meta.env.VITE_WHATSAPP_DESTINATION as
 export function PersonalizationForm() {
   const [state, setState] = useState<PersonalizationState>(EMPTY_STATE)
   const [submitted, setSubmitted] = useState(false)
+  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'error'>('idle')
 
   const missing = useMemo(() => missingRequiredFields(state.values), [state.values])
   const ready = isReady(state.values)
@@ -42,6 +43,28 @@ export function PersonalizationForm() {
       ...current,
       values: { ...current.values, [id]: value },
     }))
+  }
+
+  /**
+   * Copie le message dans le presse-papier et confirme le résultat.
+   *
+   * Sans ce retour, la personne ne sait pas si l'action a abouti —
+   * surtout quand l'API presse-papier est indisponible (contexte non
+   * sécurisé, permission refusée).
+   */
+  async function copyMessage() {
+    if (!navigator.clipboard) {
+      setCopyState('error')
+      return
+    }
+
+    try {
+      await navigator.clipboard.writeText(message)
+      setCopyState('copied')
+      window.setTimeout(() => setCopyState('idle'), 2000)
+    } catch {
+      setCopyState('error')
+    }
   }
 
   return (
@@ -202,12 +225,24 @@ export function PersonalizationForm() {
             <button
               type="button"
               onClick={() => {
-                void navigator.clipboard?.writeText(message)
+                void copyMessage()
               }}
               className="rounded-[var(--creart-radius)] border border-[var(--creart-line)] px-5 py-2"
             >
-              Copier le texte
+              {copyState === 'copied'
+                ? 'Copié'
+                : copyState === 'error'
+                  ? 'Copie impossible'
+                  : 'Copier le texte'}
             </button>
+
+            <span aria-live="polite" className="visually-hidden">
+              {copyState === 'copied'
+                ? 'Le message a été copié dans le presse-papier.'
+                : copyState === 'error'
+                  ? 'La copie a échoué. Sélectionnez le texte du message pour le copier manuellement.'
+                  : ''}
+            </span>
 
             {whatsappUrl ? (
               <a

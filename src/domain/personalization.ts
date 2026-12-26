@@ -1,5 +1,5 @@
 /**
- * Moteur de personnalisation — P2-B02 / D-14.
+ * Moteur de personnalisation — P2-B05 / D-36.
  *
  * Le moteur déclare ce qui est offert et ce qui reste à confirmer.
  * Aucune règle métier n'est inventée : les options proposées par
@@ -92,7 +92,6 @@ export const PERSONALIZATION_FIELDS: readonly FieldDefinition[] = [
     type: 'text',
     required: false,
     emptyHint: 'Non précisé',
-    maxLength: 60,
   },
   {
     id: 'occasion',
@@ -100,7 +99,6 @@ export const PERSONALIZATION_FIELDS: readonly FieldDefinition[] = [
     type: 'text',
     required: false,
     emptyHint: 'Non précisé',
-    maxLength: 60,
   },
   {
     id: 'usage',
@@ -108,7 +106,6 @@ export const PERSONALIZATION_FIELDS: readonly FieldDefinition[] = [
     type: 'text',
     required: false,
     emptyHint: 'Non précisé',
-    maxLength: 60,
   },
   {
     id: 'remarques',
@@ -116,7 +113,6 @@ export const PERSONALIZATION_FIELDS: readonly FieldDefinition[] = [
     type: 'text',
     required: false,
     emptyHint: 'Aucune remarque',
-    maxLength: 300,
   },
 ]
 
@@ -199,7 +195,7 @@ export function prepareLines(state: PersonalizationState): readonly PreparedLine
  *
  * Le destinataire n'est jamais codé en dur et n'est jamais inventé :
  * il vient de la configuration, et son absence bloque l'ouverture de
- * l'application de messagerie (P2-B04 / Q-607).
+ * l'application de messagerie (P2-B05 / Q-607).
  */
 export function buildMessage(state: PersonalizationState, lotLabel: string): string {
   const lines = prepareLines(state)

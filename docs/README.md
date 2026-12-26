@@ -1,8 +1,8 @@
 # Documentation opérationnelle — ANBS’ Créart
 
-**Version :** 1.2 — phase C, diagnostic technique du dépôt
+**Version :** 1.3 — phase E, revue de la première implémentation
 **Date :** 26 décembre 2026 (UTC)
-**Statut :** diagnostic technique établi ; **G5 non autorisée** ; aucune implémentation réalisée
+**Statut :** première implémentation examinée ; **G5 non autorisée** ; une User Story livrée et vérifiée
 **Branche :** `arena/7f26b3c2-anbs-creart`
 
 ## Objet de ce dossier
@@ -28,8 +28,8 @@ Il reste la source de vérité détaillée lorsque `docs/` renvoie vers lui.
 | `01-PRODUCT/` | Périmètre MVP et règles métier | [MVP_SCOPE.md](01-PRODUCT/MVP_SCOPE.md) |
 | `02-DESIGN/` | Direction créative, UX, médias, accessibilité | [DESIGN_BRIEF.md](02-DESIGN/DESIGN_BRIEF.md) |
 | `03-TECHNICAL/` | Stack, données, sécurité, infrastructure, dépendances | [TECHNICAL_BASELINE.md](03-TECHNICAL/TECHNICAL_BASELINE.md) · [DEPENDENCY_POLICY.md](03-TECHNICAL/DEPENDENCY_POLICY.md) |
-| `04-QUALITY/` | Cibles, budgets, matrice de validation | [QUALITY_PLAN.md](04-QUALITY/QUALITY_PLAN.md) |
-| `05-EXECUTION/` | Séquencement, workflow, gates, autorisation G5, audit technique | [EXECUTION_PLAN.md](05-EXECUTION/EXECUTION_PLAN.md) · [DEVELOPMENT_WORKFLOW.md](05-EXECUTION/DEVELOPMENT_WORKFLOW.md) · [G5_AUTHORIZATION.md](05-EXECUTION/G5_AUTHORIZATION.md) · [PHASE_C_TECHNICAL_AUDIT.md](05-EXECUTION/PHASE_C_TECHNICAL_AUDIT.md) |
+| `04-QUALITY/` | Cibles, budgets, matrice de validation, registre des tests | [QUALITY_PLAN.md](04-QUALITY/QUALITY_PLAN.md) · [TEST_AND_ISSUE_REGISTER.md](04-QUALITY/TEST_AND_ISSUE_REGISTER.md) |
+| `05-EXECUTION/` | Séquencement, workflow, gates, autorisation G5, audit technique, revue d’implémentation | [EXECUTION_PLAN.md](05-EXECUTION/EXECUTION_PLAN.md) · [DEVELOPMENT_WORKFLOW.md](05-EXECUTION/DEVELOPMENT_WORKFLOW.md) · [G5_AUTHORIZATION.md](05-EXECUTION/G5_AUTHORIZATION.md) · [PHASE_C_TECHNICAL_AUDIT.md](05-EXECUTION/PHASE_C_TECHNICAL_AUDIT.md) · [PHASE_D_IMPLEMENTATION_LOG.md](05-EXECUTION/PHASE_D_IMPLEMENTATION_LOG.md) · [PHASE_E_IMPLEMENTATION_REVIEW.md](05-EXECUTION/PHASE_E_IMPLEMENTATION_REVIEW.md) |
 | `06-ECOSYSTEM/` | Référentiel technologique à trois niveaux | [TECH_STACK_REFERENCE.md](06-ECOSYSTEM/TECH_STACK_REFERENCE.md) |
 
 ## Par où commencer
@@ -64,22 +64,26 @@ tableau ci-dessous donne la correspondance principale.
 | `05-EXECUTION/G5_AUTHORIZATION.md` | `G5_TRANSITION_PROPOSAL.md`, `AUDIT_ECOSYSTEME_ET_AGENTIQUE.md`, capacités vérifiées en phase B |
 | `05-EXECUTION/PHASE_C_TECHNICAL_AUDIT.md` | Audit du dépôt : Git, structure, environnement, dépendances, configurations, commandes, tests |
 | `00-PILOTAGE/GITIGNORE_PROPOSAL.md` | Correction de configuration autonome (phase C) |
+| `05-EXECUTION/PHASE_D_IMPLEMENTATION_LOG.md` | Journal d’implémentation de la première User Story (avec erratum de la phase E) |
+| `04-QUALITY/TEST_AND_ISSUE_REGISTER.md` | Registre des tests exécutés et des anomalies (phase E) |
+| `05-EXECUTION/PHASE_E_IMPLEMENTATION_REVIEW.md` | Revue de la première implémentation (phase E) |
 | `06-ECOSYSTEM/TECH_STACK_REFERENCE.md` | `07-synthese/DECISIONS_ET_DIRECTIVES.md` §1 et §3, `05-architecture/COUTS_DEPENDENCIES.md`, `05-architecture/ETUDE_OPTIONS.md` |
 
-## État de l’environnement au moment de l’organisation
+## État de l’environnement
 
-| Élément | État constaté |
+| Élément | État constaté (phase E) |
 |---|---|
-| Code applicatif | **Absent** — aucun fichier `.js`, `.ts`, `.tsx`, `.py`, `.sql` |
-| Configuration de projet | **Absente** — aucun `package.json`, `tsconfig.json`, fichier d’environnement |
-| Scripts et résultats de test | **Aucun** |
+| Code applicatif | **Présent** — socle technique et formulaire de personnalisation (P2-B05) |
+| Configuration de projet | **Présente** — `package.json`, `tsconfig*.json`, `vite.config.ts`, `eslint.config.js`, `vitest.config.ts` |
+| Scripts et résultats de test | **36 tests automatisés** — 17 unitaires (`node:test`) + 19 de composants (`vitest`) |
 | Schéma SQL | **Absent** |
 | `ARCHITECTURE_CIBLE.md` | **Absent** (création interdite sans validation humaine explicite) |
 | Corpus documentaire | **Intact** — 60 fichiers Markdown et 3 moodboards PNG |
-| Dépôt Git | Présent, branche de travail `arena/7f26b3c2-anbs-creart`, un commit `8afb4f1 first commit` |
+| Dépôt Git | Présent, branche de travail `arena/7f26b3c2-anbs-creart`, synchronisée avec le distant |
 
-Conséquence : la transition G5 part de **zéro code**. Elle ne consiste pas à
-reprendre un existant, mais à amorcer le dépôt applicatif.
+Conséquence : la transition G5 a amorcé le dépôt applicatif. La première
+implémentation est examinée dans
+[PHASE_E_IMPLEMENTATION_REVIEW.md](05-EXECUTION/PHASE_E_IMPLEMENTATION_REVIEW.md).
 
 ### Capacités vérifiées en phase B
 

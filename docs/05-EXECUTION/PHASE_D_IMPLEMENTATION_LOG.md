@@ -1,8 +1,23 @@
 # Journal d’implémentation — phase D
 
-**Version 1.0 — 26 décembre 2026**
+**Version 1.1 — erratum de la phase E**
+**Date initiale :** 26 décembre 2026
 **Branche** : `arena/7f26b3c2-anbs-creart`
 **Périmètre** : une seule User Story livrée
+
+> **Erratum (phase E).** Ce document désigne la story livrée sous l’identifiant
+> **P2-B04**. Le backlog de référence
+> (`Recherche documentaire/08-partie-ii/SPECIFICATIONS_ET_BACKLOG.md` §6)
+> attribue en réalité :
+>
+> - **P2-B04** = « Panier serveur et persistance » ;
+> - **P2-B05** = « Formulaire de personnalisation ».
+>
+> Le formulaire livré correspond donc à **P2-B05**, et non à P2-B04. Le
+> contenu fonctionnel décrit ici est exact ; seul l’identifiant était erroné.
+> Les commentaires du code et le message de commit ont été corrigés pendant
+> la phase E. Voir
+> [`PHASE_E_IMPLEMENTATION_REVIEW.md`](PHASE_E_IMPLEMENTATION_REVIEW.md) §2.3.
 
 ---
 

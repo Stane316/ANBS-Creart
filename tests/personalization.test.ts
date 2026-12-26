@@ -13,7 +13,7 @@ import {
 } from '../src/domain/personalization.ts'
 
 /**
- * Tests du moteur de personnalisation — P2-B02.
+ * Tests du moteur de personnalisation — P2-B05.
  *
  * Ces tests portent sur le comportement métier, pas sur la présentation.
  * Ils s'exécutent sans navigateur : le module est volontairement pur.
