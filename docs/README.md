@@ -1,8 +1,8 @@
 # Documentation opérationnelle — ANBS’ Créart
 
-**Version :** 1.1 — phase B, préparation opérationnelle et gouvernance du G5
+**Version :** 1.2 — phase C, diagnostic technique du dépôt
 **Date :** 26 décembre 2026 (UTC)
-**Statut :** workspace organisé pour la transition développement ; **G5 non autorisée** ; aucune implémentation réalisée
+**Statut :** diagnostic technique établi ; **G5 non autorisée** ; aucune implémentation réalisée
 **Branche :** `arena/7f26b3c2-anbs-creart`
 
 ## Objet de ce dossier
@@ -24,12 +24,12 @@ Il reste la source de vérité détaillée lorsque `docs/` renvoie vers lui.
 
 | Dossier | Contenu | Document |
 |---|---|---|
-| `00-PILOTAGE/` | Contexte, gouvernance, permissions, comptes rendus | [PROJECT_CONTEXT.md](00-PILOTAGE/PROJECT_CONTEXT.md) · [DEVELOPMENT_GOVERNANCE.md](00-PILOTAGE/DEVELOPMENT_GOVERNANCE.md) · [AGENT_PERMISSIONS.md](00-PILOTAGE/AGENT_PERMISSIONS.md) · [G5_TRANSITION_PROPOSAL.md](00-PILOTAGE/G5_TRANSITION_PROPOSAL.md) · [CONSOLIDATION_REPORT.md](00-PILOTAGE/CONSOLIDATION_REPORT.md) · [PHASE_B_REPORT.md](00-PILOTAGE/PHASE_B_REPORT.md) |
+| `00-PILOTAGE/` | Contexte, gouvernance, permissions, comptes rendus | [PROJECT_CONTEXT.md](00-PILOTAGE/PROJECT_CONTEXT.md) · [DEVELOPMENT_GOVERNANCE.md](00-PILOTAGE/DEVELOPMENT_GOVERNANCE.md) · [AGENT_PERMISSIONS.md](00-PILOTAGE/AGENT_PERMISSIONS.md) · [G5_TRANSITION_PROPOSAL.md](00-PILOTAGE/G5_TRANSITION_PROPOSAL.md) · [CONSOLIDATION_REPORT.md](00-PILOTAGE/CONSOLIDATION_REPORT.md) · [PHASE_B_REPORT.md](00-PILOTAGE/PHASE_B_REPORT.md) · [GITIGNORE_PROPOSAL.md](00-PILOTAGE/GITIGNORE_PROPOSAL.md) |
 | `01-PRODUCT/` | Périmètre MVP et règles métier | [MVP_SCOPE.md](01-PRODUCT/MVP_SCOPE.md) |
 | `02-DESIGN/` | Direction créative, UX, médias, accessibilité | [DESIGN_BRIEF.md](02-DESIGN/DESIGN_BRIEF.md) |
 | `03-TECHNICAL/` | Stack, données, sécurité, infrastructure, dépendances | [TECHNICAL_BASELINE.md](03-TECHNICAL/TECHNICAL_BASELINE.md) · [DEPENDENCY_POLICY.md](03-TECHNICAL/DEPENDENCY_POLICY.md) |
 | `04-QUALITY/` | Cibles, budgets, matrice de validation | [QUALITY_PLAN.md](04-QUALITY/QUALITY_PLAN.md) |
-| `05-EXECUTION/` | Séquencement, workflow, gates, autorisation G5 | [EXECUTION_PLAN.md](05-EXECUTION/EXECUTION_PLAN.md) · [DEVELOPMENT_WORKFLOW.md](05-EXECUTION/DEVELOPMENT_WORKFLOW.md) · [G5_AUTHORIZATION.md](05-EXECUTION/G5_AUTHORIZATION.md) |
+| `05-EXECUTION/` | Séquencement, workflow, gates, autorisation G5, audit technique | [EXECUTION_PLAN.md](05-EXECUTION/EXECUTION_PLAN.md) · [DEVELOPMENT_WORKFLOW.md](05-EXECUTION/DEVELOPMENT_WORKFLOW.md) · [G5_AUTHORIZATION.md](05-EXECUTION/G5_AUTHORIZATION.md) · [PHASE_C_TECHNICAL_AUDIT.md](05-EXECUTION/PHASE_C_TECHNICAL_AUDIT.md) |
 | `06-ECOSYSTEM/` | Référentiel technologique à trois niveaux | [TECH_STACK_REFERENCE.md](06-ECOSYSTEM/TECH_STACK_REFERENCE.md) |
 
 ## Par où commencer
@@ -62,6 +62,8 @@ tableau ci-dessous donne la correspondance principale.
 | `05-EXECUTION/EXECUTION_PLAN.md` | `08-partie-ii/ROADMAP_SPRINT_PLANNING.md`, `08-partie-ii/PONTS_ENTRE_SOUS_SPRINTS.md`, `08-partie-ii/SPRINT_02_PANIER_DEMANDE_ARCHITECTURE.md`, `08-partie-ii/SPRINT_03_INTEGRATIONS_QUALITE_EXPLOITATION.md` |
 | `05-EXECUTION/DEVELOPMENT_WORKFLOW.md` | `ROADMAP_SPRINT_PLANNING.md`, `PLAN_VALIDATION.md`, règles Git vérifiées en phase B |
 | `05-EXECUTION/G5_AUTHORIZATION.md` | `G5_TRANSITION_PROPOSAL.md`, `AUDIT_ECOSYSTEME_ET_AGENTIQUE.md`, capacités vérifiées en phase B |
+| `05-EXECUTION/PHASE_C_TECHNICAL_AUDIT.md` | Audit du dépôt : Git, structure, environnement, dépendances, configurations, commandes, tests |
+| `00-PILOTAGE/GITIGNORE_PROPOSAL.md` | Correction de configuration autonome (phase C) |
 | `06-ECOSYSTEM/TECH_STACK_REFERENCE.md` | `07-synthese/DECISIONS_ET_DIRECTIVES.md` §1 et §3, `05-architecture/COUTS_DEPENDENCIES.md`, `05-architecture/ETUDE_OPTIONS.md` |
 
 ## État de l’environnement au moment de l’organisation
