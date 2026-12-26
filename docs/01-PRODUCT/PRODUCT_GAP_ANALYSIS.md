@@ -530,15 +530,50 @@
 
 ---
 
-## 8. Décisions à prendre
+## 8. Décisions validées
 
-| # | Décision | Recommandation | Justification |
+**Statut : validées par le porteur le 26 décembre 2026 (UTC) — phase F.**
+
+| # | Décision | Résolution | Effet |
 |---|---|---|---|
-| D-F01 | Intégrer les 6 stories techniques proposées (modèle de données, API, composants, CI/CD, SEO, mentions légales) ? | **Oui, en 2 lots** : modèle de données + API + composants sont des prérequis bloquants ; CI/CD, SEO, mentions légales peuvent être planifiées plus tard | Sans modèle de données et API, aucune story de données ne peut démarrer |
-| D-F02 | Transformer P2-B10 en critères transversaux + audit final ? | **Oui** | Évite le double comptage et garantit que la qualité accompagne chaque story |
-| D-F03 | Mettre à jour D-20 pour réintégrer les documents Digital Experience ? | **Oui** | L’utilisateur les a explicitement réintroduits en phase F ; D-20 doit être mis à jour pour refléter cette décision |
-| D-F04 | Traiter P2-B09 (suivi financier) comme procédure opérationnelle plutôt que story de code ? | **Oui** | C’est un suivi manuel hors site (D-38) ; ce n’est pas une fonctionnalité du site |
-| D-F05 | Marquer P2-B01 comme prérequis satisfait ? | **Oui** | D-33 à D-43 sont validés ; ce n’est pas une story à exécuter |
+| D-F01 | Intégrer les 7 stories techniques proposées (modèle de données, API, environnements/secrets, composants, CI/CD, SEO, mentions légales) ? | **Validée — intégration complète** | Les 7 stories deviennent P2-B15 à P2-B21 et intègrent le backlog opérationnel |
+| D-F02 | Transformer P2-B10 en critères transversaux + audit final ? | **Validée** | P2-B10 devient un ensemble de critères appliqués à chaque story, avec un audit final en Sprint 7 |
+| D-F03 | Mettre à jour D-20 pour réintégrer les documents Digital Experience ? | **Validée** | Les trois systèmes Digital Experience sont applicables. D-20 est supersédé par la présente décision. Voir §8.1. |
+| D-F04 | Traiter P2-B09 (suivi financier) comme procédure opérationnelle plutôt que story de code ? | **Validée** | P2-B09 devient une procédure opérationnelle documentée, pas une story de développement |
+| D-F05 | Marquer P2-B01 comme prérequis satisfait ? | **Validée** | P2-B01 est marqué « prérequis satisfait » et sort du plan de sprints |
+
+### 8.1 Mise à jour de D-20 — réintégration des systèmes Digital Experience
+
+**Décision D-20 (historique) :** les documents Digital Experience étaient « mis de côté ».
+
+**Décision phase F (D-F03) :** le porteur les réintroduit explicitement. Ils sont applicables comme référentiels de conception.
+
+**Conséquences :**
+
+- Les trois documents sont copiés dans `docs/02-DESIGN/` et font foi pour la conception.
+- Leurs principes s’appliquent à chaque sprint touchant l’interface :
+  - **Design System** : tokens, hiérarchie, composants réutilisables, états.
+  - **UX & Quality System** : intention, parcours, feedback, états, quality gates.
+  - **3D & Motion Engineering System** : motion comme architecture, hiérarchie du mouvement, `prefers-reduced-motion`.
+- Le registre `Recherche documentaire/00-pilotage/REGISTRE_DECISIONS.md` **n’est pas modifié** (archive intacte). La présente décision fait foi dans `docs/`.
+
+**Limite :** la sophistication visuelle ne doit jamais compromettre la clarté, la stabilité, l’accessibilité ou la performance. Le motion est construit progressivement, jamais imposé artificiellement.
+
+### 8.2 Nouveau périmètre MVP
+
+Le périmètre MVP est enrichi des 7 stories techniques intégrées :
+
+| ID | Titre | Sprint | Type |
+|---|---|---|---|
+| P2-B15 | Modèle de données et migrations | 1 | Technique |
+| P2-B16 | Couche API | 1 | Technique |
+| P2-B17 | Environnements et secrets | 1 | Technique |
+| P2-B18 | Bibliothèque de composants | 2 | Technique |
+| P2-B19 | CI/CD | 7 | Technique |
+| P2-B20 | Socle SEO | 3 | Technique |
+| P2-B21 | Mentions légales et confidentialité | 7 | Fonctionnel / juridique |
+
+Voir [`MVP_SCOPE.md`](MVP_SCOPE.md) §1bis pour le périmètre complet.
 
 ---
 

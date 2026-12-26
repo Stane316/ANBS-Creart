@@ -53,7 +53,7 @@
 
 | ID | Titre | Sprint | Statut | Blocage | Notes |
 |---|---|---|---|---|---|
-| P2-B01 | Atelier d’arbitrage | — | **Prérequis satisfait** | — | D-33 à D-43 validés ; pas une story de code |
+| P2-B01 | Atelier d’arbitrage | — | **Prérequis satisfait** (D-F05) | — | D-33 à D-43 validés ; pas une story de code |
 | P2-B02 | Catalogue, catégories et fiches | 3 | **Planifiée** | Q-101 à Q-106 | Données de démonstration en attendant |
 | P2-B03 | Inventaire et manifeste des médias | 3 | **Planifiée** | Q-113 | Placeholders en attendant |
 | P2-B04 | Panier serveur et persistance | 4 | **Planifiée** | — | D-34 validé |
@@ -61,27 +61,23 @@
 | P2-B06 | Demande serveur et administration | 4 et 5 | **Planifiée** | Q-205/Q-503, Q-112 | Découpage en deux sprints |
 | P2-B07 | Intégration WhatsApp | 6 | **Planifiée** | Q-607 | Click-to-chat en repli |
 | P2-B08 | Authentification, rôles et sécurité | 1 | **Planifiée** | Q-110 | Modèle de rôles minimal en attendant |
-| P2-B09 | Suivi financier manuel | 5 | **Planifiée** | Q-108 | Procédure hors site, pas de code |
-| P2-B10 | UX, responsive et accessibilité | Transverse | **Planifiée** | — | Critères transversaux + audit final |
+| P2-B09 | Suivi financier manuel | 5 | **Procédure opérationnelle** (D-F04) | Q-108 | Documentée, pas de code |
+| P2-B10 | UX, responsive et accessibilité | Transverse | **Critères transversaux** (D-F02) | — | Appliqués à chaque story, audit final en Sprint 7 |
 | P2-B11 | Sauvegardes, export et portabilité | 7 | **Planifiée** | Q-604 | Stratégie documentée |
 | P2-B12 | Comparaison d’hébergement | 7 | **Planifiée** | Q-606 | Méthode validée (D-41) |
 | P2-B13 | Évolutions après MVP | — | **Hors MVP** | — | D-21, après observation |
 
-### 3.2 Stories techniques proposées (en attente de validation)
+### 3.2 Stories techniques intégrées (D-F01 validée)
 
-| ID proposé | Titre | Sprint | Statut | Justification |
+| ID | Titre | Sprint | Statut | Justification |
 |---|---|---|---|---|
-| P2-B15 | Modèle de données et migrations | 1 | **Proposée** | Aucune story ne porte le schéma ; prérequis bloquant |
-| P2-B16 | Couche API | 1 | **Proposée** | Aucune story ne spécifie les endpoints ; prérequis bloquant |
-| P2-B17 | Environnements et secrets | 1 | **Proposée** | Aucune story ne couvre la gestion des secrets |
-| P2-B18 | Bibliothèque de composants | 2 | **Proposée** | Aucune story ne porte les primitives ; prérequis de cohérence |
-| P2-B19 | CI/CD | 7 | **Proposée** | Aucune vérification automatique sur push |
-| P2-B20 | Socle SEO | 3 | **Proposée** | Aucune story ne prévoit sitemap, robots, métadonnées |
-| P2-B21 | Mentions légales et confidentialité | 7 | **Proposée** | Aucune story ne prévoit les pages légales |
-
-> **Ces stories ne sont pas intégrées au backlog.** Elles attendent une
-> validation humaine (voir
-> [`PRODUCT_GAP_ANALYSIS.md`](../01-PRODUCT/PRODUCT_GAP_ANALYSIS.md) §8).
+| P2-B15 | Modèle de données et migrations | 1 | **Intégrée — en cours** | Aucune story ne porte le schéma ; prérequis bloquant |
+| P2-B16 | Couche API | 1 | **Intégrée — en cours** | Aucune story ne spécifie les endpoints ; prérequis bloquant |
+| P2-B17 | Environnements et secrets | 1 | **Intégrée — en cours** | Aucune story ne couvre la gestion des secrets |
+| P2-B18 | Bibliothèque de composants | 2 | **Intégrée — planifiée** | Aucune story ne porte les primitives ; prérequis de cohérence |
+| P2-B19 | CI/CD | 7 | **Intégrée — planifiée** | Aucune vérification automatique sur push |
+| P2-B20 | Socle SEO | 3 | **Intégrée — planifiée** | Aucune story ne prévoit sitemap, robots, métadonnées |
+| P2-B21 | Mentions légales et confidentialité | 7 | **Intégrée — planifiée** | Aucune story ne prévoit les pages légales |
 
 ---
 
@@ -113,11 +109,11 @@
 
 | # | Décision | Recommandation | Statut |
 |---|---|---|---|
-| D-F01 | Intégrer les stories techniques proposées | Oui, en 2 lots | **En attente** |
-| D-F02 | Transformer P2-B10 en critères transversaux | Oui | **En attente** |
-| D-F03 | Mettre à jour D-20 pour réintégrer les documents Digital Experience | Oui | **En attente** |
-| D-F04 | Traiter P2-B09 comme procédure opérationnelle | Oui | **En attente** |
-| D-F05 | Marquer P2-B01 comme prérequis satisfait | Oui | **En attente** |
+| D-F01 | Intégrer les 7 stories techniques proposées | Oui, intégration complète | **Validée** — P2-B15 à P2-B21 intégrées |
+| D-F02 | Transformer P2-B10 en critères transversaux | Oui | **Validée** — critères appliqués à chaque story |
+| D-F03 | Mettre à jour D-20 pour réintégrer les documents Digital Experience | Oui | **Validée** — systèmes applicables, voir `docs/02-DESIGN/` |
+| D-F04 | Traiter P2-B09 comme procédure opérationnelle | Oui | **Validée** — procédure documentée, pas de code |
+| D-F05 | Marquer P2-B01 comme prérequis satisfait | Oui | **Validée** — sort du plan de sprints |
 
 ---
 

@@ -15,15 +15,24 @@
 
 ## 1. Vue d’ensemble
 
+**Décisions validées (D-F01 à D-F05) intégrées le 26 décembre 2026 (UTC).**
+
 | # | Nom | Stories | Prérequis | Statut |
 |---|---|---|---|---|
-| 1 | Socle de données et d’authentification | P2-B08 + 3 stories techniques proposées | Aucun | Planifié |
-| 2 | Design system et composants | P2-B10 (partielle) + 1 story technique proposée | Sprint 1 | Planifié |
-| 3 | Catalogue et médias | P2-B02, P2-B03 | Sprint 2 | Planifié |
+| 1 | Socle de données et d’authentification | P2-B08, P2-B15, P2-B16, P2-B17 | Aucun | **Planifié — en cours** |
+| 2 | Design system et composants | P2-B18 + critères transversaux P2-B10 | Sprint 1 | Planifié |
+| 3 | Catalogue et médias | P2-B02, P2-B03, P2-B20 | Sprint 2 | Planifié |
 | 4 | Panier et demande | P2-B04, P2-B05, P2-B06 (partielle) | Sprint 3 | Planifié |
-| 5 | Administration | P2-B06 (reste), P2-B09 | Sprint 4 | Planifié |
+| 5 | Administration | P2-B06 (reste) + procédure P2-B09 | Sprint 4 | Planifié |
 | 6 | Transmission WhatsApp | P2-B07 | Sprint 4 | Planifié |
-| 7 | Exploitation et déploiement | P2-B11, P2-B12 | Sprint 6 | Planifié |
+| 7 | Exploitation et déploiement | P2-B11, P2-B12, P2-B19, P2-B21 | Sprint 6 | Planifié |
+
+**Notes :**
+
+- P2-B01 est un **prérequis satisfait** (D-F05) — pas de sprint.
+- P2-B09 est une **procédure opérationnelle** (D-F04) — documentée, pas de code.
+- P2-B10 est un ensemble de **critères transversaux** (D-F02) — appliqués à chaque story, audit final en Sprint 7.
+- Les systèmes Digital Experience sont **applicables** (D-F03) — voir `docs/02-DESIGN/`.
 
 ---
 
@@ -48,9 +57,9 @@ Avoir une base de données PostgreSQL (Supabase) avec un schéma versionné, une
 | ID | Titre | Priorité | Valeur | Justification | Critères concernés |
 |---|---|---|---|---|---|
 | P2-B08 | Authentification, rôles et sécurité | Critique | Sécuriser l’accès aux données | Sans auth, ni panier, ni demande, ni admin | Matrice de permissions, médias publics/privés, secrets, journaux, révocation |
-| **P2-B15** (proposée) | Modèle de données et migrations | Critique | Fondation de toutes les données | Aucune story ne porte le schéma | Schéma versionné, migrations réversibles, données de démonstration marquées |
-| **P2-B16** (proposée) | Couche API | Critique | Contrat stable entre frontend et backend | Aucune story ne spécifie les endpoints | Endpoints documentés, erreurs typées, authentification, tests |
-| **P2-B17** (proposée) | Environnements et secrets | Importante | Séparer dev/test/prod, protéger les secrets | Aucun secret ne doit être exposé | Variables documentées, `.env` ignoré, rotation, environnements séparés |
+| P2-B15 | Modèle de données et migrations | Critique | Fondation de toutes les données | Aucune story ne porte le schéma | Schéma versionné, migrations réversibles, données de démonstration marquées |
+| P2-B16 | Couche API | Critique | Contrat stable entre frontend et backend | Aucune story ne spécifie les endpoints | Endpoints documentés, erreurs typées, authentification, tests |
+| P2-B17 | Environnements et secrets | Importante | Séparer dev/test/prod, protéger les secrets | Aucun secret ne doit être exposé | Variables documentées, `.env` ignoré, rotation, environnements séparés |
 
 ### D. Prérequis et dépendances
 

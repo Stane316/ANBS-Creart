@@ -161,13 +161,13 @@ Cet ordre est **d’exécution**. Il dit quoi construire en premier.
 
 | # | Nom | Objectif en une phrase | Stories principales | Bloquant externe |
 |---|---|---|---|---|
-| 1 | Socle de données et d’authentification | Avoir une base de données, une authentification et une API fonctionnelles | P2-B08 + stories techniques proposées | Q-110 (rôles) |
-| 2 | Design system et composants | Avoir une bibliothèque de composants réutilisables et accessibles | P2-B10 (partielle) | — |
-| 3 | Catalogue et médias | Afficher des créations avec catégories, fiches et médias | P2-B02, P2-B03 | Q-101 à Q-106, Q-113 |
+| 1 | Socle de données et d’authentification | Avoir une base de données, une authentification et une API fonctionnelles | P2-B08, P2-B15, P2-B16, P2-B17 | Q-110 (rôles) |
+| 2 | Design system et composants | Avoir une bibliothèque de composants réutilisables et accessibles | P2-B18 + critères transversaux P2-B10 | — |
+| 3 | Catalogue et médias | Afficher des créations avec catégories, fiches et médias | P2-B02, P2-B03, P2-B20 | Q-101 à Q-106, Q-113 |
 | 4 | Panier et demande | Permettre de sélectionner et de préparer une demande | P2-B04, P2-B05, P2-B06 (partielle) | Q-205/Q-503 |
-| 5 | Administration | Permettre à Vina de gérer catalogue, médias et demandes | P2-B06, P2-B09 | Q-112, Q-108 |
+| 5 | Administration | Permettre à Vina de gérer catalogue, médias et demandes | P2-B06 (reste) + procédure P2-B09 | Q-112, Q-108 |
 | 6 | Transmission WhatsApp | Transmettre une demande via WhatsApp | P2-B07 | Q-607 |
-| 7 | Exploitation et déploiement | Mettre en production de manière sûre et maintenable | P2-B11, P2-B12 | Q-604, Q-606 |
+| 7 | Exploitation et déploiement | Mettre en production de manière sûre et maintenable | P2-B11, P2-B12, P2-B19, P2-B21 | Q-604, Q-606 |
 
 ### Pourquoi sept et pas trois
 

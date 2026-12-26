@@ -18,7 +18,7 @@
 
 | ID | Titre | Sprint documentaire | Statut réel | MVP |
 |---|---|---|---|---|
-| P2-B01 | Atelier d’arbitrage avec le porteur et Vina | 01 | **Traité documentairement** — D-33 à D-43 validés ; ce n’est pas une story de code | Oui (prérequis) |
+| P2-B01 | Atelier d’arbitrage avec le porteur et Vina | 01 | **Prérequis satisfait** (D-F05) — D-33 à D-43 validés ; pas une story de code | Oui (prérequis) |
 | P2-B02 | Catalogue, catégories et fiches | 01 | **Ouvert** — Q-101 à Q-106 non résolus | Oui |
 | P2-B03 | Inventaire et manifeste des médias | 01 | **Ouvert** — aucun actif réel, droits inconnus | Oui |
 | P2-B04 | Panier serveur et persistance | 02 | **Ouvert** — périmètre validé (D-34), détails à spécifier | Oui |
@@ -26,11 +26,23 @@
 | P2-B06 | Demande serveur et administration | 02 | **Ouvert** — Q-205/Q-503 non résolus | Oui |
 | P2-B07 | Intégration WhatsApp | 03 | **Ouvert** — Q-607 non résolu, aucun compte | Oui |
 | P2-B08 | Authentification, rôles et sécurité | 02 | **Ouvert** — matrice de rôles à définir | Oui |
-| P2-B09 | Suivi financier manuel | 01 | **Ouvert** — rubriques à valider avec Vina | Oui (hors site) |
-| P2-B10 | UX, responsive et accessibilité | 01 et 03 | **Ouvert** — cible Q-602, aucun test exécuté | Oui |
+| P2-B09 | Suivi financier manuel | 01 | **Procédure opérationnelle** (D-F04) — suivi manuel hors site, pas de code | Oui (hors site) |
+| P2-B10 | UX, responsive et accessibilité | 01 et 03 | **Critères transversaux** (D-F02) — appliqués à chaque story + audit final | Oui |
 | P2-B11 | Sauvegardes, export et portabilité | 03 | **Ouvert** — Q-604 non résolu | Oui |
 | P2-B12 | Comparaison d’hébergement | 03 | **Ouvert** — méthode validée (D-41), fournisseur final ouvert (Q-606) | Oui (prérequis déploiement) |
 | P2-B13 | Évolutions après MVP | — | **Exclu** — D-21, après observation | Non |
+
+### 1bis. Stories techniques intégrées (D-F01)
+
+| ID | Titre | Sprint | Statut | MVP |
+|---|---|---|---|---|
+| P2-B15 | Modèle de données et migrations | 1 | **Intégrée** | Oui |
+| P2-B16 | Couche API | 1 | **Intégrée** | Oui |
+| P2-B17 | Environnements et secrets | 1 | **Intégrée** | Oui |
+| P2-B18 | Bibliothèque de composants | 2 | **Intégrée** | Oui |
+| P2-B19 | CI/CD | 7 | **Intégrée** | Oui |
+| P2-B20 | Socle SEO | 3 | **Intégrée** | Oui |
+| P2-B21 | Mentions légales et confidentialité | 7 | **Intégrée** | Oui |
 
 ---
 

@@ -1,8 +1,8 @@
 # Documentation opérationnelle — ANBS’ Créart
 
-**Version :** 1.4 — phase F, planification des sprints
+**Version :** 1.5 — phase F close, Sprint 1 lancé
 **Date :** 26 décembre 2026 (UTC)
-**Statut :** roadmap et plan de sprints proposés ; **G5 non autorisée** ; une User Story livrée et vérifiée
+**Statut :** décisions D-F01 à D-F05 validées ; **Sprint 1 en cours** ; une User Story livrée et vérifiée
 **Branche :** `arena/7f26b3c2-anbs-creart`
 
 ## Objet de ce dossier

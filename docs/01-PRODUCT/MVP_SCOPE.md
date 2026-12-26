@@ -9,6 +9,30 @@
 > et ne crée pas de spécifications nouvelles. Les critères observables sont
 > des **cibles de vérification future**, pas des résultats.
 
+## 1bis. Périmètre MVP enrichi (phase F — D-F01)
+
+**Décision D-F01 validée :** les 7 stories techniques proposées sont intégrées au périmètre MVP.
+
+| ID | Titre | Sprint | Type | Justification |
+|---|---|---|---|---|
+| P2-B15 | Modèle de données et migrations | 1 | Technique | Fondation de toutes les données ; aucune story ne la portait |
+| P2-B16 | Couche API | 1 | Technique | Contrat stable frontend/backend ; aucune story ne la spécifiait |
+| P2-B17 | Environnements et secrets | 1 | Technique | Protection des secrets ; aucune story ne la couvrait |
+| P2-B18 | Bibliothèque de composants | 2 | Technique | Réutilisabilité et cohérence ; aucune story ne la portait |
+| P2-B19 | CI/CD | 7 | Technique | Vérification automatique ; aucune story ne la prévoyait |
+| P2-B20 | Socle SEO | 3 | Technique | Référencement ; aucune story ne le prévoyait |
+| P2-B21 | Mentions légales et confidentialité | 7 | Fonctionnel / juridique | Conformité avant production ; aucune story ne le prévoyait |
+
+**Conséquences sur le périmètre :**
+
+- Le Sprint 1 porte désormais 4 stories (P2-B08, P2-B15, P2-B16, P2-B17).
+- Le Sprint 2 porte P2-B18 en plus des critères transversaux P2-B10.
+- Le Sprint 3 porte P2-B20 en plus de P2-B02 et P2-B03.
+- Le Sprint 7 porte P2-B19 et P2-B21 en plus de P2-B11 et P2-B12.
+- P2-B10 devient un ensemble de critères transversaux (D-F02).
+- P2-B09 devient une procédure opérationnelle (D-F04).
+- P2-B01 est un prérequis satisfait (D-F05).
+
 ## 1. Périmètre MVP
 
 | ID | Exigence | Statut documentaire | Références |
