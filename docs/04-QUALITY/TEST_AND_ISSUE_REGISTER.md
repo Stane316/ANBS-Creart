@@ -180,7 +180,91 @@ Commande de vérification complète : `npm run verify`.
 
 ---
 
-## 6. Sources
+## 6. Tests du Sprint 2 — Design system et composants
+
+### 6.1 Vérifications statiques
+
+| ID | Commande | Résultat | Preuve |
+|---|---|---|---|
+| S2-01 | `npm run typecheck` | **Réussi** — 0 erreur | Code de retour 0 |
+| S2-02 | `npm run lint` | **Réussi** — 0 erreur, 0 avertissement | Code de retour 0 |
+| S2-03 | `npm run build` | **Réussi** — 325,28 kB JS / 29,35 kB CSS | Code de retour 0 |
+| S2-04 | `npm run verify` | **Réussi** — chaîne complète | Code de retour 0 |
+
+### 6.2 Tests de composants (`vitest`)
+
+| Suite | Fichier | Tests | Résultat |
+|---|---|---|---|
+| `Container` | `ui/primitives/Container.test.tsx` | 6 | Réussis |
+| `Stack` | `ui/primitives/Stack.test.tsx` | 7 | Réussis |
+| `Grid` | `ui/primitives/Grid.test.tsx` | 5 | Réussis |
+| `Text` | `ui/primitives/Text.test.tsx` | 8 | Réussis |
+| `Heading` | `ui/primitives/Heading.test.tsx` | 6 | Réussis |
+| `Button` | `ui/primitives/Button.test.tsx` | 11 | Réussis |
+| `Icon` | `ui/primitives/Icon.test.tsx` | 7 | Réussis |
+| `Divider` | `ui/primitives/Divider.test.tsx` | 5 | Réussis |
+| `Field` | `ui/components/Field.test.tsx` | 6 | Réussis |
+| `Select` | `ui/components/Select.test.tsx` | 10 | Réussis |
+| `Textarea` | `ui/components/Textarea.test.tsx` | 7 | Réussis |
+| `Card` | `ui/components/Card.test.tsx` | 10 | Réussis |
+| `Badge` | `ui/components/Badge.test.tsx` | 5 | Réussis |
+| `Alert` | `ui/components/Alert.test.tsx` | 8 | Réussis |
+| `Modal` | `ui/components/Modal.test.tsx` | 15 | Réussis |
+| `Toast` | `ui/components/Toast.test.tsx` | 10 | Réussis |
+
+**Total Sprint 2 : 126 tests de composants, 0 échoué.**
+
+### 6.3 Tests de tokens (`node:test`)
+
+Fichier : `tests/tokens.test.ts` — **13 tests, 0 échoué**.
+
+| ID | Vérification |
+|---|---|
+| T-01 | Tokens de couleur obligatoires définis |
+| T-02 | Échelle typographique complète (11 tailles, 11 interlignes) |
+| T-03 | Texte courant ≥ 4,5:1 (6 paires) |
+| T-04 | Couleurs sémantiques ≥ 4,5:1 sur leur surface (5 paires) |
+| T-05 | Boutons pleins ≥ 4,5:1 (4 paires) |
+| T-06 | Anneau de focus ≥ 3:1 (2 paires) |
+| T-07 | Texte discret : ≥ 3:1 **et** < 4,5:1 (garde-fou) |
+| T-08 | Échelle d’espacement strictement croissante |
+| T-09 | Bloc `prefers-reduced-motion` présent |
+| T-10 | Aucune règle `@font-face` (limite R-01 figée) |
+| T-11 | Aucune couleur brute hors du bloc `:root` |
+| T-12 | Aucune classe `-[#…]` dans composants et pages |
+| T-13 | Tokens exposés à Tailwind (`@theme inline`) |
+
+### 6.4 Total du projet
+
+| Suite | Tests |
+|---|---|
+| Unitaires (`node:test`) | 55 |
+| Composants (`vitest`) | 145 |
+| **Total** | **200** |
+
+### 6.5 Défauts détectés et corrigés pendant le Sprint 2
+
+| ID | Défaut | Correction |
+|---|---|---|
+| S2-A01 | 8 usages de `--creart-radius` (token supprimé) — rayons passés à zéro sans erreur | Migration vers `rounded-control` |
+| S2-A02 | Messages d’erreur à 3,70:1 (sous AA) | Passage à `--creart-error` |
+| S2-A03 | Nettoyage DOM absent (`globals: false`) — requêtes ambiguës | `afterEach(cleanup)` dans `tests/setup.ts` |
+| S2-A04 | Séparateur nommé sans nom accessible | `aria-labelledby` |
+| S2-A05 | `max-w-container-lg` inexistant | `max-w-page-lg` |
+
+### 6.6 Vérifications non exécutées
+
+| Vérification | Raison |
+|---|---|
+| Rendu réel en navigateur | Aucun binaire navigateur téléchargeable (HTTP 000 sur les CDN) |
+| Responsive sur 3 largeurs | Dépend de la vérification précédente |
+| Accessibilité automatisée (axe, Lighthouse) | Dépend de la vérification précédente |
+| Audit manuel au lecteur d’écran | Aucun lecteur d’écran dans l’environnement |
+| Performance réelle | Dépend de la vérification précédente |
+
+---
+
+## 7. Sources
 
 - [`QUALITY_PLAN.md`](QUALITY_PLAN.md) — cibles et matrice de validation.
 - [`PHASE_E_IMPLEMENTATION_REVIEW.md`](../05-EXECUTION/PHASE_E_IMPLEMENTATION_REVIEW.md) — rapport de revue.

@@ -1,11 +1,15 @@
 import { NavLink, Outlet } from 'react-router-dom'
 
+import { Container, Text } from '../ui'
+
 /**
  * Structure commune des pages.
  *
- * Une seule « balise de phase » par page est garantie par `h1` unique
- * dans chaque route. Le lien d'évitement permet d'atteindre le contenu
- * principal directement au clavier.
+ * Assemblée à partir des primitives du Design System : la coquille ne
+ * porte aucune valeur visuelle propre. Une seule « balise de phase » par
+ * page est garantie par un `h1` unique dans chaque route. Le lien
+ * d'évitement permet d'atteindre le contenu principal directement au
+ * clavier.
  */
 export function Layout() {
   return (
@@ -14,13 +18,17 @@ export function Layout() {
         Aller au contenu principal
       </a>
 
-      <header className="border-b border-[var(--creart-line)]">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-6 py-5">
-          <NavLink to="/" className="text-lg tracking-wide">
+      <header className="border-b border-line">
+        <Container
+          size="lg"
+          className="flex flex-wrap items-center justify-between gap-md py-lg"
+        >
+          <NavLink to="/" className="font-display text-heading-s">
             ANBS’ Créart
           </NavLink>
+
           <nav aria-label="Navigation principale">
-            <ul className="flex gap-6 text-sm">
+            <ul className="flex gap-lg text-body-s">
               <li>
                 <NavLink
                   to="/"
@@ -40,23 +48,22 @@ export function Layout() {
               </li>
             </ul>
           </nav>
-        </div>
+        </Container>
       </header>
 
-      <main
-        id="contenu-principal"
-        className="mx-auto w-full max-w-5xl flex-1 px-6 py-10"
-      >
-        <Outlet />
+      <main id="contenu-principal" className="flex-1">
+        <Container size="lg" className="py-2xl">
+          <Outlet />
+        </Container>
       </main>
 
-      <footer className="border-t border-[var(--creart-line)]">
-        <div className="mx-auto max-w-5xl px-6 py-6 text-sm text-[var(--creart-ink-muted)]">
-          <p>
+      <footer className="border-t border-line">
+        <Container size="lg" className="py-lg">
+          <Text size="body-s" tone="muted">
             Site en construction. Aucun prix, aucune quantité et aucun statut de
             disponibilité ne sont publiés pour l’instant.
-          </p>
-        </div>
+          </Text>
+        </Container>
       </footer>
     </div>
   )

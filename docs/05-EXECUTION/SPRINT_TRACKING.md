@@ -37,8 +37,8 @@
 
 | # | Nom | Statut | Début | Fin | Validation |
 |---|---|---|---|---|---|
-| 1 | Socle de données et d’authentification | **Planifié** | — | — | — |
-| 2 | Design system et composants | **Planifié** | — | — | — |
+| 1 | Socle de données et d’authentification | **Implémenté — en attente de validation** | 26 déc. 2026 | 26 déc. 2026 | En attente |
+| 2 | Design system et composants | **Implémenté — en attente de validation** | 26 déc. 2026 | 26 déc. 2026 | En attente |
 | 3 | Catalogue et médias | **Planifié** | — | — | — |
 | 4 | Panier et demande | **Planifié** | — | — | — |
 | 5 | Administration | **Planifié** | — | — | — |
@@ -71,10 +71,10 @@
 
 | ID | Titre | Sprint | Statut | Justification |
 |---|---|---|---|---|
-| P2-B15 | Modèle de données et migrations | 1 | **Intégrée — en cours** | Aucune story ne porte le schéma ; prérequis bloquant |
-| P2-B16 | Couche API | 1 | **Intégrée — en cours** | Aucune story ne spécifie les endpoints ; prérequis bloquant |
-| P2-B17 | Environnements et secrets | 1 | **Intégrée — en cours** | Aucune story ne couvre la gestion des secrets |
-| P2-B18 | Bibliothèque de composants | 2 | **Intégrée — planifiée** | Aucune story ne porte les primitives ; prérequis de cohérence |
+| P2-B15 | Modèle de données et migrations | 1 | **Implémentée — en attente de validation** | Aucune story ne porte le schéma ; prérequis bloquant |
+| P2-B16 | Couche API | 1 | **Implémentée — en attente de validation** | Aucune story ne spécifie les endpoints ; prérequis bloquant |
+| P2-B17 | Environnements et secrets | 1 | **Implémentée — en attente de validation** | Aucune story ne couvre la gestion des secrets |
+| P2-B18 | Bibliothèque de composants | 2 | **Implémentée — en attente de validation** | Aucune story ne porte les primitives ; prérequis de cohérence |
 | P2-B19 | CI/CD | 7 | **Intégrée — planifiée** | Aucune vérification automatique sur push |
 | P2-B20 | Socle SEO | 3 | **Intégrée — planifiée** | Aucune story ne prévoit sitemap, robots, métadonnées |
 | P2-B21 | Mentions légales et confidentialité | 7 | **Intégrée — planifiée** | Aucune story ne prévoit les pages légales |
@@ -127,9 +127,9 @@
 | P2-B05 | Formulaire | Q-107 | P2-B02 | 4 | 17 unitaires + 19 composants | D-36 |
 | P2-B06 | Demande/admin | Q-205/Q-503, Q-112 | P2-B04, P2-B08 | 4, 5 | À définir | D-05, D-26, D-39 |
 | P2-B07 | WhatsApp | Q-607 | P2-B06 | 6 | À définir | D-30, D-42 |
-| P2-B08 | Auth | Q-110 | — | 1 | À définir | D-27 |
+| P2-B08 | Auth | Q-110 | — | 1 | 12 unitaires | D-27 |
 | P2-B09 | Suivi financier | Q-108 | — | 5 | — | D-38 |
-| P2-B10 | UX/a11y | Q-602 | — | Transverse | À définir | — |
+| P2-B10 | UX/a11y | Q-602 | — | Transverse | 13 tests de tokens | — |
 | P2-B11 | Sauvegardes | Q-604 | P2-B12 | 7 | À définir | — |
 | P2-B12 | Hébergement | Q-606 | — | 7 | — | D-41 |
 

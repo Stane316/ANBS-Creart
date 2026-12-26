@@ -1,31 +1,297 @@
 @import "tailwindcss";
 
-/*
- * Tokens et styles globaux d'ANBS' Créart.
- *
- * D-43 : Tailwind CSS pour les utilitaires, CSS pour les tokens,
- * l'accessibilité et les adaptations. Aucune palette n'est inventée :
- * les valeurs ci-dessous sont des propositions de mise en œuvre de
- * la direction artistique du moodboard, à valider avec Vina (Q-101).
- */
+/* ==========================================================================
+   ANBS' Créart — Design tokens
+   P2-B18 — Bibliothèque de composants / P2-B10 — Accessibilité
+
+   D-43 : Tailwind CSS pour les utilitaires, CSS pour les tokens globaux,
+   l'accessibilité et les adaptations.
+
+   ⚠️  STATUT DES VALEURS — ne pas les présenter comme validées.
+   La palette, la typographie et les rayons ci-dessous sont des
+   PROPOSITIONS DE MISE EN ŒUVRE de la direction artistique (D-19, D-43).
+   Ils restent ouverts : Q-101 (palette), Q-303 (place du violet),
+   Q-305 (usages typographiques), Q-402 (validation des actifs par Vina).
+   Aucune police web n'est chargée : la pile de secours est utilisée telle
+   quelle (anomalie R-01 du registre des tests).
+
+   Structure :
+     1. Couleur
+     2. Typographie
+     3. Espacement
+     4. Rayons
+     5. Élévation
+     6. Mouvement
+     7. Z-index
+     8. Dimensions de composants
+     9. Mappage vers Tailwind (`@theme inline`)
+    10. Styles de base et accessibilité
+   ========================================================================== */
 
 :root {
-  /* Palette — proposition de mise en œuvre, à confirmer (Q-101) */
-  --creart-paper: #faf7f2;
-  --creart-surface: #ffffff;
-  --creart-ink: #2b2622;
-  --creart-ink-muted: #5f574f;
-  --creart-line: #e3dcd2;
-  --creart-thread: #a8763e;
+  /* ------------------------------------------------------------------
+     1. COULEUR
+     ------------------------------------------------------------------ */
 
-  /* Échelle typographique */
-  --creart-font-display: "Cormorant Garamond", "Georgia", serif;
-  --creart-font-body: "Jost", "Inter", system-ui, sans-serif;
+  /* Neutres — structure principale de l'interface */
+  --creart-paper: #faf7f2;          /* fond de page */
+  --creart-surface: #ffffff;        /* surface surélevée (carte, champ) */
+  --creart-surface-muted: #f2ede6;  /* surface discrète (zone inerte) */
+  --creart-ink: #2b2622;            /* texte principal */
+  --creart-ink-muted: #5f574f;      /* texte secondaire */
+  --creart-ink-subtle: #8a8178;     /* texte discret — non conforme au contraste AA, réservé aux éléments désactivés */
+  --creart-line: #e3dcd2;           /* bordure standard */
+  --creart-line-strong: #c9beb0;    /* bordure marquée */
 
-  /* Mise en page */
+  /* Marque — utilisée avec parcimonie (CTA, focus, indicateurs) */
+  --creart-thread: #a8763e;         /* accent décoratif et anneau de focus */
+  --creart-thread-strong: #7d5327;  /* accent lisible en texte courant */
+  --creart-thread-soft: #f3e8db;    /* fond d'accent discret */
+
+  /* États interactifs — jamais déduits, toujours explicites */
+  --creart-ink-hover: #17130f;
+  --creart-ink-active: #0d0b09;
+  --creart-surface-hover: #f7f3ec;
+  --creart-surface-active: #efe9e0;
+
+  /* Sémantique — réservée à sa fonction, jamais décorative */
+  --creart-success: #2e6b3e;
+  --creart-success-surface: #e6f2e9;
+  --creart-warning: #8a5a00;
+  --creart-warning-surface: #fdf0d5;
+  --creart-error: #b3261e;
+  --creart-error-hover: #8c1d18;
+  --creart-error-active: #6f1611;
+  --creart-error-surface: #fbe6e4;
+  --creart-info: #1f5f8b;
+  --creart-info-surface: #e4eff7;
+
+  /* Focus — contraste ≥ 3:1 sur paper et sur surface */
+  --creart-focus: #a8763e;
+
+  /* ------------------------------------------------------------------
+     2. TYPOGRAPHIE
+     Aucun @font-face : les polices déclarées ne sont pas chargées.
+     ------------------------------------------------------------------ */
+  --creart-font-display: "Cormorant Garamond", "Georgia", "Times New Roman", serif;
+  --creart-font-body: "Jost", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --creart-text-display: clamp(2.25rem, 1.6rem + 2.8vw, 3.25rem);
+  --creart-leading-display: 1.05;
+  --creart-text-heading-xl: clamp(1.875rem, 1.35rem + 2.2vw, 2.5rem);
+  --creart-leading-heading-xl: 1.1;
+  --creart-text-heading-l: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  --creart-leading-heading-l: 1.15;
+  --creart-text-heading-m: 1.5rem;
+  --creart-leading-heading-m: 1.25;
+  --creart-text-heading-s: 1.25rem;
+  --creart-leading-heading-s: 1.3;
+  --creart-text-body-l: 1.125rem;
+  --creart-leading-body-l: 1.6;
+  --creart-text-body-m: 1rem;
+  --creart-leading-body-m: 1.6;
+  --creart-text-body-s: 0.875rem;
+  --creart-leading-body-s: 1.55;
+  --creart-text-caption: 0.8125rem;
+  --creart-leading-caption: 1.45;
+  --creart-text-label: 0.8125rem;
+  --creart-leading-label: 1.4;
+  --creart-text-micro: 0.75rem;
+  --creart-leading-micro: 1.4;
+
+  --creart-tracking-tight: -0.01em;
+  --creart-tracking-wide: 0.08em;
+  --creart-tracking-label: 0.06em;
+
+  --creart-weight-regular: 400;
+  --creart-weight-medium: 500;
+  --creart-weight-semibold: 600;
+
+  /* ------------------------------------------------------------------
+     3. ESPACEMENT — base 4 px
+     ------------------------------------------------------------------ */
+  --creart-space-2xs: 0.25rem;
+  --creart-space-xs: 0.5rem;
+  --creart-space-sm: 0.75rem;
+  --creart-space-md: 1rem;
+  --creart-space-lg: 1.5rem;
+  --creart-space-xl: 2rem;
+  --creart-space-2xl: 3rem;
+  --creart-space-3xl: 4rem;
+  --creart-space-4xl: 6rem;
+
+  --creart-gutter: clamp(1.25rem, 1rem + 2vw, 3rem);
+  --creart-section-y: clamp(3rem, 2rem + 4vw, 6rem);
   --creart-measure: 68ch;
-  --creart-radius: 0.25rem;
+
+  /* ------------------------------------------------------------------
+     4. RAYONS
+     ------------------------------------------------------------------ */
+  --creart-radius-none: 0;
+  --creart-radius-control: 0.375rem;
+  --creart-radius-card: 0.75rem;
+  --creart-radius-pill: 9999px;
+
+  /* ------------------------------------------------------------------
+     5. ÉLÉVATION — la profondeur renforce la hiérarchie, jamais partout
+     ------------------------------------------------------------------ */
+  --creart-shadow-sm: 0 1px 2px rgb(43 38 34 / 0.06);
+  --creart-shadow-card: 0 1px 2px rgb(43 38 34 / 0.06), 0 8px 24px rgb(43 38 34 / 0.06);
+  --creart-shadow-raised: 0 2px 4px rgb(43 38 34 / 0.08), 0 16px 40px rgb(43 38 34 / 0.12);
+  --creart-shadow-overlay: 0 24px 64px rgb(43 38 34 / 0.24);
+  --creart-overlay: rgb(43 38 34 / 0.5);
+
+  /* ------------------------------------------------------------------
+     6. MOUVEMENT — sobre, hiérarchisé, désactivable
+     ------------------------------------------------------------------ */
+  --creart-duration-fast: 120ms;
+  --creart-duration-base: 200ms;
+  --creart-duration-slow: 320ms;
+  --creart-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --creart-ease-emphasized: cubic-bezier(0.3, 0, 0, 1);
+  --creart-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* ------------------------------------------------------------------
+     7. Z-INDEX — ordre strict, jamais de valeur arbitraire
+     ------------------------------------------------------------------ */
+  --creart-z-base: 0;
+  --creart-z-raised: 10;
+  --creart-z-sticky: 100;
+  --creart-z-overlay: 900;
+  --creart-z-modal: 1000;
+  --creart-z-toast: 1100;
+
+  /* ------------------------------------------------------------------
+     8. DIMENSIONS DE COMPOSANTS — cible tactile ≥ 44 px en taille md
+     ------------------------------------------------------------------ */
+  --creart-control-h-sm: 2.25rem;   /* 36 px */
+  --creart-control-h-md: 2.75rem;   /* 44 px — WCAG 2.2 cible confortable */
+  --creart-control-h-lg: 3rem;      /* 48 px */
+  --creart-container-sm: 40rem;
+  --creart-container-md: 48rem;
+  --creart-container-lg: 64rem;
+  --creart-container-xl: 80rem;
+  --creart-modal-sm: 26rem;
+  --creart-modal-md: 36rem;
+  --creart-modal-lg: 48rem;
 }
+
+/* ------------------------------------------------------------------
+   9. MAPPAGE VERS TAILWIND
+   `inline` : Tailwind injecte la référence de variable dans les
+   utilitaires au lieu d'émettre sa propre valeur. Les `--creart-*`
+   restent la source de vérité unique.
+   ------------------------------------------------------------------ */
+@theme inline {
+  --color-paper: var(--creart-paper);
+  --color-surface: var(--creart-surface);
+  --color-surface-muted: var(--creart-surface-muted);
+  --color-ink: var(--creart-ink);
+  --color-ink-muted: var(--creart-ink-muted);
+  --color-ink-subtle: var(--creart-ink-subtle);
+  --color-line: var(--creart-line);
+  --color-line-strong: var(--creart-line-strong);
+
+  --color-thread: var(--creart-thread);
+  --color-thread-strong: var(--creart-thread-strong);
+  --color-thread-soft: var(--creart-thread-soft);
+
+  --color-ink-hover: var(--creart-ink-hover);
+  --color-ink-active: var(--creart-ink-active);
+  --color-surface-hover: var(--creart-surface-hover);
+  --color-surface-active: var(--creart-surface-active);
+
+  --color-success: var(--creart-success);
+  --color-success-surface: var(--creart-success-surface);
+  --color-warning: var(--creart-warning);
+  --color-warning-surface: var(--creart-warning-surface);
+  --color-error: var(--creart-error);
+  --color-error-hover: var(--creart-error-hover);
+  --color-error-active: var(--creart-error-active);
+  --color-error-surface: var(--creart-error-surface);
+  --color-info: var(--creart-info);
+  --color-info-surface: var(--creart-info-surface);
+  --color-focus: var(--creart-focus);
+
+  --font-display: var(--creart-font-display);
+  --font-body: var(--creart-font-body);
+
+  --text-display: var(--creart-text-display);
+  --text-display--line-height: var(--creart-leading-display);
+  --text-heading-xl: var(--creart-text-heading-xl);
+  --text-heading-xl--line-height: var(--creart-leading-heading-xl);
+  --text-heading-l: var(--creart-text-heading-l);
+  --text-heading-l--line-height: var(--creart-leading-heading-l);
+  --text-heading-m: var(--creart-text-heading-m);
+  --text-heading-m--line-height: var(--creart-leading-heading-m);
+  --text-heading-s: var(--creart-text-heading-s);
+  --text-heading-s--line-height: var(--creart-leading-heading-s);
+  --text-body-l: var(--creart-text-body-l);
+  --text-body-l--line-height: var(--creart-leading-body-l);
+  --text-body-m: var(--creart-text-body-m);
+  --text-body-m--line-height: var(--creart-leading-body-m);
+  --text-body-s: var(--creart-text-body-s);
+  --text-body-s--line-height: var(--creart-leading-body-s);
+  --text-caption: var(--creart-text-caption);
+  --text-caption--line-height: var(--creart-leading-caption);
+  --text-label: var(--creart-text-label);
+  --text-label--line-height: var(--creart-leading-label);
+  --text-micro: var(--creart-text-micro);
+  --text-micro--line-height: var(--creart-leading-micro);
+
+  --spacing-2xs: var(--creart-space-2xs);
+  --spacing-xs: var(--creart-space-xs);
+  --spacing-sm: var(--creart-space-sm);
+  --spacing-md: var(--creart-space-md);
+  --spacing-lg: var(--creart-space-lg);
+  --spacing-xl: var(--creart-space-xl);
+  --spacing-2xl: var(--creart-space-2xl);
+  --spacing-3xl: var(--creart-space-3xl);
+  --spacing-4xl: var(--creart-space-4xl);
+  --spacing-gutter: var(--creart-gutter);
+  --spacing-section: var(--creart-section-y);
+  --spacing-control-sm: var(--creart-control-h-sm);
+  --spacing-control-md: var(--creart-control-h-md);
+  --spacing-control-lg: var(--creart-control-h-lg);
+
+  /* Préfixe `page` : ne pas écraser les largeurs par défaut de Tailwind. */
+  --container-page-sm: var(--creart-container-sm);
+  --container-page-md: var(--creart-container-md);
+  --container-page-lg: var(--creart-container-lg);
+  --container-page-xl: var(--creart-container-xl);
+  --container-modal-sm: var(--creart-modal-sm);
+  --container-modal-md: var(--creart-modal-md);
+  --container-modal-lg: var(--creart-modal-lg);
+
+  --color-overlay: var(--creart-overlay);
+
+  --radius-none: var(--creart-radius-none);
+  --radius-control: var(--creart-radius-control);
+  --radius-card: var(--creart-radius-card);
+  --radius-pill: var(--creart-radius-pill);
+
+  --shadow-sm: var(--creart-shadow-sm);
+  --shadow-card: var(--creart-shadow-card);
+  --shadow-raised: var(--creart-shadow-raised);
+  --shadow-overlay: var(--creart-shadow-overlay);
+
+  --ease-standard: var(--creart-ease-standard);
+  --ease-emphasized: var(--creart-ease-emphasized);
+  --ease-exit: var(--creart-ease-exit);
+
+  --animate-fade-in: creart-fade-in var(--creart-duration-base) var(--creart-ease-standard) both;
+  --animate-slide-up: creart-slide-up var(--creart-duration-base) var(--creart-ease-emphasized) both;
+  --animate-spin: creart-spin var(--creart-duration-slow) linear infinite;
+
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+}
+
+/* ==========================================================================
+   10. STYLES DE BASE ET ACCESSIBILITÉ
+   ========================================================================== */
 
 *,
 *::before,
@@ -35,6 +301,8 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  /* Le défilement lisse est désactivé par le bloc reduced-motion ci-dessous */
+  scroll-behavior: smooth;
 }
 
 body {
@@ -43,8 +311,8 @@ body {
   background-color: var(--creart-paper);
   color: var(--creart-ink);
   font-family: var(--creart-font-body);
-  font-size: 1rem;
-  line-height: 1.6;
+  font-size: var(--creart-text-body-m);
+  line-height: var(--creart-leading-body-m);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -52,9 +320,9 @@ h1,
 h2,
 h3 {
   font-family: var(--creart-font-display);
-  font-weight: 500;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  font-weight: var(--creart-weight-medium);
+  letter-spacing: var(--creart-tracking-tight);
+  margin: 0;
 }
 
 a {
@@ -83,37 +351,22 @@ textarea {
   position: absolute;
   left: -9999px;
   top: 0;
-  z-index: 100;
-  padding: 0.75rem 1rem;
+  z-index: var(--creart-z-toast);
+  padding: var(--creart-space-sm) var(--creart-space-md);
   background: var(--creart-ink);
   color: var(--creart-paper);
   text-decoration: none;
 }
 
 .skip-link:focus {
-  left: 1rem;
-  top: 1rem;
+  left: var(--creart-space-md);
+  top: var(--creart-space-md);
 }
 
 /* Focus visible — jamais retiré, toujours explicite */
 :focus-visible {
-  outline: 2px solid var(--creart-thread);
+  outline: 2px solid var(--creart-focus);
   outline-offset: 2px;
-}
-
-/*
- * Préférence de mouvement réduit — respectée sans dégrader la compréhension.
- * La page reste utilisable sans aucune animation.
- */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
 }
 
 /* Texte visible pour l'assistance, masqué visuellement */
@@ -132,4 +385,58 @@ textarea {
 /* Mesure de lecture : le texte ne s'étire jamais sur toute la largeur */
 .measure {
   max-width: var(--creart-measure);
+}
+
+/* Verrouillage du défilement pendant une modale ouverte */
+body[data-scroll-locked="true"] {
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   ANIMATIONS — désactivées par le bloc reduced-motion ci-dessous
+   ========================================================================== */
+
+@keyframes creart-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes creart-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes creart-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   MOUVEMENT RÉDUIT — respecté sans dégrader la compréhension.
+   La page reste entièrement utilisable sans aucune animation.
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

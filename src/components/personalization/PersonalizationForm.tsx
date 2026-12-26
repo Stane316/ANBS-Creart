@@ -76,7 +76,7 @@ export function PersonalizationForm() {
       }}
     >
       <fieldset className="border-0 p-0">
-        <legend className="text-sm font-medium uppercase tracking-widest text-[var(--creart-ink-muted)]">
+        <legend className="text-sm font-medium uppercase tracking-widest text-ink-muted">
           Votre demande
         </legend>
 
@@ -92,11 +92,11 @@ export function PersonalizationForm() {
                 >
                   {field.label}
                   {field.required ? (
-                    <span className="ml-2 text-xs text-[var(--creart-thread)]">
+                    <span className="ml-2 text-xs text-ink-muted">
                       obligatoire
                     </span>
                   ) : (
-                    <span className="ml-2 text-xs text-[var(--creart-ink-muted)]">
+                    <span className="ml-2 text-xs text-ink-muted">
                       facultatif
                     </span>
                   )}
@@ -110,7 +110,7 @@ export function PersonalizationForm() {
                     onChange={(event) => setValue(field.id, event.target.value)}
                     aria-invalid={isMissing || undefined}
                     aria-describedby={isMissing ? `erreur-${field.id}` : undefined}
-                    className="mt-2 w-full rounded-[var(--creart-radius)] border border-[var(--creart-line)] bg-[var(--creart-surface)] px-3 py-2"
+                    className="mt-2 w-full rounded-control border border-line bg-surface px-3 py-2"
                   >
                     <option value="">Choisir…</option>
                     {field.options?.map((option) => (
@@ -128,14 +128,14 @@ export function PersonalizationForm() {
                     onChange={(event) => setValue(field.id, event.target.value)}
                     aria-invalid={isMissing || undefined}
                     aria-describedby={isMissing ? `erreur-${field.id}` : undefined}
-                    className="mt-2 w-full rounded-[var(--creart-radius)] border border-[var(--creart-line)] bg-[var(--creart-surface)] px-3 py-2"
+                    className="mt-2 w-full rounded-control border border-line bg-surface px-3 py-2"
                   />
                 )}
 
                 {isMissing ? (
                   <p
                     id={`erreur-${field.id}`}
-                    className="mt-2 text-sm text-[var(--creart-thread)]"
+                    className="mt-2 text-sm text-error"
                   >
                     {field.label} est obligatoire pour préparer la demande.
                   </p>
@@ -150,7 +150,7 @@ export function PersonalizationForm() {
               className="block text-sm font-medium"
             >
               Lot de disponibilité
-              <span className="ml-2 text-xs text-[var(--creart-ink-muted)]">
+              <span className="ml-2 text-xs text-ink-muted">
                 facultatif
               </span>
             </label>
@@ -161,7 +161,7 @@ export function PersonalizationForm() {
               onChange={(event) =>
                 setState((current) => ({ ...current, lot: event.target.value }))
               }
-              className="mt-2 w-full rounded-[var(--creart-radius)] border border-[var(--creart-line)] bg-[var(--creart-surface)] px-3 py-2"
+              className="mt-2 w-full rounded-control border border-line bg-surface px-3 py-2"
             >
               <option value="">Aucun lot choisi</option>
               {LOTS.map((lot) => (
@@ -170,7 +170,7 @@ export function PersonalizationForm() {
                 </option>
               ))}
             </select>
-            <p className="mt-2 text-sm text-[var(--creart-ink-muted)]">
+            <p className="mt-2 text-sm text-ink-muted">
               Les lots affichés sont des exemples de démonstration : aucun lot
               réel n’est encore publié.
             </p>
@@ -181,12 +181,12 @@ export function PersonalizationForm() {
       <div className="mt-8 flex flex-wrap items-center gap-4">
         <button
           type="submit"
-          className="rounded-[var(--creart-radius)] bg-[var(--creart-ink)] px-6 py-2 text-[var(--creart-paper)]"
+          className="rounded-control bg-ink px-6 py-2 text-paper"
         >
           Préparer ma demande
         </button>
 
-        <p aria-live="polite" className="text-sm text-[var(--creart-ink-muted)]">
+        <p aria-live="polite" className="text-sm text-ink-muted">
           {submitted
             ? missing.length > 0
               ? `${missing.length} champ${missing.length > 1 ? 's' : ''} obligatoire${missing.length > 1 ? 's' : ''} à compléter.`
@@ -198,7 +198,7 @@ export function PersonalizationForm() {
       {submitted && ready ? (
         <section
           aria-labelledby="recapitulatif-titre"
-          className="mt-10 border-t border-[var(--creart-line)] pt-8"
+          className="mt-10 border-t border-line pt-8"
         >
           <h2
             id="recapitulatif-titre"
@@ -210,14 +210,14 @@ export function PersonalizationForm() {
           <dl className="mt-6 grid gap-3">
             {prepareLines(state).map((line) => (
               <div key={line.label} className="grid gap-1 sm:grid-cols-[12rem_1fr]">
-                <dt className="text-sm text-[var(--creart-ink-muted)]">{line.label}</dt>
+                <dt className="text-sm text-ink-muted">{line.label}</dt>
                 <dd className="m-0">{line.value}</dd>
               </div>
             ))}
           </dl>
 
           <h3 className="mt-8 text-lg">Message prêt à envoyer</h3>
-          <pre className="mt-3 overflow-x-auto whitespace-pre-wrap rounded-[var(--creart-radius)] border border-[var(--creart-line)] bg-[var(--creart-surface)] p-4 text-sm">
+          <pre className="mt-3 overflow-x-auto whitespace-pre-wrap rounded-control border border-line bg-surface p-4 text-sm">
             {message}
           </pre>
 
@@ -227,7 +227,7 @@ export function PersonalizationForm() {
               onClick={() => {
                 void copyMessage()
               }}
-              className="rounded-[var(--creart-radius)] border border-[var(--creart-line)] px-5 py-2"
+              className="rounded-control border border-line px-5 py-2"
             >
               {copyState === 'copied'
                 ? 'Copié'
@@ -249,12 +249,12 @@ export function PersonalizationForm() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-[var(--creart-radius)] bg-[var(--creart-ink)] px-5 py-2 text-[var(--creart-paper)]"
+                className="rounded-control bg-ink px-5 py-2 text-paper"
               >
                 Ouvrir dans WhatsApp
               </a>
             ) : (
-              <p className="text-sm text-[var(--creart-ink-muted)]">
+              <p className="text-sm text-ink-muted">
                 Le lien WhatsApp n’est pas encore configuré. Copiez le texte et
                 envoyez-le depuis votre application de messagerie.
               </p>
