@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+/*
+ * Tokens et styles globaux d'ANBS' Créart.
+ *
+ * D-43 : Tailwind CSS pour les utilitaires, CSS pour les tokens,
+ * l'accessibilité et les adaptations. Aucune palette n'est inventée :
+ * les valeurs ci-dessous sont des propositions de mise en œuvre de
+ * la direction artistique du moodboard, à valider avec Vina (Q-101).
+ */
+
+:root {
+  /* Palette — proposition de mise en œuvre, à confirmer (Q-101) */
+  --creart-paper: #faf7f2;
+  --creart-surface: #ffffff;
+  --creart-ink: #2b2622;
+  --creart-ink-muted: #5f574f;
+  --creart-line: #e3dcd2;
+  --creart-thread: #a8763e;
+
+  /* Échelle typographique */
+  --creart-font-display: "Cormorant Garamond", "Georgia", serif;
+  --creart-font-body: "Jost", "Inter", system-ui, sans-serif;
+
+  /* Mise en page */
+  --creart-measure: 68ch;
+  --creart-radius: 0.25rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--creart-paper);
+  color: var(--creart-ink);
+  font-family: var(--creart-font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--creart-font-display);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.15em;
+}
+
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* Raccourci clavier « Aller au contenu principal » — jamais de piège clavier */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--creart-ink);
+  color: var(--creart-paper);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* Focus visible — jamais retiré, toujours explicite */
+:focus-visible {
+  outline: 2px solid var(--creart-thread);
+  outline-offset: 2px;
+}
+
+/*
+ * Préférence de mouvement réduit — respectée sans dégrader la compréhension.
+ * La page reste utilisable sans aucune animation.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Texte visible pour l'assistance, masqué visuellement */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Mesure de lecture : le texte ne s'étire jamais sur toute la largeur */
+.measure {
+  max-width: var(--creart-measure);
+}
