@@ -1,13 +1,18 @@
 # DEVELOPMENT_WORKFLOW — ANBS’ Créart
 
-**Version :** 2.0 — consolidé après la phase E
+**Version :** 2.1 — consolidé après les phases E et F
 **Date :** 26 décembre 2026 (UTC)
 **Statut :** workflow d’implémentation consolidé ; **G5 non autorisée**
 **Prérequis :** [AGENT_PERMISSIONS.md](../00-PILOTAGE/AGENT_PERMISSIONS.md), [DEPENDENCY_POLICY.md](../03-TECHNICAL/DEPENDENCY_POLICY.md)
-**Référence :** [PHASE_E_IMPLEMENTATION_REVIEW.md](PHASE_E_IMPLEMENTATION_REVIEW.md) §10
+**Références :** [PHASE_E_IMPLEMENTATION_REVIEW.md](PHASE_E_IMPLEMENTATION_REVIEW.md) §10, [SPRINT_PLAN.md](SPRINT_PLAN.md)
 
 > **Portée.** Ce cycle s’applique **après ouverture de G5**. Il ne vaut pas
 > autorisation d’implémenter.
+>
+> **Changement v2.1.** La version 2.1 ajoute le cycle visuel d’exécution des
+> sprints, le contenu obligatoire du rapport de sprint (dont les instructions
+> de vérification humaine) et la section sur les outils de vérification,
+> conformément à la phase F.
 >
 > **Changement v2.0.** La version 1.0 décrivait le cycle d’une User Story
 > isolée. La version 2.0 formalise le cycle d’un **sprint complet**, avec
@@ -33,6 +38,37 @@
 Un sprint regroupe un ou plusieurs lots cohérents de User Stories. L’agent
 exécute les quatorze étapes ci-dessous sans validation intermédiaire, puis
 présente le sprint pour validation humaine.
+
+### 2.0 Cycle visuel
+
+```text
+SPRINT PLANIFIÉ
+       ↓
+LANCEMENT AUTORISÉ
+       ↓
+ANALYSE DU SPRINT
+       ↓
+IMPLÉMENTATION AUTONOME
+       ↓
+TESTS ET VÉRIFICATIONS
+       ↓
+CORRECTIONS ET RÉGRESSIONS
+       ↓
+REVUE VISUELLE ET TECHNIQUE
+       ↓
+DOCUMENTATION ET COMMITS
+       ↓
+PUSH SUR LA BRANCHE DE TRAVAIL
+       ↓
+RAPPORT COMPLET
+       ↓
+VALIDATION HUMAINE
+       ↓
+SPRINT SUIVANT
+```
+
+**Le sprint suivant ne commence jamais avant validation explicite du sprint
+terminé.**
 
 | # | Étape | Contenu | Sortie |
 |---|---|---|---|
@@ -394,16 +430,78 @@ Le rapport de sprint doit contenir :
 
 | Section | Contenu |
 |---|---|
-| Résultat général | État du sprint, niveau de conformité, principales conclusions |
-| User Stories | Identifiants vérifiés, critères satisfaits / partiels / non satisfaits |
-| Qualité technique | État du code, architecture, dépendances, sécurité, risques |
-| Tests et stabilité | Tests exécutés, résultats, régressions, vérifications visuelles, anomalies |
-| Ajustements | Corrections effectuées, ajustements nécessaires, éléments reportés |
-| Workflow | Ce qui a fonctionné, difficultés, améliorations, autonomie atteinte |
-| Livraison | Branche, commits, push |
-| Préparation du sprint suivant | Conditions satisfaites, points en attente, blocages |
+| A. Résultat fonctionnel | Objectif du sprint, User Stories réalisées, fonctionnalités disponibles, critères satisfaits, éléments incomplets |
+| B. Modifications techniques | Fichiers importants, architecture, dépendances, changements de données, décisions techniques |
+| C. Vérifications | Tests exécutés, résultats, régressions, inspection visuelle, responsive, accessibilité, performance, SEO, motion |
+| D. Résultats mesurables | Mesures disponibles, conditions de test, limites |
+| E. Git | Branche, commits, push, Pull Request éventuelle, état du travail |
+| F. Instructions pour vérification humaine | Commandes, variables, parcours à tester, URL, points précis à vérifier |
+| G. Points bloquants et recommandations | Problème, impact, solutions, recommandation, conséquences, décision attendue |
+
+### 9.1 Section F — instructions pour vérification humaine (obligatoire)
+
+L’agent doit expliquer clairement ce que l’utilisateur doit exécuter ou vérifier :
+
+- les dépendances à installer, si elles ne le sont pas déjà ;
+- la commande de démarrage ;
+- la commande de build ;
+- les commandes de tests utiles ;
+- les variables d’environnement à renseigner, **sans révéler de secrets** ;
+- les parcours à tester manuellement ;
+- les URL ou pages à consulter ;
+- les points précis nécessitant une vérification humaine.
+
+Les commandes doivent être **celles qui existent réellement dans le projet**, pas des commandes génériques. Pour ce projet :
+
+```bash
+npm install
+npm run dev
+npm run build
+npm run test
+npm run test:ui
+npm run verify
+```
+
+L’objectif est que l’utilisateur puisse reproduire les vérifications essentielles sur sa propre machine.
+
+### 9.2 Conclusion explicite
+
+Le rapport se termine par l’une de ces trois mentions :
+
+- **Sprint terminé, en attente de validation.**
+- **Sprint terminé avec réserve.**
+- **Sprint incomplet, blocage identifié.**
 
 **Ne jamais présenter un résultat comme validé s’il n’a pas été testé.**
+
+---
+
+## 9bis. Outils de vérification
+
+Selon les besoins réels du sprint, l’agent peut utiliser ou installer des outils permettant notamment :
+
+| Besoin | Outils possibles |
+|---|---|
+| Automatisation du navigateur | Playwright, Puppeteer |
+| Tests end-to-end | Playwright, Cypress |
+| Inspection responsive | Navigateur, outils de développement |
+| Captures d’écran | Playwright, Puppeteer |
+| Analyse d’accessibilité | axe-core, pa11y, Lighthouse |
+| Analyse SEO | Lighthouse, outils en ligne |
+| Analyse de performance | Lighthouse, WebPageTest |
+| Analyse des bundles | rollup-plugin-visualizer, source-map-explorer |
+| Tests de régression | Tests automatisés, captures comparatives |
+
+**Ces outils ne sont pas imposés systématiquement.** L’agent choisit ceux qui
+sont pertinents, vérifie leur compatibilité et évite les installations
+inutiles.
+
+**Contrainte de l’environnement actuel :** les CDN de téléchargement de
+navigateurs (Playwright, Puppeteer) sont injoignables. Les tests de
+composants (jsdom) sont une substitution partielle, jamais un équivalent.
+
+**La responsabilité de vérifier le résultat ne doit pas être transférée à
+l’utilisateur simplement parce qu’un outil pourrait être utilisé.**
 
 ---
 

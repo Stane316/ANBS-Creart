@@ -1,8 +1,8 @@
 # Documentation opérationnelle — ANBS’ Créart
 
-**Version :** 1.3 — phase E, revue de la première implémentation
+**Version :** 1.4 — phase F, planification des sprints
 **Date :** 26 décembre 2026 (UTC)
-**Statut :** première implémentation examinée ; **G5 non autorisée** ; une User Story livrée et vérifiée
+**Statut :** roadmap et plan de sprints proposés ; **G5 non autorisée** ; une User Story livrée et vérifiée
 **Branche :** `arena/7f26b3c2-anbs-creart`
 
 ## Objet de ce dossier
@@ -25,11 +25,11 @@ Il reste la source de vérité détaillée lorsque `docs/` renvoie vers lui.
 | Dossier | Contenu | Document |
 |---|---|---|
 | `00-PILOTAGE/` | Contexte, gouvernance, permissions, comptes rendus | [PROJECT_CONTEXT.md](00-PILOTAGE/PROJECT_CONTEXT.md) · [DEVELOPMENT_GOVERNANCE.md](00-PILOTAGE/DEVELOPMENT_GOVERNANCE.md) · [AGENT_PERMISSIONS.md](00-PILOTAGE/AGENT_PERMISSIONS.md) · [G5_TRANSITION_PROPOSAL.md](00-PILOTAGE/G5_TRANSITION_PROPOSAL.md) · [CONSOLIDATION_REPORT.md](00-PILOTAGE/CONSOLIDATION_REPORT.md) · [PHASE_B_REPORT.md](00-PILOTAGE/PHASE_B_REPORT.md) · [GITIGNORE_PROPOSAL.md](00-PILOTAGE/GITIGNORE_PROPOSAL.md) |
-| `01-PRODUCT/` | Périmètre MVP et règles métier | [MVP_SCOPE.md](01-PRODUCT/MVP_SCOPE.md) |
-| `02-DESIGN/` | Direction créative, UX, médias, accessibilité | [DESIGN_BRIEF.md](02-DESIGN/DESIGN_BRIEF.md) |
+| `01-PRODUCT/` | Périmètre MVP, règles métier, audit du backlog, lacunes | [MVP_SCOPE.md](01-PRODUCT/MVP_SCOPE.md) · [PRODUCT_BACKLOG_AUDIT.md](01-PRODUCT/PRODUCT_BACKLOG_AUDIT.md) · [PRODUCT_GAP_ANALYSIS.md](01-PRODUCT/PRODUCT_GAP_ANALYSIS.md) |
+| `02-DESIGN/` | Direction créative, UX, médias, accessibilité, systèmes Digital Experience | [DESIGN_BRIEF.md](02-DESIGN/DESIGN_BRIEF.md) · [DIGITAL_EXPERIENCE_DESIGN_SYSTEM.md](02-DESIGN/DIGITAL_EXPERIENCE_DESIGN_SYSTEM.md) · [DIGITAL_EXPERIENCE_UX_QUALITY_SYSTEM.md](02-DESIGN/DIGITAL_EXPERIENCE_UX_QUALITY_SYSTEM.md) · [DIGITAL_EXPERIENCE_3D_MOTION_ENGINEERING_SYSTEM.md](02-DESIGN/DIGITAL_EXPERIENCE_3D_MOTION_ENGINEERING_SYSTEM.md) |
 | `03-TECHNICAL/` | Stack, données, sécurité, infrastructure, dépendances | [TECHNICAL_BASELINE.md](03-TECHNICAL/TECHNICAL_BASELINE.md) · [DEPENDENCY_POLICY.md](03-TECHNICAL/DEPENDENCY_POLICY.md) |
 | `04-QUALITY/` | Cibles, budgets, matrice de validation, registre des tests | [QUALITY_PLAN.md](04-QUALITY/QUALITY_PLAN.md) · [TEST_AND_ISSUE_REGISTER.md](04-QUALITY/TEST_AND_ISSUE_REGISTER.md) |
-| `05-EXECUTION/` | Séquencement, workflow, gates, autorisation G5, audit technique, revue d’implémentation | [EXECUTION_PLAN.md](05-EXECUTION/EXECUTION_PLAN.md) · [DEVELOPMENT_WORKFLOW.md](05-EXECUTION/DEVELOPMENT_WORKFLOW.md) · [G5_AUTHORIZATION.md](05-EXECUTION/G5_AUTHORIZATION.md) · [PHASE_C_TECHNICAL_AUDIT.md](05-EXECUTION/PHASE_C_TECHNICAL_AUDIT.md) · [PHASE_D_IMPLEMENTATION_LOG.md](05-EXECUTION/PHASE_D_IMPLEMENTATION_LOG.md) · [PHASE_E_IMPLEMENTATION_REVIEW.md](05-EXECUTION/PHASE_E_IMPLEMENTATION_REVIEW.md) |
+| `05-EXECUTION/` | Séquencement, workflow, gates, autorisation G5, audit technique, revue d’implémentation, roadmap, plan de sprints, suivi | [EXECUTION_PLAN.md](05-EXECUTION/EXECUTION_PLAN.md) · [DEVELOPMENT_WORKFLOW.md](05-EXECUTION/DEVELOPMENT_WORKFLOW.md) · [G5_AUTHORIZATION.md](05-EXECUTION/G5_AUTHORIZATION.md) · [PHASE_C_TECHNICAL_AUDIT.md](05-EXECUTION/PHASE_C_TECHNICAL_AUDIT.md) · [PHASE_D_IMPLEMENTATION_LOG.md](05-EXECUTION/PHASE_D_IMPLEMENTATION_LOG.md) · [PHASE_E_IMPLEMENTATION_REVIEW.md](05-EXECUTION/PHASE_E_IMPLEMENTATION_REVIEW.md) · [DEVELOPMENT_ROADMAP.md](05-EXECUTION/DEVELOPMENT_ROADMAP.md) · [SPRINT_PLAN.md](05-EXECUTION/SPRINT_PLAN.md) · [SPRINT_TRACKING.md](05-EXECUTION/SPRINT_TRACKING.md) |
 | `06-ECOSYSTEM/` | Référentiel technologique à trois niveaux | [TECH_STACK_REFERENCE.md](06-ECOSYSTEM/TECH_STACK_REFERENCE.md) |
 
 ## Par où commencer
@@ -40,7 +40,9 @@ Il reste la source de vérité détaillée lorsque `docs/` renvoie vers lui.
 4. **Connaître le périmètre à construire** → [MVP_SCOPE.md](01-PRODUCT/MVP_SCOPE.md)
 5. **Connaître la stack et les règles de dépendances** → [TECH_STACK_REFERENCE.md](06-ECOSYSTEM/TECH_STACK_REFERENCE.md) · [DEPENDENCY_POLICY.md](03-TECHNICAL/DEPENDENCY_POLICY.md)
 6. **Connaître le cycle d’implémentation** → [DEVELOPMENT_WORKFLOW.md](05-EXECUTION/DEVELOPMENT_WORKFLOW.md)
-7. **Décider de l’ouverture de G5** → [G5_AUTHORIZATION.md](05-EXECUTION/G5_AUTHORIZATION.md) · [PHASE_B_REPORT.md](00-PILOTAGE/PHASE_B_REPORT.md)
+7. **Comprendre l’audit du backlog et les lacunes** → [PRODUCT_BACKLOG_AUDIT.md](01-PRODUCT/PRODUCT_BACKLOG_AUDIT.md) · [PRODUCT_GAP_ANALYSIS.md](01-PRODUCT/PRODUCT_GAP_ANALYSIS.md)
+8. **Connaître la roadmap et le plan de sprints** → [DEVELOPMENT_ROADMAP.md](05-EXECUTION/DEVELOPMENT_ROADMAP.md) · [SPRINT_PLAN.md](05-EXECUTION/SPRINT_PLAN.md) · [SPRINT_TRACKING.md](05-EXECUTION/SPRINT_TRACKING.md)
+9. **Décider de l’ouverture de G5** → [G5_AUTHORIZATION.md](05-EXECUTION/G5_AUTHORIZATION.md) · [PHASE_B_REPORT.md](00-PILOTAGE/PHASE_B_REPORT.md)
 
 ## Correspondance avec l’archive
 
@@ -67,6 +69,12 @@ tableau ci-dessous donne la correspondance principale.
 | `05-EXECUTION/PHASE_D_IMPLEMENTATION_LOG.md` | Journal d’implémentation de la première User Story (avec erratum de la phase E) |
 | `04-QUALITY/TEST_AND_ISSUE_REGISTER.md` | Registre des tests exécutés et des anomalies (phase E) |
 | `05-EXECUTION/PHASE_E_IMPLEMENTATION_REVIEW.md` | Revue de la première implémentation (phase E) |
+| `01-PRODUCT/PRODUCT_BACKLOG_AUDIT.md` | Audit du backlog P2-B01 à P2-B13 (phase F) |
+| `01-PRODUCT/PRODUCT_GAP_ANALYSIS.md` | Analyse des lacunes et propositions (phase F) |
+| `05-EXECUTION/DEVELOPMENT_ROADMAP.md` | Roadmap de développement (phase F) |
+| `05-EXECUTION/SPRINT_PLAN.md` | Plan officiel des sprints (phase F) |
+| `05-EXECUTION/SPRINT_TRACKING.md` | Suivi centralisé des sprints et stories (phase F) |
+| `02-DESIGN/DIGITAL_EXPERIENCE_*.md` | Systèmes de conception Digital Experience (réintroduits en phase F) |
 | `06-ECOSYSTEM/TECH_STACK_REFERENCE.md` | `07-synthese/DECISIONS_ET_DIRECTIVES.md` §1 et §3, `05-architecture/COUTS_DEPENDENCIES.md`, `05-architecture/ETUDE_OPTIONS.md` |
 
 ## État de l’environnement
