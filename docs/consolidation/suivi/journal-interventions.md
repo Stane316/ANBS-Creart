@@ -96,7 +96,7 @@ Ce journal consigne **uniquement les interventions réellement réalisées**.
 
 - **Vague :** 2
 - **Chantiers :** C-05, C-06, C-07, C-18
-- **Commit :** `à compléter après commit`
+- **Commit :** `d466db3`
 - **Fichiers modifiés :** 8 — 1 suppression, 2 créations, 5 modifications
 
 **Suppressions**
