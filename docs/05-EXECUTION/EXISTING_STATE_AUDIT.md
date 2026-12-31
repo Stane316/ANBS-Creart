@@ -193,6 +193,57 @@ Ils sont listés en §3.2 et §3.3.
 
 ---
 
+### 5.6 État réel de `main` — ce qui n’y est pas
+
+Constat vérifié le 26 décembre 2026 :
+
+```text
+$ git ls-tree -r --name-only origin/main | wc -l
+57
+```
+
+`origin/main` (commit `8afb4f1`) ne contient **que 57 fichiers** :
+
+| Contenu de `main` | Fichiers |
+|---|---:|
+| `BLUEPRINT_ANBS_CREART.md` | 1 |
+| `Recherche documentaire/` | 56 |
+| **Total** | **57** |
+
+**Ce qui n’existe PAS sur `main` :**
+
+| Élément | Fichiers absents de `main` |
+|---|---:|
+| **`docs/` — intégralité** | **43** |
+| `Recherche documentaire/08-partie-ii/sprint-01/` | 6 |
+| `supabase/` | 3 |
+| `.env.example` | 1 |
+| `.gitignore` | 1 |
+| **Total manquant** | **54** |
+
+> **Conséquence directe.** Si le nouveau frontend est poussé sur `main`
+> **sans** fusionner la PR #1 au préalable, `main` ne recevra que le nouveau
+> frontend. Les **43 fichiers de `docs/`**, les **6 fichiers du sprint-01**,
+> `supabase/` et les deux fichiers de configuration **resteront absents de
+> `main`**.
+>
+> Ce serait la perte de toute la documentation opérationnelle — précisément
+> ce que la mission de nettoyage devait éviter.
+>
+> **Les 54 fichiers ne sont pas perdus** : ils sont dans la branche de
+> travail et dans la PR #1. Mais ils ne seront sur `main` que si la PR est
+> fusionnée.
+
+### Précision sur `.gitignore` et `.env.example`
+
+Ces deux fichiers **n’existent pas sur `main`**. Ils ont été créés pendant
+la branche de travail (phases A et C).
+
+Ils ne peuvent donc pas être « récupérés sur `main` » : ils viendront soit
+de la fusion de la PR #1, soit du nouveau frontend qui les apportera.
+
+---
+
 ## 6. Décisions attendues
 
 | # | Décision | Bloquant pour |
@@ -201,7 +252,7 @@ Ils sont listés en §3.2 et §3.3.
 | 2 | **Mettre à jour les 16 documents** aux liens morts | La navigation documentaire |
 | 3 | **Statuer sur `DESIGN_TOKENS.md` et `COMPONENT_GUIDE.md`** : les conserver comme référence de l’ancienne base, ou les marquer obsolètes | La clarté du corpus design |
 | 4 | **Vérifier le `.gitignore` du nouveau frontend** avant son premier commit | La sécurité des secrets |
-| 5 | **Fusionner la PR #1 avant de pousser sur `main`** | L’intégrité de l’historique |
+| 5 | **Fusionner la PR #1 avant de pousser sur `main`** — sinon les 43 fichiers de `docs/`, les 6 fichiers du sprint-01, `supabase/` et les deux configurations restent absents de `main` | **La préservation de la documentation** |
 
 > **Aucune de ces décisions n’a été appliquée.** Elles sont proposées, pas
 > réalisées.

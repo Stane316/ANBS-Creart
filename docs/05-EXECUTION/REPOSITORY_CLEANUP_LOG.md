@@ -242,17 +242,30 @@ prolongement direct de `main` sans divergence.
 protégée et nécessite une décision explicite.
 
 > **Point critique à connaître avant de pousser sur `main`.**
-> `origin/main` est encore au commit `8afb4f1` (« first commit »).
+> `origin/main` est encore au commit `8afb4f1` (« first commit ») et ne
+> contient **que 57 fichiers** : `BLUEPRINT_ANBS_CREART.md` et 56 fichiers de
+> `Recherche documentaire/`.
+>
+> **Ce qui n’existe pas sur `main` : 54 fichiers.**
+>
+> | Élément | Fichiers absents de `main` |
+> |---|---:|
+> | `docs/` — intégralité | **43** |
+> | `Recherche documentaire/08-partie-ii/sprint-01/` | 6 |
+> | `supabase/` | 3 |
+> | `.env.example` | 1 |
+> | `.gitignore` | 1 |
 >
 > Deux chemins sont possibles, et ils ne sont pas équivalents :
 >
 > | Chemin | Conséquence |
 > |---|---|
-> | **Fusionner la PR #1**, puis pousser le nouveau frontend | `main` reçoit les 15 commits, dont la documentation. Aucune divergence. **Chemin recommandé.** |
-> | **Pousser directement sur `main` sans fusionner** | `main` reçoit le nouveau frontend mais **pas** la documentation des 15 commits. La branche de travail et `main` divergent alors, et les 15 commits deviennent orphelins. |
+> | **Fusionner la PR #1**, puis pousser le nouveau frontend | `main` reçoit les 54 fichiers, dont toute la documentation opérationnelle. Aucune divergence. **Chemin recommandé.** |
+> | **Pousser directement sur `main` sans fusionner** | `main` reçoit le nouveau frontend mais **pas** les 54 fichiers. Les 43 documents de `docs/`, le modèle de données `supabase/` et les deux configurations restent absents de `main`. |
 >
-> Si le second chemin est choisi, les 15 commits de la branche de travail
-> devront être réintégrés dans `main` par un second merge.
+> Si le second chemin est choisi, les 54 fichiers devront être réintégrés
+> dans `main` par un second merge. Ils ne sont pas perdus — ils sont dans la
+> branche de travail et dans la PR #1 — mais ils ne seront pas sur `main`.
 
 ---
 
