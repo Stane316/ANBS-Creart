@@ -40,7 +40,7 @@ Ce journal consigne **uniquement les interventions réellement réalisées**.
 
 - **Vague :** 1
 - **Chantiers :** C-01, C-02, C-03, C-15
-- **Commit :** `à compléter après commit`
+- **Commit :** `ab4456f`
 - **Fichiers modifiés :** 150 — 128 suppressions, 18 renommages, 4 modifications
 
 **Suppressions**
@@ -92,11 +92,76 @@ Ce journal consigne **uniquement les interventions réellement réalisées**.
 
 ---
 
+### 26/12/2026 — Vague 2 : outillage et fiabilisation
+
+- **Vague :** 2
+- **Chantiers :** C-05, C-06, C-07, C-18
+- **Commit :** `à compléter après commit`
+- **Fichiers modifiés :** 8 — 1 suppression, 2 créations, 5 modifications
+
+**Suppressions**
+
+| Élément | Volume |
+|---|---|
+| `bun.lock` | 1 fichier, 68 Ko |
+
+**Créations**
+
+| Fichier | Contenu |
+|---|---|
+| `LICENSES.md` | Notices de licences tierces |
+| `docs/consolidation/vagues/vague-02-outillage.md` | Bilan de la vague (§9 à §12) |
+
+**Modifications**
+
+| Fichier | Changement |
+|---|---|
+| `package.json` | Nom, version, description, 3 scripts ajoutés, `clean` corrigé |
+| `README.md` | Réécriture complète — le modèle AI Studio est remplacé |
+| `.gitignore` | Règle `bun.lock` / `bun.lockb` |
+| `src/components/ui/Dock.tsx` | Notice de provenance React Bits ajoutée |
+| `docs/consolidation/` | Backlog, journal, README de consolidation mis à jour |
+
+**Vérifications exécutées**
+
+| Vérification | Résultat |
+|---|---|
+| `npm ci` | **Succès** — 63 paquets, 0 vulnérabilité |
+| `npm test` | **14 tests, 14 réussis**, 0 échec, 0 sauté |
+| `npm run typecheck` | **Succès** — exit 0 |
+| `npm run build` | **Succès** — 2150 modules |
+| `npm run verify` | **Succès** — exit 0 |
+
+**Constat notable**
+
+Les 14 tests existaient mais **n’étaient jamais exécutables** : aucun script
+ne les lançait, et `node --test` seul échoue sur les imports TypeScript sans
+extension. Le runner `tsx`, déjà installé, les résout.
+
+**Problèmes restants**
+
+| Problème | Gravité | Suite |
+|---|---|---|
+| **Licence de Corbel non identifiée** (3 691 l.) | **Élevée** | **Bloque la clôture de C-18** — décision requise |
+| Aucun fichier `LICENSE` à la racine | Moyenne | Décision requise |
+| Plugin mort dans `vite.config.ts` | Faible | Signalé, non corrigé |
+| `.env.example` obsolète (`GEMINI_API_KEY`) | Faible | Signalé, non corrigé |
+| `metadata.json` obsolète (capacité Gemini) | Faible | Signalé, non corrigé |
+| `autoprefixer` inutilisé | Faible | Signalé, non corrigé |
+| Outils de build en `dependencies` | Faible | Signalé, non corrigé |
+| Aucun linter installé | Faible | Signalé, non corrigé |
+| Bundle JS de 653 Ko (gzip 195 Ko) | Moyenne | C-14 / vague 5 |
+| Rendu visuel non vérifié | **Élevé** | **Revue humaine requise** |
+
+**Validation humaine : obtenue** (vague 2 lancée sur demande explicite).
+
+---
+
 ## Préparation documentaire (hors développement)
 
 | Date | Action | Commit |
 |---|---|---|
-| 26/12/2026 | Création du programme de consolidation et de sa structure documentaire | `à compléter` |
+| 26/12/2026 | Création du programme de consolidation et de sa structure documentaire | `57824f8` |
 
 > Cette entrée concerne la **documentation du programme**, pas une
 > intervention sur le code.

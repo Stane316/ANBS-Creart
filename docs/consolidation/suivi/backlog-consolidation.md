@@ -34,10 +34,10 @@
 
 | ID | Chantier | Statut | Critère d’acceptation |
 |---|---|---|---|
-| **C-05** | Résolution npm / Bun | À faire | `bun.lock` absent ; `package-lock.json` présent ; README cohérent |
-| **C-06** | Métadonnées du projet | À faire | `package.json` → `anbs-creart` ; version réelle ; README projet |
-| **C-07** | Scripts de test | À faire | `npm test` exécute les 14 tests ; résultat documenté |
-| **C-18** | Licences tierces | À faire | Notices Corbel et React Bits présentes |
+| **C-05** | Résolution npm / Bun | **Terminé** | `bun.lock` supprimé + règle `.gitignore` ; `package-lock.json` présent ; `npm ci` vérifié ; README réécrit |
+| **C-06** | Métadonnées du projet | **Terminé** | `name` → `anbs-creart` ; `version` → `0.1.0` ; description ; 8 scripts cohérents |
+| **C-07** | Scripts de test | **Terminé** | `npm test` → **14/14** avec `tsx` ; couverture documentée ; aucun test sauté |
+| **C-18** | Licences tierces | **Partiel** | `LICENSES.md` créé ; React Bits documenté + notice dans `Dock.tsx` ; **licence de Corbel non identifiée** |
 
 ---
 
@@ -86,12 +86,12 @@
 | Vague | Chantiers | Terminés |
 |---|---:|---:|
 | 1 — Assainissement | 4 | **4** |
-| 2 — Outillage | 4 | **0** |
+| 2 — Outillage | 4 | **3** (+1 partiel) |
 | 3 — Modèle de données | 1 | **0** (décision prise) |
 | 4 — Supabase | 3 | **0** |
 | 5 — Navigation, SEO, performance | 4 | **0** |
 | 6 — Structure | 4 | **0** |
-| **Total** | **20** | **0** |
+| **Total** | **20** | **7** (+1 partiel) |
 
 ---
 

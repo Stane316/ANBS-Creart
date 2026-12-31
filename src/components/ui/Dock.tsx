@@ -1,3 +1,24 @@
+/**
+ * Dock — composant tiers intégré.
+ *
+ * Source      : React Bits (https://reactbits.dev)
+ * Dépôt       : DavidHDev/react-bits
+ * Copyright   : David Haz, 2026
+ * Licence     : MIT + Commons Clause License Condition v1.0
+ * Signalement : GitHub API → NOASSERTION (licence non standard)
+ *
+ * Cette licence autorise l'usage commercial et l'utilisation dans une
+ * application, ainsi que la modification au sein de ce produit. Elle interdit
+ * la redistribution des composants eux-mêmes, seuls ou en bundle, leur vente
+ * séparément du produit, et leur proposition comme service hébergé.
+ *
+ * ANBS' Créart utilise ce composant dans son site : usage permis.
+ * Conserver cette notice. Ne jamais publier ce fichier comme un pack de
+ * composants dérivé.
+ *
+ * Voir LICENSES.md §1.1 pour le détail complet.
+ */
+
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import './Dock.css';

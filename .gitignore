@@ -1,6 +1,11 @@
 # Dépendances
 node_modules/
 
+# Verrouillage d'un autre gestionnaire de paquets
+# (npm est le seul gestionnaire retenu — voir docs/consolidation/)
+bun.lock
+bun.lockb
+
 # Artefacts de build
 build/
 dist/
