@@ -1,0 +1,107 @@
+# Backlog de consolidation
+
+**Version :** 1.0
+**Date :** 26 décembre 2026 (UTC)
+**Branche :** `arena/7f26b3c2-anbs-creart`
+**Statut :** **aucun chantier démarré**
+
+---
+
+## Légende
+
+| Statut | Signification |
+|---|---|
+| **À faire** | Non commencé |
+| **En cours** | Intervention engagée |
+| **Terminé** | Livré **et vérifié** |
+| **Bloqué** | En attente d’une décision ou d’un prérequis |
+| **Annulé** | Abandonné, avec justification |
+
+---
+
+## Vague 1 — Assainissement
+
+| ID | Chantier | Statut | Critère d’acceptation |
+|---|---|---|---|
+| **C-01** | Purge de `.aistudio/` | À faire | `git ls-files .aistudio` vide ; règle `.gitignore` présente |
+| **C-02** | Tri de `public/assets/aistudio/` | À faire | 17 photos préservées ; 4 prompts supprimés ; moodboard dédupliqué ; `seed.ts` mis à jour |
+| **C-03** | Retrait des dépendances inutilisées | À faire | `@google/genai`, `express`, `dotenv` absents ; build vert |
+| **C-15** | Suppression des 6 images mortes | À faire | `src/assets/images/` vide ou absent ; build vert |
+
+---
+
+## Vague 2 — Outillage et fiabilisation
+
+| ID | Chantier | Statut | Critère d’acceptation |
+|---|---|---|---|
+| **C-05** | Résolution npm / Bun | À faire | `bun.lock` absent ; `package-lock.json` présent ; README cohérent |
+| **C-06** | Métadonnées du projet | À faire | `package.json` → `anbs-creart` ; version réelle ; README projet |
+| **C-07** | Scripts de test | À faire | `npm test` exécute les 14 tests ; résultat documenté |
+| **C-18** | Licences tierces | À faire | Notices Corbel et React Bits présentes |
+
+---
+
+## Vague 3 — Modèle de données métier
+
+| ID | Chantier | Statut | Critère d’acceptation |
+|---|---|---|---|
+| **C-08** | Alignement SQL ↔ frontend | **Décidé** (ADR-001) | Modèle documenté **et validé** avant branchement |
+
+---
+
+## Vague 4 — Intégration Supabase
+
+| ID | Chantier | Statut | Critère d’acceptation |
+|---|---|---|---|
+| **C-09** | Alignement types / schéma | À faire | Types et schéma concordants ; tests de contrat |
+| **C-10** | Client Supabase centralisé | À faire | Un seul client ; variables d’environnement ; aucune clé `service_role` |
+| **C-11** | Adaptateur connecté | À faire | Mode démo explicite ; aucun comportement ambigu |
+
+---
+
+## Vague 5 — Navigation, SEO et performance
+
+| ID | Chantier | Statut | Critère d’acceptation |
+|---|---|---|---|
+| **C-12** | Navigation et URL propres | À faire | Routes sans hash ; 404 ; rechargement direct ; bouton retour |
+| **C-13** | SEO de base | À faire | Métadonnées par page ; `robots.txt` ; `sitemap.xml` ; canonical |
+| **C-14** | Optimisation des images | À faire | WebP/AVIF ; `loading="lazy"` ; dimensions explicites ; qualité préservée |
+| **C-14b** | Contrôle responsive | À faire | 5 largeurs contrôlées ; aucun débordement |
+
+---
+
+## Vague 6 — Structure et renforcement
+
+| ID | Chantier | Statut | Critère d’acceptation |
+|---|---|---|---|
+| **C-16** | Séparation des contextes | À faire | `StoreContext` scindé ; aucune régression |
+| **C-17** | Découpage des gros composants | À faire | Aucun fichier > 800 lignes |
+| **C-19** | Tests end-to-end | À faire | Playwright configuré ; scénarios exécutés |
+| **C-20** | Documentation technique | À faire | README technique ; variables ; commandes ; procédures |
+
+---
+
+## Synthèse
+
+| Vague | Chantiers | Terminés |
+|---|---:|---:|
+| 1 — Assainissement | 4 | **0** |
+| 2 — Outillage | 4 | **0** |
+| 3 — Modèle de données | 1 | **0** (décision prise) |
+| 4 — Supabase | 3 | **0** |
+| 5 — Navigation, SEO, performance | 4 | **0** |
+| 6 — Structure | 4 | **0** |
+| **Total** | **20** | **0** |
+
+---
+
+## Chantiers hors programme
+
+Ces éléments ont été identifiés mais **ne font pas partie des six vagues** :
+
+| Élément | Raison |
+|---|---|
+| Ajout d’un footer enrichi | Demande ultérieure, non prioritaire |
+| Données structurées Schema.org | Dépend de C-13 |
+| Migration du rendu côté serveur | Non justifiée à ce stade |
+| Thème sombre | Hors périmètre |
