@@ -307,7 +307,7 @@ export const AdminProductModal: React.FC<AdminProductModalProps> = ({
                   type="text"
                   value={imageUrl}
                   onChange={(e) => setImageUrl(e.target.value)}
-                  placeholder="/assets/aistudio/... ou https://..."
+                  placeholder="/assets/photos/... ou https://..."
                   className="w-full px-3 py-2 text-xs bg-parchment border border-taupe rounded-[4px] text-ink"
                 />
                 <label className="inline-flex items-center gap-1.5 text-xs font-medium text-plum cursor-pointer hover:underline">

@@ -36,10 +36,59 @@ Ce journal consigne **uniquement les interventions réellement réalisées**.
 
 ## Interventions
 
-*Aucune intervention réalisée à ce jour.*
+### 26/12/2026 — Vague 1 : assainissement
 
-Le programme est structuré, le backlog est défini, mais **aucune vague n’a
-été lancée**.
+- **Vague :** 1
+- **Chantiers :** C-01, C-02, C-03, C-15
+- **Commit :** `à compléter après commit`
+- **Fichiers modifiés :** 150 — 128 suppressions, 18 renommages, 4 modifications
+
+**Suppressions**
+
+| Élément | Volume |
+|---|---|
+| `.aistudio/` | 118 fichiers, 15 Mo |
+| Fichiers `Paste_*` | 4 fichiers, 339 Ko |
+| `src/assets/images/` | 6 fichiers, 4,7 Mo |
+
+**Déplacements**
+
+| De | Vers |
+|---|---|
+| `public/assets/aistudio/WhatsApp_Image_*.jpeg` (17) | `public/assets/photos/` avec noms lisibles |
+| `public/assets/aistudio/T2_VIOLET_D_ATELIER_49381c0d.png` | `public/assets/photos/atelier-moodboard-t2.png` |
+
+**Modifications**
+
+| Fichier | Changement |
+|---|---|
+| `src/data/seed.ts` | 18 chemins mis à jour |
+| `src/components/admin/AdminProductModal.tsx` | Placeholder mis à jour |
+| `.gitignore` | Règle `.aistudio/` ajoutée |
+| `package.json` | 3 dépendances retirées + `esbuild` corrigé |
+
+**Vérifications exécutées**
+
+| Vérification | Résultat |
+|---|---|
+| `npm install` | **Succès** — 0 vulnérabilité |
+| `npm run build` | **Succès** — 2150 modules, 515 ms |
+| `npm run lint` (`tsc --noEmit`) | **Succès** — exit 0 |
+| `grep -r "assets/aistudio" src/` | **0 référence** |
+| `grep -r "assets/images" src/` | **0 référence** |
+| `git ls-files .aistudio` | **0 fichier** |
+
+**Problèmes restants**
+
+| Problème | Gravité | Suite |
+|---|---|---|
+| `bun.lock` toujours présent | Moyen | C-05 (vague 2) |
+| `package-lock.json` généré | Information | À conserver — voir ci-dessous |
+| Bundle JS de 653 Ko (gzip 195 Ko) | Moyen | C-14 / vague 5 |
+| Rendu visuel non vérifié | **Élevé** | **Revue humaine requise** |
+| 1 photographie non référencée (`photo-non-referencee-01.jpeg`) | Faible | À identifier |
+
+**Validation humaine : obtenue** (D1 à D4 validées avant exécution).
 
 ---
 

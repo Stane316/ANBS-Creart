@@ -23,10 +23,10 @@
 
 | ID | Chantier | Statut | Critère d’acceptation |
 |---|---|---|---|
-| **C-01** | Purge de `.aistudio/` | À faire | `git ls-files .aistudio` vide ; règle `.gitignore` présente |
-| **C-02** | Tri de `public/assets/aistudio/` | À faire | 17 photos préservées ; 4 prompts supprimés ; moodboard dédupliqué ; `seed.ts` mis à jour |
-| **C-03** | Retrait des dépendances inutilisées | À faire | `@google/genai`, `express`, `dotenv` absents ; build vert |
-| **C-15** | Suppression des 6 images mortes | À faire | `src/assets/images/` vide ou absent ; build vert |
+| **C-01** | Purge de `.aistudio/` | **Terminé** | `.aistudio/` absent ; règle `.gitignore` présente |
+| **C-02** | Tri de `public/assets/aistudio/` | **Terminé** | 18 fichiers déplacés vers `public/assets/photos/` ; 4 prompts supprimés ; `seed.ts` mis à jour |
+| **C-03** | Retrait des dépendances inutilisées | **Terminé** | 3 dépendances + `@types/express` retirés ; build vert |
+| **C-15** | Suppression des 6 images mortes | **Terminé** | `src/assets/images/` absent ; build vert |
 
 ---
 
@@ -85,7 +85,7 @@
 
 | Vague | Chantiers | Terminés |
 |---|---:|---:|
-| 1 — Assainissement | 4 | **0** |
+| 1 — Assainissement | 4 | **4** |
 | 2 — Outillage | 4 | **0** |
 | 3 — Modèle de données | 1 | **0** (décision prise) |
 | 4 — Supabase | 3 | **0** |

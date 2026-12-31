@@ -150,7 +150,43 @@ environnement (aucun navigateur).
 
 ## 10. Résultats
 
-*À compléter après exécution.*
+**Exécutée le 26 décembre 2026.**
+
+| Chantier | Résultat |
+|---|---|
+| **C-01** | `.aistudio/` supprimé — 118 fichiers, 15 Mo. Règle `.aistudio/` ajoutée au `.gitignore`. |
+| **C-02** | 18 fichiers déplacés vers `public/assets/photos/` avec noms lisibles. 4 prompts supprimés. `seed.ts` et `AdminProductModal.tsx` mis à jour. |
+| **C-03** | `@google/genai`, `express`, `dotenv` retirés. `@types/express` retiré également. |
+| **C-15** | 6 images mortes supprimées — 4,7 Mo. |
+
+**Volume retiré du dépôt : ~20 Mo et 128 fichiers.**
+
+### Vérifications exécutées
+
+| Vérification | Résultat |
+|---|---|
+| `npm install` | Succès — 0 vulnérabilité |
+| `npm run build` | Succès — 2150 modules, 515 ms |
+| `npm run lint` (`tsc --noEmit`) | Succès — exit 0 |
+| `grep -r "assets/aistudio" src/` | 0 référence |
+| `grep -r "assets/images" src/` | 0 référence |
+| `git ls-files .aistudio` | 0 fichier |
+| `git ls-files public/assets/photos` | 18 fichiers |
+
+### Déblocage nécessaire, hors périmètre initial
+
+`npm install` échouait sur un conflit de dépendances **préexistant** :
+
+```text
+peerOptional esbuild@"^0.27.0 || ^0.28.0" from vite@8.4.6
+dev esbuild@"^0.25.0" from the root project
+```
+
+`esbuild` n’est **pas utilisé directement** dans le code, mais sa version
+déclarée était incompatible avec Vite 8. Corrigé en `^0.28.0`.
+
+**Ce correctif n’appartenait pas à C-01/C-02/C-03/C-15** : il était nécessaire
+pour rendre l’installation possible. Il est rattaché à **C-05** (vague 2).
 
 ---
 
@@ -158,16 +194,28 @@ environnement (aucun navigateur).
 
 | # | Décision | Date | Par |
 |---|---|---|---|
-| D1 | — | — | — |
-| D2 | — | — | — |
-| D3 | — | — | — |
-| D4 | — | — | — |
+| **D1** | Supprimer les 4 fichiers `Paste_*` — prompts, pas des ressources applicatives | 26/12/2026 | Utilisateur |
+| **D2** | Supprimer la copie du moodboard — **révisée en cours d’exécution** : le moodboard est utilisé par l’interface, il est donc **déplacé** et non supprimé | 26/12/2026 | Agent, sur le fondement de D4 |
+| **D3** | Nouveau chemin : `public/assets/photos/` | 26/12/2026 | Utilisateur |
+| **D4** | Vérifier l’usage du moodboard avant suppression — **vérification effectuée** : utilisé à `AtelierPage.tsx:91` et via `HERO_MEDIA` | 26/12/2026 | Agent |
+
+> **Écart assumé sur D2.** La vérification demandée par D4 a révélé que le
+> moodboard n’est pas un doublon inutile : il est affiché dans l’interface.
+> Supprimer la copie aurait cassé la page Atelier. Il a donc été déplacé vers
+> `public/assets/photos/atelier-moodboard-t2.png`.
 
 ---
 
 ## 12. Problèmes restants
 
-*À compléter après exécution.*
+| Problème | Gravité | Suite |
+|---|---|---|
+| **Rendu visuel non vérifié** | **Élevé** | Revue humaine requise — aucun navigateur disponible |
+| `bun.lock` toujours présent | Moyen | C-05 (vague 2) |
+| `package-lock.json` généré par l’installation | Information | À conserver — voir §10 |
+| Bundle JS de 653 Ko (gzip 195 Ko) | Moyen | C-14 (vague 5) |
+| 1 photographie non référencée (`photo-non-referencee-01.jpeg`) | Faible | À identifier par Vina |
+| Images encore en JPEG, sans WebP/AVIF | Moyen | C-14 (vague 5) |
 
 ---
 
@@ -175,7 +223,10 @@ environnement (aucun navigateur).
 
 | Élément | État |
 |---|---|
-| Plan | **À valider** |
-| Exécution | **Non démarrée** |
-| Bilan | Non produit |
-| Passage à la vague 2 | Non autorisé |
+| Plan | **Validé** |
+| Exécution | **Terminée** |
+| Build | **Vert** |
+| Typecheck | **Vert** |
+| Bilan | Produit (§10) |
+| **Revue visuelle humaine** | **Requise — non effectuée** |
+| **Passage à la vague 2** | **Non autorisé** — en attente de la revue visuelle |

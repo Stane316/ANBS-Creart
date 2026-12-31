@@ -1,8 +1,18 @@
+# Dépendances
 node_modules/
+
+# Artefacts de build
 build/
 dist/
 coverage/
+
+# Artefacts d'outils de génération
+.aistudio/
+
+# Système
 .DS_Store
 *.log
+
+# Environnement et secrets
 .env*
 !.env.example

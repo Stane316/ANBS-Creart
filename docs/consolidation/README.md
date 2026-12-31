@@ -65,7 +65,7 @@ Ces documents existent déjà et **ne sont pas déplacés** :
 
 | Vague | Statut |
 |---|---|
-| 1 — Assainissement | **Non démarrée** |
+| 1 — Assainissement | **Terminée** — build et typecheck verts, **revue visuelle requise** |
 | 2 — Outillage et fiabilisation | Non démarrée |
 | 3 — Modèle de données métier | Non démarrée |
 | 4 — Intégration Supabase | Non démarrée |
