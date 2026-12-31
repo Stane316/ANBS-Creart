@@ -129,17 +129,25 @@ locale. Toute la spécification RLS reste théorique.
 conçue pour recevoir un backend. Mais **la décision de brancher Supabase
 (ou non) reste à prendre**.
 
-### 5.2 Élevé — aucune URL, donc aucun SEO par page
+### 5.2 Élevé — navigation par hash, donc aucun SEO par page
+
+> **Correction du 26 décembre 2026.** Ce constat a été vérifié en détail
+> dans [`CONSOLIDATION_AUDIT.md`](CONSOLIDATION_AUDIT.md) §D. La formulation
+> initiale (« aucune URL ») était **inexacte** : des URL existent, mais en
+> **hash routing**. Le problème réel est précisé ci-dessous.
 
 | Élément | Constat |
 |---|---|
 | `react-router-dom` | **Absent** |
-| Navigation | État global (`route.page`) |
-| Conséquence | Pas d’URL distincte par page, pas de bouton « retour » navigateur, pas de partage de lien |
+| Mécanisme | **Hash routing** — `parseCurrentRoute()` lit `window.location.hash` |
+| URL effectives | `#/catalogue`, `#/produit/{id}`, `#/sur-mesure`, `#/atelier` |
+| Partage de lien | **Possible** — le hash est partageable |
+| Bouton retour | **Fonctionne** — le hash change |
+| **Indexation** | **Nulle** — les moteurs ignorent le contenu après `#` |
 
 Or **le SEO est un objectif explicite** de la phase à venir. Une navigation
-par état produit une application à URL unique : les moteurs ne voient qu’une
-seule page.
+par hash produit une application à URL canonique unique : les moteurs ne
+voient qu’une seule page.
 
 ### 5.3 Élevé — `.aistudio/` pollue le dépôt
 
