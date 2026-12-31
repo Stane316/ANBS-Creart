@@ -1,0 +1,6 @@
+{
+  "name": "ANBS’ Créart",
+  "description": "Atelier de créations au crochet faites main et sur mesure par Vina au Bénin. Découvrez le catalogue, composez votre sélection et lancez une demande personnalisée.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
