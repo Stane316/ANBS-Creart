@@ -1,10 +1,11 @@
 # Personnalisation — formulaire léger et WhatsApp
 
-**Version :** 0.6 — directives SRC-95/SRC-97 — réconciliation PARTIE II  
-**Date :** 25 décembre 2026  
-**Phase :** 4 — architecture de l’information et UX  
-**Statut :** spécifications actualisées avec SRC-95 ; parcours validé, champs exacts et enregistrement à spécifier  
+**Version :** 0.7 — Sprint 01 documentaire à relire
+**Date :** 26 décembre 2026 (UTC)
+**Phase :** 4 — architecture de l’information et UX ; actualisation Sprint 01
+**Statut :** spécifications actualisées avec SRC-95 ; parcours validé ; champs exacts et enregistrement à spécifier ; dossier Sprint 01 à relire
 **Périmètre :** choix du parcours, champs, accessibilité, aperçu des données et repli
+**Livrable Sprint 01 :** [01_3_PERSONNALISATION_UX.md](../08-partie-ii/sprint-01/01_3_PERSONNALISATION_UX.md)
 
 
 > **Note SRC-97 :** le statut courant retient Supabase + PostgreSQL (D-27), React + TypeScript + Tailwind CSS/CSS (D-29) et WhatsApp Cloud API (D-30) ; Shopify et WordPress sont exclus (D-28) ; Netlify/Vercel sont privilégiés pour le benchmark et Cloudflare reste un comparateur (D-31). Les formulations historiques « Supabase piste principale », « Cloud API non retenu » et les options Shopify/WordPress restent tracées comme historique. Q-606 reste ouvert pour le fournisseur final ; Q-607 et Q-608 sont encadrés par D-42/D-43, avec leurs détails à spécifier. Cette note ne vaut ni code, test, compte, intégration, déploiement ni implémentation ; la PARTIE II documentaire est autorisée par D-32/SRC-98.

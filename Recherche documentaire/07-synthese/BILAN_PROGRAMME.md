@@ -1,9 +1,9 @@
 # Bilan du programme — ANBS’ Créart
 
-**Version :** 1.8 — transition PARTIE III  
-**Date :** 25 décembre 2026 (Africa/Lagos) — clarification D-50/SRC-106  
-**Statut :** **PARTIE I validée ; PARTIE II close par D-49/SRC-105 ; PARTIE III documentaire ouverte par D-50/SRC-106 pour l’audit de l’écosystème et de l’agentique ; G5 non autorisée ; aucun code, test ou déploiement réalisé**  
-**Source de vérité :** [DECISIONS_ET_DIRECTIVES.md](DECISIONS_ET_DIRECTIVES.md), directives SRC-95 à SRC-106  
+**Version :** 1.8 — transition PARTIE III
+**Date :** 25 décembre 2026 (Africa/Lagos) — clarification D-50/SRC-106
+**Statut :** **PARTIE I validée ; PARTIE II close par D-49/SRC-105 ; PARTIE III documentaire ouverte par D-50/SRC-106 pour l’audit de l’écosystème et de l’agentique ; G5 non autorisée ; aucun code, test ou déploiement réalisé**
+**Source de vérité :** [DECISIONS_ET_DIRECTIVES.md](DECISIONS_ET_DIRECTIVES.md), directives SRC-95 à SRC-106
 
 > **État courant — transition PARTIE III (D-49/SRC-105 et D-50/SRC-106) :** la PARTIE II est close. La PARTIE III est ouverte pour l’**audit documentaire de l’écosystème et de l’agentique**, avec une portée strictement documentaire. Le gate G6 est limité à cette documentation ; **G5 reste non autorisée**. Q-606 et les autres points ouverts restent tracés. Les formulations antérieures des sections historiques ne représentent pas l’état courant.
 
@@ -22,7 +22,7 @@ D-12/SRC-83 traçait la validation des bilans effectivement fournis et l’autor
 | Phase 6 | Documentaire terminée ; source de vérité et documents consolidés, sans mesure ou conformité revendiquée |
 | Tests | **Aucun test fonctionnel, visuel, responsive, accessibilité, performance, sécurité, SEO, export ou restauration exécuté** |
 | POC, code final et déploiement | Non réalisés ; comptes réels, intégrations, exports/restaurations et déploiement restent soumis à autorisation explicite |
-| Préparation | PARTIE I validée ; **PARTIE II documentaire autorisée par D-32 ; G2/G3 et dates indicatives validés par D-45/SRC-101** ; prompt 01 autorisé en G4 par D-46/SRC-102 mais non exécuté dans cette passe ; sprints 02/03 documentaires consolidés pour revue par D-47/SRC-103 ; implémentation non autorisée |
+| Préparation | PARTIE I validée ; **PARTIE II documentaire autorisée par D-32 ; G2/G3 et dates indicatives validés par D-45/SRC-101** ; prompt 01 autorisé en G4 par D-46/SRC-102 ; **D-52/SRC-108, référence proposée, a lancé son exécution documentaire pour revue** ; sprints 02/03 documentaires consolidés pour revue par D-47/SRC-103 ; implémentation non autorisée |
 
 ## 2. Bilan par phase
 

@@ -1,8 +1,8 @@
 # PROMPT DE TRANSFERT — Documentation ANBS’ Créart vers le workspace
 
-**Version :** 0.2 — transfert actualisé pour la PARTIE III  
-**Date :** 25 décembre 2026 (Africa/Lagos) — clarification D-50/SRC-106  
-**Statut :** **PRÊT POUR RELECTURE — NON EXÉCUTÉ ; transition PARTIE III tracée par D-49/SRC-105 et D-50/SRC-106**  
+**Version :** 0.2 — transfert actualisé pour la PARTIE III
+**Date :** 25 décembre 2026 (Africa/Lagos) — clarification D-50/SRC-106
+**Statut :** **PRÊT POUR RELECTURE — NON EXÉCUTÉ ; transition PARTIE III tracée par D-49/SRC-105 et D-50/SRC-106**
 **Nature :** prompt documentaire, pas un script de développement
 
 > **État courant — transition PARTIE III (D-49/SRC-105 et D-50/SRC-106) :** la PARTIE II est close. La PARTIE III est ouverte pour l’**audit documentaire de l’écosystème et de l’agentique**, avec une portée strictement documentaire. Le gate G6 est limité à cette documentation ; **G5 reste non autorisée**. Q-606 et les autres points ouverts restent tracés. Les formulations antérieures des sections historiques ne représentent pas l’état courant.
@@ -44,7 +44,7 @@ Conserver les décisions et réserves suivantes :
 - T2 est une direction créative préférée, pas une palette ou une typographie finale ;
 - les originaux, auteurs, licences/permissions, consentements et associations des médias doivent être inventoriés avant publication ;
 - les trois sprints restent documentaires/architecture ; le développement est une étape ultérieure G5 distincte ;
-- G2 et G3 sont validés avec les points ouverts conservés ; le prompt Sprint 01 est autorisé en G4 par D-46/SRC-102 ;
+- G2 et G3 sont validés avec les points ouverts conservés ; le prompt Sprint 01 est autorisé en G4 par D-46/SRC-102 ; **D-52/SRC-108, référence proposée, a lancé l’exécution documentaire du Sprint 01 pour revue dans `sprint-01/`** ;
 - la PARTIE II est close par D-49/SRC-105 et la PARTIE III documentaire est ouverte par D-50/SRC-106 pour l’audit de l’écosystème et de l’agentique ;
 - Q-606 reste ouvert pour le fournisseur final d’hébergement ;
 - aucune remise ou aucun calcul de remise n’est à produire.

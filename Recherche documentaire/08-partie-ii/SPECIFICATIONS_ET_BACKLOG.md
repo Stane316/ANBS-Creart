@@ -1,13 +1,15 @@
 # PARTIE II — Spécifications et Product Backlog conditionnels
 
-**Version :** 0.9 — transition PARTIE III  
-**Date :** 25 décembre 2026 (Africa/Lagos) — clarification D-50/SRC-106  
-**Statut :** **spécifications validées en G2 et backlog/roadmap validés en G3 par D-45/SRC-101, points ouverts conservés ; prompt 01 autorisé en G4 par D-46/SRC-102 ; PARTIE II close par D-49/SRC-105 ; PARTIE III documentaire ouverte par D-50/SRC-106 ; aucune implémentation**  
+**Version :** 1.0 — lancement documentaire du Sprint 01
+**Date :** 26 décembre 2026 (UTC) — directive D-52/SRC-108, référence de consolidation proposée
+**Statut :** **spécifications validées en G2 et backlog/roadmap validés en G3 par D-45/SRC-101, points ouverts conservés ; prompt 01 autorisé en G4 par D-46/SRC-102 ; Sprint 01 documentaire exécuté pour revue par D-52/SRC-108 (référence proposée) ; PARTIE II close par D-49/SRC-105 ; PARTIE III documentaire ouverte par D-50/SRC-106 ; aucune implémentation**
 **Dépendances :** [Recommandations d’arbitrage](ARBITRAGES_RECOMMANDATIONS.md), [source de vérité des décisions](../07-synthese/DECISIONS_ET_DIRECTIVES.md) et [exigences transverses](../06-qualite/EXIGENCES_TRANSVERSES.md)
 
-> **Avertissement.** Les recommandations ont été validées par le porteur, avec les précisions CF-01 et CF-04 et la réserve Q-606 sur le fournisseur final. Le porteur a ensuite validé **G2 pour les spécifications et G3 pour le backlog, la roadmap et les dates indicatives** (D-45/SRC-101), avec les points ouverts explicitement conservés, puis **a autorisé le prompt Sprint 01 pour utilisation en G4** (D-46/SRC-102). Le prompt Sprint 01 n’est pas exécuté dans cette passe ; les sprints 02/03 sont documentaires consolidés pour revue par D-47/SRC-103. Les critères ci-dessous sont des critères observables pour de futurs tests ; **aucun test n’a été exécuté**. Aucun code, compte réel, intégration réelle, export/restauration réelle ou déploiement n’est autorisé par ce document.
+> **Avertissement.** Les recommandations ont été validées par le porteur, avec les précisions CF-01 et CF-04 et la réserve Q-606 sur le fournisseur final. Le porteur a ensuite validé **G2 pour les spécifications et G3 pour le backlog, la roadmap et les dates indicatives** (D-45/SRC-101), avec les points ouverts explicitement conservés, puis **a autorisé le prompt Sprint 01 pour utilisation en G4** (D-46/SRC-102). **D-52/SRC-108, référence proposée, a lancé l’exécution documentaire du Sprint 01 pour revue dans `sprint-01/`** ; les sprints 02/03 sont documentaires consolidés pour revue par D-47/SRC-103. Les critères ci-dessous sont des critères observables pour de futurs tests ; **aucun test n’a été exécuté**. Aucun code, compte réel, intégration réelle, export/restauration réelle ou déploiement n’est autorisé par ce document.
 
 > **Livrables de consolidation D-47/SRC-103 :** [bilan](BILAN_PARTIE_II_DOCUMENTAIRE.md), [ponts entre sous-sprints](PONTS_ENTRE_SOUS_SPRINTS.md), [Sprint 02](SPRINT_02_PANIER_DEMANDE_ARCHITECTURE.md), [Sprint 03](SPRINT_03_INTEGRATIONS_QUALITE_EXPLOITATION.md) et [prompt de transfert workspace](PROMPT_TRANSFERT_DOCUMENTATION_WORKSPACE.md).
+>
+> **Exécution du Sprint 01 D-52/SRC-108 (référence proposée) :** [dossier Sprint 01](sprint-01/README.md), avec règles métier, catalogue, manifeste média, personnalisation/UX et bilan pour revue.
 
 > **État courant — transition PARTIE III (D-49/SRC-105 et D-50/SRC-106) :** la PARTIE II est close. La PARTIE III est ouverte pour l’**audit documentaire de l’écosystème et de l’agentique**, avec une portée strictement documentaire. Le gate G6 est limité à cette documentation ; **G5 reste non autorisée**. Q-606 et les autres points ouverts restent tracés. Les formulations antérieures des sections historiques ne représentent pas l’état courant.
 
@@ -88,6 +90,8 @@ Aucun schéma SQL, aucune table réelle et aucune donnée personnelle ne sont cr
 | P2-B12 | Comparaison d’hébergement | Comparaison Netlify/Vercel/Cloudflare documentée avec critères, sources datées et propriété des comptes. | **Méthode validée — D-41 ; fournisseur final ouvert.** |
 | P2-B13 | Évolutions après MVP | Comptes clients/historique, filtres, recherche, favoris et alertes sont séquencés après observation. | D-21 ; hors périmètre initial tant que non validé. |
 
+**État après la passe documentaire du Sprint 01 :** P2-B01, P2-B02, P2-B03, P2-B05, P2-B09 et P2-B10 ont des livrables préparés pour revue dans `sprint-01/`. Cette préparation ne change pas les statuts « ouvert » des règles métier, médias, champs, rubriques financières et tests ; P2-B13 reste exclu.
+
 **Ordre validé en G3 par D-45/SRC-101 :** décisions → socle catalogue et médias → demande et administration → intégrations et hébergement → qualité, sécurité et sauvegardes → évolutions. Les trois sprints et leurs dates indicatives sont validés dans la roadmap ; P2-B13 reste après le MVP. Cette validation ne vaut pas autorisation d’implémentation.
 
 ## 7. Critères de sortie de cette étape documentaire
@@ -95,5 +99,5 @@ Aucun schéma SQL, aucune table réelle et aucune donnée personnelle ne sont cr
 - Les décisions d’arbitrage sont enregistrées dans D-32 à D-50, avec le fournisseur final Q-606 explicitement encore ouvert ; la PARTIE II est close et la PARTIE III documentaire est ouverte par D-50/SRC-106.
 - Le dossier de spécifications a été validé en G2 par D-45/SRC-101, avec les points ouverts conservés.
 - Le backlog, la roadmap et les dates indicatives ont été validés en G3 par D-45/SRC-101.
-- Le prompt 01 est autorisé en G4 par D-46/SRC-102 ; les sprints 02/03 sont documentaires consolidés pour revue par D-47/SRC-103 et leurs prompts ne sont pas générés.
+- Le prompt 01 est autorisé en G4 par D-46/SRC-102 ; **D-52/SRC-108, référence proposée, a lancé l’exécution documentaire du Sprint 01 pour revue** ; les sprints 02/03 sont documentaires consolidés pour revue par D-47/SRC-103 et leurs prompts ne sont pas générés.
 - Aucun code, POC, test, compte réel, intégration réelle, export/restauration réelle ou déploiement n’est revendiqué.

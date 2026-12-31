@@ -4,10 +4,10 @@
 
 > **Note de transition PARTIE III (D-50/SRC-106) :** la PARTIE II est close par D-49/SRC-105. La PARTIE III est ouverte pour l’audit documentaire de l’écosystème et de l’agentique, avec une portée strictement documentaire. Les phases ci-dessous restent l’historique du plan ; le dossier courant est `09-partie-iii/`. G6 est limité à cette documentation et G5 reste non autorisée.
 
-**Version :** 2.4 — transition vers l’audit PARTIE III  
-**Date :** 25 décembre 2026 (Africa/Lagos) — clarification D-50/SRC-106  
-**Statut :** plan historique conservé ; PARTIE II close par D-49/SRC-105 ; **PARTIE III documentaire ouverte pour l’audit de l’écosystème et de l’agentique par D-50/SRC-106** ; G5 non autorisée  
-**Périmètre :** plan historique PARTIE I/II conservé ; état courant : audit documentaire PARTIE III de l’écosystème et de l’agentique ; aucune implémentation, test ou déploiement réalisé  
+**Version :** 2.4 — transition vers l’audit PARTIE III
+**Date :** 25 décembre 2026 (Africa/Lagos) — clarification D-50/SRC-106
+**Statut :** plan historique conservé ; PARTIE II close par D-49/SRC-105 ; **PARTIE III documentaire ouverte pour l’audit de l’écosystème et de l’agentique par D-50/SRC-106** ; G5 non autorisée
+**Périmètre :** plan historique PARTIE I/II conservé ; état courant : audit documentaire PARTIE III de l’écosystème et de l’agentique ; aucune implémentation, test ou déploiement réalisé
 
 > **Note SRC-97 :** le statut courant retient Supabase + PostgreSQL D-27, React + TypeScript + Tailwind CSS/CSS D-29 et Cloud API D-30 ; Shopify et WordPress sont exclus D-28 ; Netlify/Vercel sont privilégiés pour le benchmark et Cloudflare comparé D-31. Les mentions historiques « Supabase piste principale », « Cloud API non retenu » et click-to-chat D-17 restent tracées comme historique/repli encadré D-42/Q-607. À cette date SRC-97, Q-606 à Q-608 étaient ouverts et la PARTIE II n’était pas autorisée ; SRC-98/SRC-99 actualisent ensuite ces statuts : Q-606 reste ouvert pour le fournisseur final, Q-607/Q-608 sont encadrés par D-42/D-43, et la PARTIE II documentaire est autorisée par D-32. Aucune implémentation.
 
@@ -236,7 +236,7 @@ Le plan organise les phases et leurs validations. Les autorisations D-09, D-10 e
 4. T2 est la direction préférée D-19 ; palette, typographie, actifs et droits/consentements restent à valider avec Vina après comparaison avec les photos réelles.
 5. Valider l’arborescence simple et les quatre parcours avant spécialisation ; spécifier les champs et l’administration D-26, puis tester après implémentation dans le cadre autorisé.
 6. Documenter Supabase + PostgreSQL retenu D-27/SRC-97, React + TypeScript + Tailwind CSS/CSS D-29 et le benchmark D-31 sans créer `ARCHITECTURE_CIBLE.md` sans validation humaine ; préciser hébergement final Q-606, comptes, coûts et sécurité.
-7. Phase 6 documentaire terminée et directives consolidées. La PARTIE I est validée ; la PARTIE II est close par D-49/SRC-105. **D-45/SRC-101 valide G2, G3 et les dates indicatives ; le prompt Sprint 01 est autorisé en G4 par D-46/SRC-102 mais non exécuté dans cette passe ; les sprints 02/03 sont documentaires consolidés pour revue par D-47/SRC-103.** D-50/SRC-106 ouvre ensuite la PARTIE III pour l’audit documentaire de l’écosystème et de l’agentique. Aucune implémentation ou production sans décision humaine distincte en G5.
+7. Phase 6 documentaire terminée et directives consolidées. La PARTIE I est validée ; la PARTIE II est close par D-49/SRC-105. **D-45/SRC-101 valide G2, G3 et les dates indicatives ; le prompt Sprint 01 est autorisé en G4 par D-46/SRC-102 ; D-52/SRC-108, référence proposée, a lancé son exécution documentaire pour revue ; les sprints 02/03 sont documentaires consolidés pour revue par D-47/SRC-103.** D-50/SRC-106 ouvre ensuite la PARTIE III pour l’audit documentaire de l’écosystème et de l’agentique. Aucune implémentation ou production sans décision humaine distincte en G5.
 
 ## 5. Plan documentaire proposé
 

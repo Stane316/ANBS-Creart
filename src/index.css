@@ -1,0 +1,216 @@
+@import "tailwindcss";
+
+@theme {
+  /* T2 — Violet d'Atelier Refined Editorial Palette */
+  --color-linen: #F5F0E8;
+  --color-parchment: #FCF9F4;
+  --color-oat: #EAE1D5;
+  --color-sand: #DCD1C3;
+  --color-taupe: #C9BCAE;
+  --color-earth: #665850;
+  --color-ink: #1F1524;
+  --color-ink-soft: #3F3346;
+
+  --color-plum: #472952;
+  --color-plum-hover: #331B3B;
+  --color-plum-deep: #1E1324;
+  --color-plum-soft: #5F3E6D;
+  --color-lavender: #7D6498;
+  --color-lavender-light: #B8A4CD;
+  --color-lavender-tint: #EDE6F2;
+
+  --color-sage: #2A5741;
+  --color-sage-bg: #E6EFE9;
+  --color-amber-ink: #7D4D12;
+  --color-amber-bg: #F5ECDF;
+  --color-rust: #8A2C2C;
+  --color-rust-bg: #F6E5E5;
+
+  /* Typography */
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Radii */
+  --radius-card: 6px;
+  --radius-control: 4px;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-linen);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--color-linen);
+    color: var(--color-ink);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  h1, h2 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-plum);
+    outline-offset: 2px;
+  }
+
+  button, a, select, input, textarea {
+    font-family: inherit;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.font-lining {
+  font-variant-numeric: lining-nums;
+}
+
+/* Tactile editorial reveal keyframes — compositor only */
+@keyframes atelierFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes atelierFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes atelierScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes drawerSlideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes marqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-atelier-enter {
+  animation: atelierFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-atelier-fade {
+  animation: atelierFadeIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-atelier-scale {
+  animation: atelierScaleIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-drawer-in {
+  animation: drawerSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.marquee-wrap:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Subtle editorial link underline */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Subtle darkroom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-linen);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-taupe);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-lavender);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-atelier-enter,
+  .animate-atelier-fade,
+  .animate-atelier-scale,
+  .animate-drawer-in,
+  .animate-marquee {
+    animation: none !important;
+    transition: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

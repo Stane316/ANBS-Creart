@@ -1,9 +1,9 @@
 # Bilan des arbitrages — ANBS’ Créart
 
-**Version :** 1.8 — transition PARTIE III  
-**Date :** 25 décembre 2026 (Africa/Lagos) — clarification D-50/SRC-106  
-**Statut :** **PARTIE I validée ; PARTIE II close par D-49/SRC-105 ; PARTIE III documentaire ouverte par D-50/SRC-106 pour l’audit de l’écosystème et de l’agentique ; G2/G3 validés, prompt 01 autorisé en G4 ; implémentation non réalisée**  
-**Source de vérité :** [DECISIONS_ET_DIRECTIVES.md](DECISIONS_ET_DIRECTIVES.md), directives consolidées SRC-95 à SRC-106  
+**Version :** 1.8 — transition PARTIE III
+**Date :** 25 décembre 2026 (Africa/Lagos) — clarification D-50/SRC-106
+**Statut :** **PARTIE I validée ; PARTIE II close par D-49/SRC-105 ; PARTIE III documentaire ouverte par D-50/SRC-106 pour l’audit de l’écosystème et de l’agentique ; G2/G3 validés, prompt 01 autorisé en G4 ; implémentation non réalisée**
+**Source de vérité :** [DECISIONS_ET_DIRECTIVES.md](DECISIONS_ET_DIRECTIVES.md), directives consolidées SRC-95 à SRC-106
 
 > **Lecture.** Les repères `ARB-*` sont des identifiants locaux de suivi, pas de nouvelles décisions. Les 52 repères sont conservés, mais une ligne n’est plus présentée comme ouverte lorsque la directive la plus récente a acté son principe. « Acté » ne vaut pas implémentation, test, conformité ou autorisation de production. Les préférences et recommandations techniques sont distinguées des décisions validées.
 >
@@ -139,7 +139,7 @@ Depuis D-45/SRC-101, **G2 est validé pour le dossier avec les points ouverts co
 
 Les points suivants restent à spécifier ou à faire valider : hébergement final Q-606 malgré la méthode D-41, détails de configuration Q-607/D-42 et convention Q-608/D-43, taxonomie et suppression des catégories ; règles de suppléments et variantes ; règles d’annulation et capacité ; mécanisme exact d’enregistrement des demandes ; statuts et récapitulatif des ventes validées ; inventaire des actifs/droits ; palette et typographie finales ; propriété et transfert des comptes ; périmètre complet des sauvegardes, RPO/RTO et maintenance ; analyse juridique applicable avant production ou données réelles ; séquencement des évolutions avancées.
 
-La phase 6 documentaire est terminée et la PARTIE I est validée. La PARTIE II est close par D-49/SRC-105. G2/G3 et les dates indicatives sont validés par D-45/SRC-101 ; le prompt Sprint 01 reste autorisé en G4 par D-46/SRC-102 mais non exécuté dans cette passe ; les sprints 02/03 sont documentaires consolidés pour revue par D-47/SRC-103. D-50/SRC-106 ouvre la PARTIE III documentaire pour l’audit de l’écosystème et de l’agentique ; sa prochaine étape est la revue humaine. Aucun code, test réel, export réel, test de restauration ou déploiement n’est généré dans ce bilan ; G5 reste non autorisée.
+La phase 6 documentaire est terminée et la PARTIE I est validée. La PARTIE II est close par D-49/SRC-105. G2/G3 et les dates indicatives sont validés par D-45/SRC-101 ; le prompt Sprint 01 est autorisé en G4 par D-46/SRC-102 et **D-52/SRC-108, référence proposée, a lancé son exécution documentaire pour revue** ; les sprints 02/03 sont documentaires consolidés pour revue par D-47/SRC-103. D-50/SRC-106 ouvre la PARTIE III documentaire pour l’audit de l’écosystème et de l’agentique ; sa prochaine étape est la revue humaine. Aucun code, test réel, export réel, test de restauration ou déploiement n’est généré dans ce bilan ; G5 reste non autorisée.
 
 Pour tout problème sur un point déjà arbitré, appliquer le mode D-23 : **problème → recommandation motivée → implémentation autorisée dans les livrables → bilan de l’écart ou du reste à faire**. Ne pas bloquer systématiquement sur une décision déjà actée, mais ne pas exécuter d’action avec des données réelles ou des secrets, ni de déploiement en production sans autorisation explicite.
 

@@ -1,9 +1,9 @@
 # PARTIE II — Bilan de consolidation documentaire
 
-**Version :** 0.4 — clôture PARTIE II et transition PARTIE III  
-**Date :** 25 décembre 2026 (Africa/Lagos) — clarification D-50/SRC-106  
-**Statut :** **PARTIE II close par D-49/SRC-105 ; bilans fournis validés par D-48/SRC-104 ; PARTIE III documentaire ouverte par D-50/SRC-106 pour l’audit de l’écosystème et de l’agentique ; G5 non autorisée**  
-**Périmètre :** ponts entre les neuf sous-sprints, documentation des sprints 02 et 03 et prompt de transfert vers le workspace
+**Version :** 0.5 — lancement documentaire du Sprint 01
+**Date :** 26 décembre 2026 (UTC) — directive D-52/SRC-108, référence de consolidation proposée
+**Statut :** **PARTIE II close par D-49/SRC-105 ; bilans fournis validés par D-48/SRC-104 ; Sprint 01 documentaire exécuté pour revue par D-52/SRC-108 (référence proposée) ; PARTIE III documentaire ouverte par D-50/SRC-106 pour l’audit de l’écosystème et de l’agentique ; G5 non autorisée**
+**Périmètre :** ponts entre les neuf sous-sprints, documentation des sprints 02 et 03, prompt de transfert vers le workspace et dossier Sprint 01 demandé récemment
 
 > **Validation reçue :** le porteur a écrit « je valide les bilan fournis ». Cette validation est tracée comme **D-48/SRC-104** et porte sur les bilans fournis dans cette conversation. Elle ne valide pas automatiquement chaque livrable de travail, ne clôt pas la PARTIE II et ne vaut ni autorisation G5/G6, ni test, ni implémentation.
 
@@ -21,6 +21,7 @@
 | [Sprint 02 — panier, demande et architecture](SPRINT_02_PANIER_DEMANDE_ARCHITECTURE.md) | Concepts panier/demande, cycle de vie, administration, permissions et tests futurs | Documentaire consolidé, non implémenté |
 | [Sprint 03 — intégrations, qualité et exploitation](SPRINT_03_INTEGRATIONS_QUALITE_EXPLOITATION.md) | WhatsApp, comparaison d’hébergement, qualité, sauvegardes et runbook | Documentaire consolidé, non exécuté |
 | [Prompt de transfert et de continuité des présentations](PROMPT_TRANSFERT_DOCUMENTATION_WORKSPACE.md) | Instructions, essentiel des décisions et fil conducteur de présentation depuis les documents existants | Prêt pour relecture, non exécuté |
+| [Dossier Sprint 01](sprint-01/README.md) | Règles métier, catalogue, manifeste média, personnalisation/UX et bilan | Exécution documentaire pour revue par D-52/SRC-108 (référence proposée) ; non validé |
 
 Les documents existants de cadrage, commande, marque, UX, architecture et qualité restent les sources détaillées. Cette passe ne crée ni `ARCHITECTURE_CIBLE.md`, ni POC, ni code, ni test réel.
 
@@ -28,7 +29,7 @@ Les documents existants de cadrage, commande, marque, UX, architecture et qualit
 
 | Sprint | État à retenir |
 |---|---|
-| **Sprint 01 — métier, catalogue, médias et UX** | Prompt autorisé pour utilisation en G4 par D-46/SRC-102 ; son exécution n’est pas revendiquée dans cette passe. Les documents existants servent d’entrées aux ponts. |
+| **Sprint 01 — métier, catalogue, médias et UX** | Prompt autorisé pour utilisation en G4 par D-46/SRC-102 ; **D-52/SRC-108, référence proposée, a lancé l’exécution documentaire pour revue**. Le dossier [Sprint 01](sprint-01/README.md) contient les livrables 01.1 à 01.3 et le bilan ; aucune validation n’est revendiquée. |
 | **Sprint 02 — panier, demande, administration et architecture** | Sous-sprints 02.1 à 02.3 documentaires consolidés dans le livrable dédié ; mécanismes techniques et validations restent à préciser/autoriser. |
 | **Sprint 03 — intégrations, qualité et exploitation** | Sous-sprints 03.1 à 03.3 documentaires consolidés dans le livrable dédié ; Q-606, Q-607, mesures et tests restent ouverts ou futurs. |
 
@@ -57,4 +58,4 @@ Contrôle rejoué après la validation D-48 : **52 fichiers (49 Markdown et 3 PN
 
 ## 6. Réserve de clôture
 
-La PARTIE II est close par D-49/SRC-105 et les bilans fournis sont validés par D-48/SRC-104. Les points ouverts ne sont pas présentés comme résolus sans preuve ; ils sont reportés pour la suite selon leur sujet. Q-606 reste ouvert. G5 reste non autorisée. La PARTIE III documentaire est ouverte par D-50/SRC-106 pour l’audit de l’écosystème et de l’agentique ; sa revue et sa clôture restent à faire valider humainement.
+La PARTIE II est close par D-49/SRC-105 et les bilans fournis sont validés par D-48/SRC-104. Les points ouverts ne sont pas présentés comme résolus sans preuve ; ils sont reportés pour la suite selon leur sujet. Le Sprint 01 documentaire demandé récemment est préparé pour revue par D-52/SRC-108 (référence proposée), sans rouvrir la PARTIE II ni autoriser G5. Q-606 reste ouvert. G5 reste non autorisée. La PARTIE III documentaire est ouverte par D-50/SRC-106 pour l’audit de l’écosystème et de l’agentique ; sa revue et sa clôture restent à faire valider humainement.

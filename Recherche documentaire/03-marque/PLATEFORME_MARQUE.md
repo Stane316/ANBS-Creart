@@ -1,9 +1,9 @@
 # Plateforme de marque — ANBS’ Créart
 
-**Version :** 0.2 — directives SRC-95  
-**Date :** 25 décembre 2026  
-**Phase :** 3 — marque, identité, typographie et médias  
-**Statut :** propositions de recherche actualisées ; T2 est la direction préférée (D-19), palette et typographie finales ouvertes  
+**Version :** 0.2 — directives SRC-95
+**Date :** 25 décembre 2026
+**Phase :** 3 — marque, identité, typographie et médias
+**Statut :** propositions de recherche actualisées ; T2 est la direction préférée (D-19), palette et typographie finales ouvertes
 **Périmètre :** positionnement, personnalité, promesse, territoires créatifs et principes de direction artistique
 
 > **Important.** Ce document ne constitue ni une charte validée, ni un logo, ni une palette ou une typographie définitive. T2 est préféré (D-19), sans violet imposé sur tout le site. Les moodboards sont des références génératives, pas des photos de créations. Les documents Digital Experience sont mis de côté pour le périmètre actuel (D-20). Aucun atelier avec Vina, audit photographique réel ou test de rendu n’a été réalisé. Voir [DECISIONS_ET_DIRECTIVES.md](../07-synthese/DECISIONS_ET_DIRECTIVES.md).
@@ -137,7 +137,7 @@ Les seuils proviennent de WCAG 2.2 et de ses pages Understanding ([SRC-32](https
 
 ## 9. Sources et travaux non réalisés
 
-- Base de cadrage : [blueprint ANBS’ Créart](../uploads/BLUEPRINT_ANBS_CREART.md) (SRC-01) et arbitrages du porteur (SRC-03).
+- Base de cadrage : [blueprint ANBS’ Créart](../../BLUEPRINT_ANBS_CREART.md) (SRC-01) et arbitrages du porteur (SRC-03).
 - Autorisation de phase 3 : message du porteur du 25 décembre 2026 (SRC-39), tracée comme D-09.
 - Références techniques et licences : [registre des sources](../00-pilotage/REGISTRE_SOURCES.md), notamment SRC-22 à SRC-38.
 

@@ -1,11 +1,11 @@
 # PARTIE II — Recommandations pour chaque arbitrage
 
-**Version :** 0.8 — transition PARTIE III  
-**Date :** 25 décembre 2026 (Africa/Lagos) — clarification D-50/SRC-106  
-**Statut :** **recommandations validées D-33 à D-43 ; G2/G3 validés par D-45/SRC-101 ; prompt 01 autorisé en G4 par D-46/SRC-102 ; sprints 02/03 consolidés pour revue ; PARTIE II close par D-49/SRC-105 ; PARTIE III documentaire ouverte par D-50/SRC-106 ; Q-606 ouvert**  
+**Version :** 0.8 — transition PARTIE III
+**Date :** 25 décembre 2026 (Africa/Lagos) — clarification D-50/SRC-106
+**Statut :** **recommandations validées D-33 à D-43 ; G2/G3 validés par D-45/SRC-101 ; prompt 01 autorisé en G4 par D-46/SRC-102 ; sprints 02/03 consolidés pour revue ; PARTIE II close par D-49/SRC-105 ; PARTIE III documentaire ouverte par D-50/SRC-106 ; Q-606 ouvert**
 **Sources :** [Référentiel global — PARTIE I](../07-synthese/REFERENTIEL_GLOBAL_PARTIE_I.md), [source de vérité des décisions](../07-synthese/DECISIONS_ET_DIRECTIVES.md) et [registre des questions ouvertes](../00-pilotage/REGISTRE_QUESTIONS_OUVERTES.md)
 
-> **Autorisation et feu vert tracés.** Le porteur a validé la PARTIE I et le bilan, puis a autorisé la PARTIE II documentaire (**SRC-98/D-32**). Il a ensuite donné son feu vert global aux recommandations (**SRC-99/D-33**) et a précisé CF-01 en faveur du **panier serveur** et CF-04 en faveur du **Bénin, français uniquement, franc CFA**. Les décisions correspondantes sont D-34 à D-43. La méthode de comparaison d’hébergement est validée, mais **le fournisseur final Q-606 reste ouvert**. **D-45/SRC-101 valide G2, G3 et les dates indicatives ; D-46/SRC-102 autorise le prompt Sprint 01 en G4 ; D-47/SRC-103 consolide les sprints 02/03 en documentation pour revue.** L’implémentation et la PARTIE III ne sont pas autorisées.
+> **Autorisation et feu vert tracés.** Le porteur a validé la PARTIE I et le bilan, puis a autorisé la PARTIE II documentaire (**SRC-98/D-32**). Il a ensuite donné son feu vert global aux recommandations (**SRC-99/D-33**) et a précisé CF-01 en faveur du **panier serveur** et CF-04 en faveur du **Bénin, français uniquement, franc CFA**. Les décisions correspondantes sont D-34 à D-43. La méthode de comparaison d’hébergement est validée, mais **le fournisseur final Q-606 reste ouvert**. **D-45/SRC-101 valide G2, G3 et les dates indicatives ; D-46/SRC-102 autorise le prompt Sprint 01 en G4 ; D-47/SRC-103 consolide les sprints 02/03 en documentation pour revue ; D-52/SRC-108, référence proposée, lance le Sprint 01 documentaire pour revue.** L’implémentation n’est pas autorisée ; la PARTIE III documentaire est ouverte par D-50/SRC-106 pour son audit.
 
 > **État courant — transition PARTIE III (D-49/SRC-105 et D-50/SRC-106) :** la PARTIE II est close. La PARTIE III est ouverte pour l’**audit documentaire de l’écosystème et de l’agentique**, avec une portée strictement documentaire. Le gate G6 est limité à cette documentation ; **G5 reste non autorisée**. Q-606 et les autres points ouverts restent tracés. Les formulations antérieures des sections historiques ne représentent pas l’état courant.
 

@@ -1,12 +1,14 @@
 # Registre des risques — ANBS’ Créart
 
-**Version :** 1.5 — transition PARTIE III  
-**Date de mise à jour :** 25 décembre 2026 (Africa/Lagos) — clarification D-50/SRC-106
+**Version :** 1.6 — lancement documentaire du Sprint 01
+**Date de mise à jour :** 26 décembre 2026 (UTC) — directive D-52/SRC-108, référence de consolidation proposée
 
 Les probabilités ne sont pas estimées sans éléments suffisants. Les signaux et conditions de réexamen sont affinés pendant les phases.
 
-> **Note SRC-97 et transition PARTIE II :** les risques historiques Shopify/WordPress restent des analyses de portabilité, mais ces options sont exclues par D-28. Supabase + PostgreSQL est retenu D-27, React + TypeScript + Tailwind CSS/CSS D-29 et Cloud API D-30 ; Netlify/Vercel et Cloudflare sont des comparateurs D-31, sans fournisseur final Q-606. L’articulation Cloud API/click-to-chat est encadrée par D-42/Q-607. Aucun risque nouveau n’est numéroté ; la PARTIE II documentaire est autorisée par D-32/SRC-98, **G2/G3 sont validés par D-45/SRC-101 ; le prompt 01 est autorisé en G4 par D-46/SRC-102 mais non exécuté dans cette passe ; les sprints 02/03 sont documentaires consolidés pour revue par D-47/SRC-103**, sans implémentation.
+> **Note SRC-97 et transition PARTIE II :** les risques historiques Shopify/WordPress restent des analyses de portabilité, mais ces options sont exclues par D-28. Supabase + PostgreSQL est retenu D-27, React + TypeScript + Tailwind CSS/CSS D-29 et Cloud API D-30 ; Netlify/Vercel et Cloudflare sont des comparateurs D-31, sans fournisseur final Q-606. L’articulation Cloud API/click-to-chat est encadrée par D-42/Q-607. Aucun risque nouveau n’est numéroté ; la PARTIE II documentaire est autorisée par D-32/SRC-98, **G2/G3 sont validés par D-45/SRC-101 ; le prompt 01 est autorisé en G4 par D-46/SRC-102 ; D-52/SRC-108, référence proposée, a lancé son exécution documentaire pour revue ; les sprints 02/03 sont documentaires consolidés pour revue par D-47/SRC-103**, sans implémentation.
 > **Note PARTIE III D-50/SRC-106 :** la PARTIE II est close et la PARTIE III documentaire porte sur l’audit de l’écosystème et de l’agentique. Les risques agents éventuels sont analysés dans `../09-partie-iii/AUDIT_ECOSYSTEME_ET_AGENTIQUE.md` ; aucun nouveau risque numéroté n’est ajouté sans revue humaine. G6 est limité à la documentation PARTIE III et G5 reste non autorisée.
+>
+> **Actualisation Sprint 01 D-52/SRC-108 (référence proposée) :** la préparation documentaire 01.1 à 01.3 réduit l’ambiguïté des statuts et des trames, mais ne ferme aucun risque métier, média, UX ou technique. Les risques RSK-01, RSK-02, RSK-08, RSK-13, RSK-18, RSK-19 et RSK-21 restent ouverts ; aucun nouveau risque numéroté n’est créé sans revue humaine.
 
 
 | ID | Risque et cause possible | Conséquence | Signaux / preuves | Mesure de réduction | Condition de réexamen |
@@ -32,3 +34,17 @@ Les probabilités ne sont pas estimées sans éléments suffisants. Les signaux 
 | RSK-19 | La directive d’implémentation directe est interprétée comme autorisation de tests réels, restaurations ou production | Actions non autorisées ou pertes de données non détectées | D-22 est historique/subordonné à l’arrêt PARTIE I/SRC-96 ; SRC-97 ne vaut pas autorisation ; aucun test exécuté | Autoriser explicitement installation, comptes réels, intégrations, exports/restaurations ou déploiement ; conserver les preuves dans un contexte autorisé | Avant toute action réelle, PARTIE II ou production |
 | RSK-20 | Le panier serveur n’est pas persisté ou ses autorisations sont incorrectes | Sélection perdue, exposition d’une autre session ou administration incohérente | D-15 exige le serveur et D-27 retient Supabase + PostgreSQL ; panier encore contesté CF-01 ; aucun schéma, policy ou test réalisé | Spécifier identifiant opaque, autorisations serveur et synchronisation ; tester allow/deny et restauration après implémentation autorisée | Avant tout déploiement ou changement de permissions |
 | RSK-21 | La demande n’est pas enregistrée avant la redirection WhatsApp | Demande absente de l’administration, fausse impression de contact ou impossibilité d’annulation | D-17 historique et cadre D-42 imposent l’absence d’envoi automatique déduit d’un clic ; G2 est validé pour le dossier (D-45/SRC-101), mais le mécanisme de création serveur reste à confirmer/spécifier | Après autorisation G5 explicite, implémenter la création serveur à la soumission, vérifier liste/détail et annulation, ne jamais déduire une réception du clic | Avant de promettre le suivi des demandes dans l’administration |
+
+## Actualisation documentaire du Sprint 01
+
+| Risque existant | Effet de la préparation 01.1 à 01.3 | Condition de réexamen |
+|---|---|---|
+| RSK-01 | Les cadres et les points ouverts sont rendus explicites ; aucune règle métier manquante n’est résolue. | Validation de R-01 à R-11 avec Vina. |
+| RSK-02 | Le manifeste identifie quatre fichiers présents et les manquants ; aucun média produit ou droit n’est validé. | Réception d’un lot réel avec originaux, associations et preuves. |
+| RSK-08 | Le formulaire reste minimal et la photo facultative ; consentement, conservation et permissions restent ouverts. | Revue juridique et spécification des accès avant données réelles. |
+| RSK-13 | Les états et critères sont documentés ; aucun test utilisateur, mobile, clavier ou lecteur d’écran n’est réalisé. | Autorisation et réalisation des futures évaluations. |
+| RSK-18 | WCAG 2.2 AA et les Core Web Vitals restent des cibles ; aucune mesure ou conformité n’est revendiquée. | Évaluation après implémentation autorisée. |
+| RSK-19 | D-52/SRC-108 est limité à la documentation ; G5 reste non autorisée. | Autorisation explicite distincte avant toute action technique. |
+| RSK-21 | La demande, la réception et la confirmation restent distinctes ; aucun mécanisme serveur n’est implémenté. | Spécification puis autorisation et vérification G5. |
+
+Aucun nouveau risque numéroté n’est ajouté par cette actualisation. Le bilan détaillé est dans `../08-partie-ii/sprint-01/BILAN_SPRINT_01.md`.

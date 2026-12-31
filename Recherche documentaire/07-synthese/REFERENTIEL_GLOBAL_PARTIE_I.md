@@ -4,11 +4,11 @@
 
 > **Note de transition PARTIE III (D-50/SRC-106) :** la PARTIE II est close par D-49/SRC-105. Le porteur a confirmé que la PARTIE III porte sur l’**audit de l’écosystème et de l’agentique**, avec une portée strictement documentaire. Le dossier courant est [`09-partie-iii/README.md`](../09-partie-iii/README.md). Les sections historiques ci-dessous conservent leurs formulations à leurs dates ; G6 est limité à la documentation PARTIE III et G5 reste non autorisée.
 
-**Version :** 0.8 — transition vers la PARTIE III  
-**Date :** 25 décembre 2026 (Africa/Lagos) — clarification D-50/SRC-106  
-**Statut :** **PARTIE I validée — PARTIE II close par D-49/SRC-105 ; PARTIE III documentaire ouverte pour l’audit de l’écosystème et de l’agentique par D-50/SRC-106 ; sections historiques conservées**  
-**Sources :** documents du workspace inventoriés dans `INVENTAIRE_SOURCES_ET_RECHERCHES.md`, directives D-01 à D-26/SRC-95, nouveau prompt maître SRC-96, directive stack SRC-97 et décisions D-27 à D-31 ; statuts courants D-32 à D-50/SRC-98 à SRC-106 dans `DECISIONS_ET_DIRECTIVES.md`.  
-**Portée :** ce document ne remplace pas `DECISIONS_ET_DIRECTIVES.md`. Il reconstitue l’existant, expose les contradictions historiques et renvoie aux statuts courants pour les arbitrages PARTIE II.  
+**Version :** 0.8 — transition vers la PARTIE III
+**Date :** 25 décembre 2026 (Africa/Lagos) — clarification D-50/SRC-106
+**Statut :** **PARTIE I validée — PARTIE II close par D-49/SRC-105 ; PARTIE III documentaire ouverte pour l’audit de l’écosystème et de l’agentique par D-50/SRC-106 ; sections historiques conservées**
+**Sources :** documents du workspace inventoriés dans `INVENTAIRE_SOURCES_ET_RECHERCHES.md`, directives D-01 à D-26/SRC-95, nouveau prompt maître SRC-96, directive stack SRC-97 et décisions D-27 à D-31 ; statuts courants D-32 à D-50/SRC-98 à SRC-106 dans `DECISIONS_ET_DIRECTIVES.md`.
+**Portée :** ce document ne remplace pas `DECISIONS_ET_DIRECTIVES.md`. Il reconstitue l’existant, expose les contradictions historiques et renvoie aux statuts courants pour les arbitrages PARTIE II.
 
 > **Directive stack SRC-97.** Supabase + PostgreSQL, React, TypeScript et Tailwind CSS/CSS sont retenus dans la documentation ; Shopify et WordPress sont exclus. La formulation « Netlify versel » est interprétée pour le benchmark comme Netlify/Vercel, à confirmer (Q-606) ; Cloudflare reste un comparateur. La méthode de comparaison est validée par D-41, sans fournisseur final. D-42/D-43 encadrent ensuite WhatsApp et le styling. La préférence va aux technologies que le porteur maîtrise, sans changement arbitraire. Aucun code, compte, test ou déploiement n’est réalisé.
 >
@@ -286,7 +286,7 @@ flowchart LR
 3. Partie II — études, spécifications, backlog, roadmap et sprint planning avec points d’arrêt ;
 4. Partie III — audit de l’écosystème après approbation de la Partie II ; **périmètre confirmé par D-50/SRC-106 : audit de l’écosystème et de l’agentique, documentation seulement**.
 
-> **Transition actuelle D-32 à D-50/SRC-98 à SRC-106 :** la PARTIE II est close par D-49/SRC-105 ; **G2, G3 et les dates indicatives sont validés par D-45/SRC-101** ; **le prompt Sprint 01 est autorisé en G4 par D-46/SRC-102 mais non exécuté dans cette passe** ; **les sprints 02/03 sont documentaires consolidés pour revue par D-47/SRC-103** ; **D-50/SRC-106 ouvre la PARTIE III pour l’audit documentaire de l’écosystème et de l’agentique**. G5 reste non autorisée.
+> **Transition actuelle D-32 à D-52/SRC-98 à SRC-108 :** la PARTIE II est close par D-49/SRC-105 ; **G2, G3 et les dates indicatives sont validés par D-45/SRC-101** ; **le prompt Sprint 01 est autorisé en G4 par D-46/SRC-102 et D-52/SRC-108, référence proposée, a lancé son exécution documentaire pour revue** ; **les sprints 02/03 sont documentaires consolidés pour revue par D-47/SRC-103** ; **D-50/SRC-106 ouvre la PARTIE III pour l’audit documentaire de l’écosystème et de l’agentique**. G5 reste non autorisée.
 
 ## 17. Décisions, risques et questions ouvertes — section 4.17
 
@@ -403,7 +403,7 @@ Cette table est un constat de PARTIE I, pas le verdict de la PARTIE III.
 > - **Q-607 / Q-608 :** cadres validés par D-42/D-43 ; configuration et convention à documenter.
 > - **D-44/SRC-100 :** séquencement en trois sprints documentaires avec trois prompts à examiner séparément, sans remises ni scripts de code.
 > - **D-45/SRC-101 (historique au moment de la relecture G4) :** prompt Sprint 01 créé comme brouillon en relecture G4, non autorisé pour utilisation avant feu vert.
-> - **D-46/SRC-102 :** prompt Sprint 01 autorisé en G4 ; sprint 01 non exécuté dans cette passe.
+> - **D-46/SRC-102 :** prompt Sprint 01 autorisé en G4 ; à la consolidation D-46, le sprint 01 n’était pas exécuté, puis D-52/SRC-108 (référence proposée) a lancé son exécution documentaire pour revue.
 > - **D-47/SRC-103 :** sprints 02/03 documentaires consolidés pour revue et prompt de transfert workspace préparé.
 >
-> **ARRÊT COURANT :** la PARTIE II documentaire est autorisée et **G2/G3 sont validés par D-45/SRC-101** ; **G4 est autorisé pour le prompt Sprint 01 par D-46/SRC-102**, mais le sprint 01 n’est pas exécuté dans cette passe ; **les sprints 02/03 sont documentaires consolidés pour revue par D-47/SRC-103** et leurs prompts ne sont pas générés. Aucun code, POC, test, compte réel, intégration réelle, export/restauration réelle, déploiement ou PARTIE III n’est autorisé par ce document.
+> **ARRÊT COURANT :** la PARTIE II documentaire est close par D-49/SRC-105 et **G2/G3 sont validés par D-45/SRC-101** ; **G4 est autorisé pour le prompt Sprint 01 par D-46/SRC-102** ; **D-52/SRC-108, référence proposée, a lancé l’exécution documentaire du Sprint 01 pour revue** ; **les sprints 02/03 sont documentaires consolidés pour revue par D-47/SRC-103** et leurs prompts ne sont pas générés. Aucun code, POC, test, compte réel, intégration réelle, export/restauration réelle, déploiement ou G5 n’est autorisé par ce document ; la PARTIE III documentaire reste ouverte par D-50/SRC-106 pour son audit.

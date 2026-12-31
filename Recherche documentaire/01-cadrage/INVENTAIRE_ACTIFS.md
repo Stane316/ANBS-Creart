@@ -1,9 +1,10 @@
 # Inventaire des actifs — ANBS’ Créart
 
-**Version :** 0.4 — inventaire actualisé avec SRC-95  
-**Date :** 25 décembre 2026  
-**Statut :** inventaire documentaire limité aux fichiers réellement accessibles  
-**Phase :** cadrage et consolidation des directives du 25 décembre 2026
+**Version :** 0.5 — manifeste Sprint 01 à relire
+**Date :** 26 décembre 2026 (UTC)
+**Statut :** inventaire documentaire limité aux fichiers réellement accessibles ; médias produit et droits manquants
+**Phase :** cadrage et consolidation documentaire du Sprint 01
+**Manifeste détaillé :** [01_2_MANIFESTE_MEDIAS.md](../08-partie-ii/sprint-01/01_2_MANIFESTE_MEDIAS.md)
 
 ## 1. Résultat de l’inventaire
 
@@ -11,7 +12,7 @@ Un seul fichier source a été trouvé et lu dans le workspace avant la phase 1 
 
 | Actif | Localisation | État | Utilisation possible |
 |---|---|---|---|
-| Blueprint ANBS’ Créart v0.1 | `/home/user/uploads/BLUEPRINT_ANBS_CREART.md` | Lu | Cadrage, questions et concepts à valider |
+| Blueprint ANBS’ Créart v0.1 | Chemin effectif vérifié : [`BLUEPRINT_ANBS_CREART.md`](../../BLUEPRINT_ANBS_CREART.md) à la racine du workspace ; l’ancien chemin `/home/user/uploads/BLUEPRINT_ANBS_CREART.md` reste une trace historique | Lu | Cadrage, questions et concepts à valider |
 
 Le prompt maître a été reçu dans la conversation, mais n’existait pas comme fichier distinct dans le workspace initial.
 

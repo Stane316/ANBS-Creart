@@ -1,8 +1,8 @@
 # Registre des questions ouvertes — ANBS’ Créart
 
-**Version :** 2.4 — directive de transfert ANBS  
-**Date de mise à jour :** 25 décembre 2026 (Africa/Lagos) — directive D-51/SRC-107  
-**Source de vérité :** [DECISIONS_ET_DIRECTIVES.md](../07-synthese/DECISIONS_ET_DIRECTIVES.md) et directives SRC-95/SRC-97/SRC-98/SRC-99/SRC-100/SRC-101/SRC-102/SRC-103/SRC-104/SRC-105/SRC-106/SRC-107
+**Version :** 2.5 — lancement documentaire du Sprint 01
+**Date de mise à jour :** 26 décembre 2026 (UTC) — directive D-52/SRC-108, référence de consolidation proposée
+**Source de vérité :** [DECISIONS_ET_DIRECTIVES.md](../07-synthese/DECISIONS_ET_DIRECTIVES.md) et directives SRC-95/SRC-97/SRC-98/SRC-99/SRC-100/SRC-101/SRC-102/SRC-103/SRC-104/SRC-105/SRC-106/SRC-107/SRC-108
 
 Les questions historiques sont conservées avec leur statut actualisé après les directives du porteur des 25 décembre 2026 et 26 décembre 2026 (UTC pour D-45/SRC-101).
 
@@ -134,4 +134,18 @@ Ces repères sont des points de suivi, pas de nouvelles décisions D. Les formul
 
 > **Directive de transfert D-51/SRC-107 :** le prompt integral adapté à ANBS’ Créart est prêt pour relecture, non exécuté. Cette directive ne résout aucune question ouverte et ne vaut pas autorisation de développement, de test réel, de compte, d’intégration, d’export/restauration ou de déploiement.
 
-**Prochaine étape :** la PARTIE II est close par D-49/SRC-105 et la PARTIE III documentaire est ouverte par D-50/SRC-106. D-51/SRC-107 a demandé l’adaptation de la mission de transfert à ANBS’ Créart ; le prompt integral `08-partie-ii/PROMPT_TRANSFERT_INTEGRAL_NOUVELLE_CONVERSATION.md` est prêt pour relecture, non exécuté. Les bilans fournis sont validés par D-48/SRC-104. Le prompt du Sprint 01 reste autorisé en G4 par D-46/SRC-102 mais non exécuté ; les prompts 02/03 ne sont pas générés. Q-606 et les détails métier/techniques restent ouverts. G5 reste non autorisée : aucun code, test, export réel, test de restauration ou déploiement n’est automatiquement autorisé.
+## Actualisation du Sprint 01 — 26 décembre 2026 (UTC)
+
+La demande récente du porteur est consolidée comme **D-52/SRC-108, référence proposée**. Les livrables 01.1 à 01.3 sont préparés pour revue dans `08-partie-ii/sprint-01/`. Cette exécution documentaire ne résout aucune question par anticipation.
+
+| Question ou famille | Statut après préparation du Sprint 01 | Preuve / document | Responsable proposé |
+|---|---|---|---|
+| Q-101 à Q-106, R-01 à R-06 | Cadres D-24/D-25/D-35 appliqués ; catégories, montants, suppléments, variantes, quantités, annulation et capacité toujours ouverts | `08-partie-ii/sprint-01/01_1_REGLES_METIER.md` et `01_2_CATALOGUE.md` | Vina / porteur |
+| Q-107/R-07 et CF-03 | Formulaire minimal et photo facultative documentés ; champs exacts, contact, consentement et traitement photo ouverts | `08-partie-ii/sprint-01/01_3_PERSONNALISATION_UX.md` | Vina / conseil compétent |
+| Q-108/Q-109 et CF-05 | Suivi financier manuel hors site proposé ; rubriques, acomptes, corrections, accès, conservation et informations pratiques ouverts | `08-partie-ii/sprint-01/01_1_REGLES_METIER.md` | Vina / porteur |
+| Q-113/Q-304/Q-307 et CF-07 | Manifeste partiel des quatre fichiers présents ; aucun média produit, logo, vidéo, droit ou consentement réel établi | `08-partie-ii/sprint-01/01_2_MANIFESTE_MEDIAS.md` | Vina / porteur |
+| Q-205/Q-503 | La recommandation d’enregistrement serveur reste à confirmer/spécifier ; aucun clic ne prouve réception ou confirmation | `01_3_PERSONNALISATION_UX.md` et registre des risques | Vina / porteur |
+| Q-401 à Q-403 et Q-601 à Q-605 | Critères UX/accessibilité documentés comme cibles ; aucun test, audit ou mesure réalisé | `01_3_PERSONNALISATION_UX.md` | Vina / porteur |
+| Q-606 à Q-608 | Fournisseur final toujours ouvert ; cadres WhatsApp et convention CSS non modifiés | Registre des décisions et documents Sprint 01 | Porteur / Vina |
+
+**Prochaine étape :** la PARTIE II est close par D-49/SRC-105 et la PARTIE III documentaire est ouverte par D-50/SRC-106. D-51/SRC-107 a préparé le transfert documentaire pour relecture. D-52/SRC-108, référence proposée, a lancé le Sprint 01 documentaire : le dossier `08-partie-ii/sprint-01/` est prêt pour revue humaine. Les bilans fournis sont validés par D-48/SRC-104. Les prompts 02/03 ne sont pas générés. Q-606 et les détails métier/techniques restent ouverts. G5 reste non autorisée : aucun code, test, export réel, test de restauration ou déploiement n’est automatiquement autorisé.

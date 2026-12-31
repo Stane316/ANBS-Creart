@@ -1,8 +1,8 @@
 # Inventaire des sources et recherches — Partie I
 
-**Version :** 1.4 — inventaire du transfert integral ANBS  
-**Date :** 25 décembre 2026 (Africa/Lagos) — directive D-51/SRC-107  
-**Statut :** inventaire réel du workspace et des recherches tracées ; PARTIE II close par D-49/SRC-105 ; PARTIE III documentaire ouverte par D-50/SRC-106 ; aucune action applicative  
+**Version :** 1.4 — inventaire du transfert integral ANBS
+**Date :** 25 décembre 2026 (Africa/Lagos) — directive D-51/SRC-107
+**Statut :** inventaire réel du workspace et des recherches tracées ; PARTIE II close par D-49/SRC-105 ; PARTIE III documentaire ouverte par D-50/SRC-106 ; aucune action applicative
 **Lecture :** « inventorié » ne signifie pas « lu intégralement ». Le niveau de consultation est indiqué pour chaque fichier.
 > **Note de transition PARTIE II :** les sections 1 à 6 décrivent l’inventaire et les contrôles de la PARTIE I. La PARTIE II documentaire a ensuite été autorisée (SRC-98/D-32), ses recommandations validées (SRC-99/D-33 à D-43), son séquencement tracé (SRC-100/D-44) et G2/G3 validés (SRC-101/D-45). Les fichiers du dossier `08-partie-ii/`, dont le prompt Sprint 01 autorisé en G4 et les livrables de consolidation D-47/SRC-103, la validation D-48/SRC-104 et la clôture D-49/SRC-105, sont listés ou tracés dans la section 7 ; le Blueprint source reste intact.
 
@@ -117,7 +117,7 @@ Les six documents sont des propositions UX non testées ; ils ne sont pas des ma
 |---|---|---|
 | [INDEX.md](../INDEX.md) | Lu intégralement | Navigation et versions |
 | [README.md](../README.md) | Lu intégralement | Point d’entrée et règles actuelles |
-| [BLUEPRINT_ANBS_CREART.md](../uploads/BLUEPRINT_ANBS_CREART.md) | Lecture intégrale antérieure tracée SRC-01 ; passages I, II, VII, XIII, XVIII, XXV et annexes relus dans cette passe | Source de cadrage v0.1, non modifié |
+| [BLUEPRINT_ANBS_CREART.md](../../BLUEPRINT_ANBS_CREART.md) | Lecture intégrale antérieure tracée SRC-01 ; passages I, II, VII, XIII, XVIII, XXV et annexes relus dans cette passe | Source de cadrage v0.1, non modifié |
 
 ## 3. Recherches documentaires antérieures
 
@@ -179,14 +179,15 @@ Les livrables suivants ont été créés dans le dossier `08-partie-ii/` :
 - `08-partie-ii/ARBITRAGES_RECOMMANDATIONS.md` — recommandations et décisions CF-01 à CF-08/Q-606 à Q-608 ;
 - `08-partie-ii/SPECIFICATIONS_ET_BACKLOG.md` — spécifications validées en G2 et Product Backlog validé en G3, avec points ouverts conservés ;
 - `08-partie-ii/ROADMAP_SPRINT_PLANNING.md` — roadmap, trois sprints, neuf sous-sprints et dates indicatives validées en G3 ;
-- `08-partie-ii/prompts/PROMPT_SPRINT_01_METIER_CATALOGUE_UX.md` — prompt Sprint 01 autorisé pour utilisation en G4 par D-46/SRC-102, sprint non exécuté dans cette passe.
+- `08-partie-ii/prompts/PROMPT_SPRINT_01_METIER_CATALOGUE_UX.md` — prompt Sprint 01 autorisé pour utilisation en G4 par D-46/SRC-102 ; D-52/SRC-108, référence proposée, a lancé l’exécution documentaire pour revue.
+- `08-partie-ii/sprint-01/` — dossier Sprint 01 créé pour revue : règles métier, catalogue, manifeste média, personnalisation/UX et bilan ; aucun contenu métier ou média réel inventé.
 - `08-partie-ii/PONTS_ENTRE_SOUS_SPRINTS.md` — matrice des neuf sous-sprints et chaînes critiques.
 - `08-partie-ii/SPRINT_02_PANIER_DEMANDE_ARCHITECTURE.md` — documentation consolidée du Sprint 02.
 - `08-partie-ii/SPRINT_03_INTEGRATIONS_QUALITE_EXPLOITATION.md` — documentation consolidée du Sprint 03.
 - `08-partie-ii/PROMPT_TRANSFERT_DOCUMENTATION_WORKSPACE.md` — prompt de transfert workspace pour relecture.
 - `08-partie-ii/BILAN_PARTIE_II_DOCUMENTAIRE.md` — bilan de consolidation et validations restantes.
 
-Les décisions D-32 à D-50 et les sources SRC-98/SRC-99/SRC-100/SRC-101/SRC-102/SRC-103/SRC-104/SRC-105/SRC-106 sont tracées dans la source de vérité et les registres. Le fournisseur final Q-606 reste ouvert. **G2, G3 et les dates indicatives sont validés par D-45/SRC-101** ; le prompt 01 est autorisé en G4 par D-46/SRC-102 mais non exécuté dans cette passe ; les sprints 02/03 sont documentaires consolidés pour revue par D-47/SRC-103 et leurs prompts ne sont pas générés. Les bilans fournis sont validés par D-48/SRC-104. La PARTIE II est close par D-49/SRC-105 et la PARTIE III est ouverte par D-50/SRC-106 pour l’audit documentaire de l’écosystème et de l’agentique, avec une portée strictement documentaire. D-44/SRC-100 exclut les remises et leur calcul de la recherche/documentation et distingue les prompts G4 des scripts de développement G5. Les contrôles post-PARTIE II et après réconciliation sémantique sont consignés dans l’historique. Le contrôle historique après D-48 donnait **52 fichiers (49 Markdown et 3 PNG), 408 liens locaux (405 textuels et 3 images incorporées), 0 lien cassé, 46 versions Index concordantes, 0 incohérence de tableaux et 48 D / 104 SRC dans les définitions contrôlées**. Le détail est consigné dans `00-pilotage/JOURNAL_RECHERCHE.md` ; aucun code, test, compte réel, intégration réelle, export/restauration réelle ou déploiement n’a été exécuté.
+Les décisions D-32 à D-52 et les sources SRC-98 à SRC-108 sont tracées dans la source de vérité et les registres ; SRC-108 est une référence de consolidation proposée. Le fournisseur final Q-606 reste ouvert. **G2, G3 et les dates indicatives sont validés par D-45/SRC-101** ; le prompt 01 est autorisé en G4 par D-46/SRC-102 ; **D-52/SRC-108, référence proposée, a lancé son exécution documentaire pour revue** ; les sprints 02/03 sont documentaires consolidés pour revue par D-47/SRC-103 et leurs prompts ne sont pas générés. Les bilans fournis sont validés par D-48/SRC-104. La PARTIE II est close par D-49/SRC-105 et la PARTIE III est ouverte par D-50/SRC-106 pour l’audit documentaire de l’écosystème et de l’agentique, avec une portée strictement documentaire. D-44/SRC-100 exclut les remises et leur calcul de la recherche/documentation et distingue les prompts G4 des scripts de développement G5. Les contrôles post-PARTIE II et après réconciliation sémantique sont consignés dans l’historique. Le contrôle historique après D-48 donnait **52 fichiers (49 Markdown et 3 PNG), 408 liens locaux (405 textuels et 3 images incorporées), 0 lien cassé, 46 versions Index concordantes, 0 incohérence de tableaux et 48 D / 104 SRC dans les définitions contrôlées**. Le détail est consigné dans `00-pilotage/JOURNAL_RECHERCHE.md` ; aucun code, test, compte réel, intégration réelle, export/restauration réelle ou déploiement n’a été exécuté.
 
 
 ## 8. Ouverture de la PARTIE III — D-50/SRC-106
@@ -196,7 +197,7 @@ Le dossier `09-partie-iii/` a été créé le 25 décembre 2026 (Africa/Lagos) p
 - `09-partie-iii/README.md` — navigation, gates et limites ;
 - `09-partie-iii/PLAN_AUDIT_ECOSYSTEME_AGENTIQUE.md` — objectifs, méthode et critères de sortie ;
 - `09-partie-iii/AUDIT_ECOSYSTEME_ET_AGENTIQUE.md` — constats, dépendances, risques et usages agentiques conditionnels ;
-- `09-partie-iii/BILAN_PARTIE_III_DOCUMENTAIRE.md` — travail réalisé, limites et revue humaine restante ;
+- `09-partie-iii/BILAN_PARTIE_III_DOCUMENTAIRE.md` — travail réalisé, limites, validation du dossier par le porteur et points ouverts restants ;
 - `uploads/MISSION — PRÉPARER LE TRANSFERT INTÉGRAL DU PROJET VERS UNE NOUVELLE CONVERSATION POUR LE DÉMARRAGE DU DÉVELOPPEMENT.md` — mission jointe lue intégralement, utilisé comme méthode de transfert sans importer ses faits EKTS ;
 - `08-partie-ii/PROMPT_TRANSFERT_INTEGRAL_NOUVELLE_CONVERSATION.md` — prompt integral adapté à ANBS, prêt pour relecture, non exécuté.
 

@@ -1,10 +1,11 @@
 # Spécifications des pages et états — ANBS’ Créart
 
-**Version :** 0.6 — directives SRC-95/SRC-97 — réconciliation PARTIE II  
-**Date :** 25 décembre 2026  
-**Phase :** 4 — architecture de l’information et UX  
-**Statut :** spécifications UX actualisées avec SRC-95 ; non implémentées et non testées  
+**Version :** 0.7 — Sprint 01 documentaire à relire
+**Date :** 26 décembre 2026 (UTC)
+**Phase :** 4 — architecture de l’information et UX ; actualisation Sprint 01
+**Statut :** spécifications UX actualisées avec SRC-95 ; Sprint 01 documentaire préparé pour revue ; non implémentées et non testées
 **Périmètre :** Accueil, Catalogue, Fiche produit, Panier, Personnalisation, Contact et réassurance
+**Livrables Sprint 01 :** [01_2_CATALOGUE.md](../08-partie-ii/sprint-01/01_2_CATALOGUE.md) et [01_3_PERSONNALISATION_UX.md](../08-partie-ii/sprint-01/01_3_PERSONNALISATION_UX.md)
 
 > **Réserve.** Ces spécifications décrivent des contenus et comportements attendus, pas des composants développés. T2 est la direction préférée (D-19), mais palette et actifs finaux restent ouverts. Panier serveur (D-15/D-34), récapitulatif stable et repli click-to-chat (D-42) et formulaire minimal sont actés ; règles commerciales, médias et statuts restent à spécifier. Voir [DECISIONS_ET_DIRECTIVES.md](../07-synthese/DECISIONS_ET_DIRECTIVES.md).
 
