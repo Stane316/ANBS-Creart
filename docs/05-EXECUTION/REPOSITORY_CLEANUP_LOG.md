@@ -166,13 +166,26 @@ architecture, qualité, synthèses, parties II et III.
 
 ## 6. Points nécessitant l’intervention de l’utilisateur
 
-### 6.1 Éléments conservés mais à statuer
+### 6.1 Validation enregistrée — 26 décembre 2026
 
-| Élément | Raison de la conservation | Décision attendue |
+L’utilisateur a **validé la conservation** des trois éléments ci-dessous,
+en les jugeant réellement utiles au projet.
+
+| Élément | Raison de la conservation | Décision |
 |---|---|---|
-| `supabase/` (3 fichiers SQL) | Spécification du modèle de données et des politiques de sécurité — **529 lignes documentées** | Conserver tel quel, déplacer dans `docs/`, ou supprimer |
-| `.env.example` | Contrat de configuration documenté (Supabase, WhatsApp) | Conserver, ou laisser le nouveau frontend apporter le sien |
-| `.gitignore` | Protection des secrets et exclusion des artefacts | Conserver, ou laisser le nouveau frontend apporter le sien |
+| `supabase/` (3 fichiers SQL) | Spécification du modèle de données et des politiques de sécurité — **529 lignes documentées** | **Conservé — validé** |
+| `.env.example` | Contrat de configuration documenté (Supabase, WhatsApp) | **Conservé — validé** |
+| `.gitignore` | Protection des secrets et exclusion des artefacts | **Conservé — validé** |
+
+> **Réserve exprimée par l’utilisateur.** Le nouveau frontend apportera son
+> propre `.gitignore` et son propre `.env.example`. Les versions présentes
+> dans le dépôt **seront donc remplacées** par celles du nouveau frontend, et
+> non conservées comme référence définitive.
+>
+> **Point de vigilance à vérifier lors de l’arrivée du nouveau frontend :**
+> le `.gitignore` qui remplacera le nôtre **doit continuer d’exclure**
+> `.env`, `.env.local` et `node_modules/`. À défaut, des secrets pourraient
+> être publiés. Voir l’audit de l’existant.
 
 ### 6.2 Élément non suivi par Git
 
@@ -220,12 +233,26 @@ nécessaire.
 effectué dans cette session.
 
 Le nettoyage a donc été réalisé **sur la branche de travail**, qui reste un
-prolongement direct de `main` sans divergence. Pour que le dépôt soit
-effectivement aligné sur `main`, une **pull request** de la branche de
-travail vers `main` est nécessaire.
+prolongement direct de `main` sans divergence.
+
+**Une pull request a été ouverte : [#1](https://github.com/Stane316/ANBS-Creart/pull/1)**
+— `arena/7f26b3c2-anbs-creart` → `main`, état `MERGEABLE` / `CLEAN`.
 
 **La fusion n’a pas été réalisée** : elle engage l’historique de la branche
 protégée et nécessite une décision explicite.
+
+> **Point critique à connaître avant de pousser sur `main`.**
+> `origin/main` est encore au commit `8afb4f1` (« first commit »).
+>
+> Deux chemins sont possibles, et ils ne sont pas équivalents :
+>
+> | Chemin | Conséquence |
+> |---|---|
+> | **Fusionner la PR #1**, puis pousser le nouveau frontend | `main` reçoit les 15 commits, dont la documentation. Aucune divergence. **Chemin recommandé.** |
+> | **Pousser directement sur `main` sans fusionner** | `main` reçoit le nouveau frontend mais **pas** la documentation des 15 commits. La branche de travail et `main` divergent alors, et les 15 commits deviennent orphelins. |
+>
+> Si le second chemin est choisi, les 15 commits de la branche de travail
+> devront être réintégrés dans `main` par un second merge.
 
 ---
 
