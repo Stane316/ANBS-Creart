@@ -576,7 +576,7 @@ Identifiants `C-xx` — à rattacher au backlog central.
 | **C-05** | Résolution npm / bun | **P1** | C-03 | `bun.lock` absent ; `package-lock.json` présent ; README cohérent |
 | **C-06** | Métadonnées du projet | **P1** | C-05 | `package.json` nommé `anbs-creart` ; version réelle ; README projet |
 | **C-07** | Script de test opérationnel | **P1** | — | `npm test` exécute les 14 tests ; résultat documenté |
-| **C-08** | **Décision sur le modèle de données** | **P0** | — | Document de décision : SQL aligné ou frontend aligné |
+| **C-08** | **Décision sur le modèle de données** | **P0** | — | **DÉCIDÉ le 26/12 — option 2 : aligner le SQL sur le frontend.** Plan : [`DATA_MODEL_ALIGNMENT_PLAN.md`](DATA_MODEL_ALIGNMENT_PLAN.md) |
 | **C-09** | Alignement des types et du schéma | **P1** | C-08 | Énumérations et colonnes concordantes ; tests de contrat |
 | **C-10** | Client Supabase centralisé | **P1** | C-08, C-09 | Client unique ; variables d’environnement ; aucune clé `service_role` |
 | **C-11** | Adaptateur `StoreAdapter` connecté | **P2** | C-10 | Mode `demo` et mode connecté explicites ; aucun comportement ambigu |
