@@ -157,7 +157,7 @@ extension. Le runner `tsx`, déjà installé, les résout.
 
 - **Vague :** 2
 - **Chantiers :** C-18, C-05
-- **Commit :** `à compléter après commit`
+- **Commit :** `68619c3`
 - **Fichiers modifiés :** 8 — 0 suppression, 0 création, 8 modifications
 
 **Décisions enregistrées**
