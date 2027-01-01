@@ -1,16 +1,41 @@
 # Notices de licences tierces
 
-**Version :** 1.0
+**Version :** 2.0
 **Date :** 26 décembre 2026 (UTC)
 **Chantier :** C-18 — Documentation des licences tierces
-**Statut :** **Partiellement résolu — un point bloque**
+**Statut :** **Résolu** — les deux points ouverts sont tranchés par le propriétaire
 
 Ce fichier recense le code tiers présent dans le dépôt, la licence qui
 s’applique, et ce que cette licence autorise ou interdit.
 
 > **Avertissement.** Les licences des paquets npm ont été **lues dans les
 > paquets réellement installés** (`node_modules/*/package.json`). La licence
-> de Corbel **n’a pas pu être identifiée** — voir §3.
+> de Corbel **n’a pas pu être identifiée** — voir §3, où la décision du
+> propriétaire est consignée.
+
+---
+
+## 0. Décisions du propriétaire
+
+Deux décisions ont été prises le 26 décembre 2026. Elles ferment les points
+ouverts de la version 1.0 de ce fichier.
+
+| # | Sujet | Décision | Portée |
+|---|---|---|---|
+| **D-18.1** | Composant Corbel | **Conservé tel quel.** Usage autorisé par le propriétaire. | §3 |
+| **D-18.2** | Licence du projet | **Propriétaire.** Le projet n’est pas open source. | §4 |
+
+### Contrainte associée à D-18.1
+
+> **L’effet visuel du composant Corbel est l’objet de la recherche.**
+> Toute intervention sur ce composant doit **préserver cet effet dans son
+> intégralité**.
+>
+> **Ne jamais** le réduire, le simplifier, l’affaiblir ni le « nettoyer » au
+> motif d’une préférence esthétique personnelle.
+
+Cette contrainte s’applique à `CorbelAdminDashboard.tsx`,
+`CorbelPrimitives.tsx` et `corbel.css`.
 
 ---
 
@@ -22,7 +47,7 @@ npm : le code est présent dans le dépôt.
 | Composant | Source | Fichiers | Volume | Licence |
 |---|---|---|---:|---|
 | **Dock** | React Bits — `Dock` | `src/components/ui/Dock.tsx`, `Dock.css` | 1 734 l. | MIT + Commons Clause |
-| **Corbel** | 21st.dev — @codeandchill | `src/components/admin/CorbelAdminDashboard.tsx`, `CorbelPrimitives.tsx`, `corbel.css` | 3 691 l. | **Non identifiée** |
+| **Corbel** | 21st.dev — @codeandchill | `src/components/admin/CorbelAdminDashboard.tsx`, `CorbelPrimitives.tsx`, `corbel.css` | 3 691 l. | Non identifiée — usage autorisé |
 
 ### 1.1 React Bits — Dock
 
@@ -50,10 +75,10 @@ npm : le code est présent dans le dépôt.
 - vendre les exports (code, images, vidéos, sons) **séparément** du produit ;
 - proposer les outils comme service hébergé.
 
-**Conséquence pour ANBS’ Créart :** l’usage dans le site est **permis**. Il faut
-**conserver la notice de licence** et ne jamais publier un pack de composants
-dérivés. Une notice de provenance a été ajoutée en tête de `Dock.tsx`
-(voir §5).
+**Conséquence pour ANBS’ Créart :** l’usage dans le site est **permis**. Il
+faut **conserver la notice de licence** et ne jamais publier un pack de
+composants dérivés. Une notice de provenance est présente en tête de
+`Dock.tsx`.
 
 ### 1.2 AtelierMotion — inspiré, pas copié
 
@@ -103,10 +128,11 @@ Licences **lues dans les paquets installés**, pas déduites de la mémoire.
 
 ---
 
-## 3. Point bloquant — licence de Corbel
+## 3. Corbel — licence non identifiée, usage autorisé
 
-**La licence de Corbel n’a pas pu être identifiée.** Ce point **bloque la
-clôture de C-18**.
+**Décision D-18.1 :** le propriétaire autorise le maintien du composant tel
+quel. Le point est **fermé** au sens de C-18, mais la licence reste
+**inconnue** — cette incertitude est conservée ici pour la mémoire.
 
 | Champ | Valeur |
 |---|---|
@@ -114,43 +140,48 @@ clôture de C-18**.
 | Source | 21st.dev |
 | Auteur | `@codeandchill` |
 | Fichiers concernés | `CorbelAdminDashboard.tsx` (2 148 l.), `CorbelPrimitives.tsx` (766 l.), `corbel.css` (777 l.) |
-| Licence | **Inconnue** |
+| Licence | **Non identifiée** |
 | Origine de l’intégration | Prompt `Paste_..._cbe488d9` (supprimé en vague 1) |
+| Décision | **Usage autorisé** — D-18.1, 26/12/2026 |
 
-**Vérifications effectuées :**
+**Vérifications effectuées avant la décision :**
 
 - Recherche GitHub sur l’utilisateur `codeandchill` : 9 dépôts publics,
   **aucun nommé Corbel**, aucun ne correspond à un tableau de bord.
 - Aucune notice, aucun en-tête de licence dans les trois fichiers concernés.
 - `21st.dev` n’est pas joignable depuis l’environnement de travail.
 
-**Ce qu’il faut obtenir avant de conclure :**
+**Contrainte de préservation — D-18.1 :**
 
-1. La licence exacte de Corbel, telle que publiée sur sa page d’origine ;
-2. Si la licence est permissive : la conserver dans ce fichier ;
-3. Si elle est restrictive ou inconnue : **décider de réécrire le composant**
-   ou d’en obtenir une autorisation écrite.
+> Le composant est conservé parce que **son effet visuel est l’objet de la
+> recherche**. Il ne doit pas être réduit, simplifié ou affaibli.
 
-> **Recommandation.** Ne pas publier le dépôt en open source tant que ce point
-> n’est pas tranché. Un usage interne, non distribué, limite l’exposition, mais
-> ne l’annule pas.
+Une notice de provenance rappelant cette contrainte est présente en tête de
+chacun des trois fichiers concernés.
+
+**Ce qui reste à faire si le projet change de statut :**
+
+| Scénario | Action requise |
+|---|---|
+| Le projet reste privé et propriétaire | Aucune — situation actuelle |
+| Le dépôt devient public | Obtenir la licence exacte de Corbel **avant** publication |
+| Le composant est diffusé séparément | Interdit sans autorisation écrite de l’auteur |
 
 ---
 
-## 4. Licence du projet lui-même
+## 4. Licence du projet
 
-**Aucun fichier `LICENSE` n’existe à la racine du dépôt.**
+**Décision D-18.2 :** le projet est **propriétaire**. Le propriétaire est
+l’auteur du projet. Aucun droit de réutilisation n’est concédé à des tiers.
 
-Ce n’est pas un défaut au sens de C-18 — un projet privé n’a pas à publier de
-licence — mais c’est une **décision à prendre explicitement** :
-
-| Option | Effet |
+| Champ | Valeur |
 |---|---|
-| Aucune licence | Aucun droit de réutilisation n’est concédé — état actuel |
-| Licence propriétaire | Réserve tous les droits, documente l’intention |
-| Licence open source | Autorise la réutilisation selon les termes choisis |
+| Statut | **Propriétaire** |
+| Décision | D-18.2, 26/12/2026 |
+| Fichier `LICENSE` | Non créé — volontaire |
 
-**Nécessite une validation humaine.**
+**Conséquence pratique :** le dépôt ne doit pas être publié en open source
+sans réexamen. Voir la table de scénarios en §3.
 
 ---
 
@@ -161,9 +192,10 @@ licence — mais c’est une **décision à prendre explicitement** :
 | Inventaire du code tiers dans `src/` | Fait |
 | Licence de React Bits documentée | Fait |
 | Notice de provenance ajoutée en tête de `Dock.tsx` | Fait |
+| Notice de provenance ajoutée aux trois fichiers Corbel | Fait |
 | Licences npm lues dans les paquets installés | Fait |
-| Licence de Corbel identifiée | **Non — bloquant** |
-| Décision sur la licence du projet | **Non — nécessite validation** |
+| Licence de Corbel identifiée | **Non** — usage autorisé par D-18.1 |
+| Décision sur la licence du projet | **Fait** — propriétaire, D-18.2 |
 
 ---
 
@@ -171,4 +203,5 @@ licence — mais c’est une **décision à prendre explicitement** :
 
 - `docs/03-TECHNICAL/CONSOLIDATION_AUDIT.md` — § « Code tiers » et C-18
 - `docs/06-ECOSYSTEM/REACT_COMPONENTS_AND_LIBRARIES.md` — §3.2, analyse de la licence React Bits
-- `docs/consolidation/vagues/vague-02-outillage.md` — plan de la vague
+- `docs/consolidation/vagues/vague-02-outillage.md` — plan et bilan de la vague
+- `docs/consolidation/suivi/journal-interventions.md` — historique des décisions

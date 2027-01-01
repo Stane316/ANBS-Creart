@@ -142,18 +142,59 @@ extension. Le runner `tsx`, déjà installé, les résout.
 
 | Problème | Gravité | Suite |
 |---|---|---|
-| **Licence de Corbel non identifiée** (3 691 l.) | **Élevée** | **Bloque la clôture de C-18** — décision requise |
-| Aucun fichier `LICENSE` à la racine | Moyenne | Décision requise |
-| Plugin mort dans `vite.config.ts` | Faible | Signalé, non corrigé |
 | `.env.example` obsolète (`GEMINI_API_KEY`) | Faible | Signalé, non corrigé |
 | `metadata.json` obsolète (capacité Gemini) | Faible | Signalé, non corrigé |
 | `autoprefixer` inutilisé | Faible | Signalé, non corrigé |
 | Outils de build en `dependencies` | Faible | Signalé, non corrigé |
 | Aucun linter installé | Faible | Signalé, non corrigé |
 | Bundle JS de 653 Ko (gzip 195 Ko) | Moyenne | C-14 / vague 5 |
-| Rendu visuel non vérifié | **Élevé** | **Revue humaine requise** |
 
 **Validation humaine : obtenue** (vague 2 lancée sur demande explicite).
+
+---
+
+### 26/12/2026 — Clôture de la vague 2 : décisions du propriétaire
+
+- **Vague :** 2
+- **Chantiers :** C-18, C-05
+- **Commit :** `à compléter après commit`
+- **Fichiers modifiés :** 8 — 0 suppression, 0 création, 8 modifications
+
+**Décisions enregistrées**
+
+| # | Décision | Portée |
+|---|---|---|
+| **D-18.1** | Corbel **conservé tel quel** — usage autorisé. **Contrainte :** l’effet visuel du composant est l’objet de la recherche ; il ne doit jamais être réduit, simplifié ou affaibli. | C-18 |
+| **D-18.2** | Le projet est **propriétaire**. Aucun fichier `LICENSE`. | C-18 |
+| **D-05.1** | Le plugin mort `copy-unbundled-src-assets` est **supprimé** de `vite.config.ts`. | C-05 |
+| **D-01.1** | La **revue visuelle de la vague 1 est validée**. | Vague 1 |
+
+**Modifications**
+
+| Fichier | Changement |
+|---|---|
+| `LICENSES.md` | Version 2.0 — §0 décisions, §3 et §4 résolus |
+| `vite.config.ts` | Plugin mort supprimé ; import `fs` retiré |
+| `src/components/ui/Dock.tsx` | Contrainte de préservation ajoutée à la notice |
+| `src/components/admin/CorbelAdminDashboard.tsx` | Notice de provenance + contrainte de préservation |
+| `src/components/admin/CorbelPrimitives.tsx` | Idem |
+| `src/components/admin/corbel.css` | Idem |
+| `docs/consolidation/vagues/vague-02-outillage.md` | Version 1.2 — §10 décisions, §11 validée |
+| `docs/consolidation/suivi/backlog-consolidation.md` | C-18 → Terminé |
+
+**Vérifications exécutées**
+
+| Vérification | Résultat |
+|---|---|
+| `grep "fs\." vite.config.ts` | **0 référence** hors commentaire |
+| `npm run verify` | **Succès** — 14/14 tests, build vert |
+| Variables `--cb-*` dans `corbel.css` | **313, inchangées** |
+| Notices présentes | **4 fichiers sur 4** |
+
+**Aucune modification visuelle.** Les notices sont des commentaires ; les
+313 variables CSS de Corbel sont intactes.
+
+**Validation humaine : obtenue** (D-18.1, D-18.2, D-05.1, D-01.1).
 
 ---
 

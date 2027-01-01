@@ -66,7 +66,7 @@ Ces documents existent déjà et **ne sont pas déplacés** :
 | Vague | Statut |
 |---|---|
 | 1 — Assainissement | **Terminée** — build et typecheck verts, **revue visuelle requise** |
-| 2 — Outillage et fiabilisation | **Terminée** — `npm ci`, 14/14 tests, build verts. **C-18 partiel : licence de Corbel non identifiée** |
+| 2 — Outillage et fiabilisation | **Terminée** — `npm ci`, 14/14 tests, build verts. C-18 clos par D-18.1 et D-18.2 |
 | 3 — Modèle de données métier | Non démarrée |
 | 4 — Intégration Supabase | Non démarrée |
 | 5 — Navigation, SEO et performance | Non démarrée |

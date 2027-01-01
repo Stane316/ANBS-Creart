@@ -1,8 +1,8 @@
 # Vague 2 — Outillage et fiabilisation
 
-**Version :** 1.1
+**Version :** 1.2
 **Date :** 26 décembre 2026 (UTC)
-**Statut :** **TERMINÉE — un point bloquant relevé (C-18 / Corbel)**
+**Statut :** **TERMINÉE** — les quatre chantiers sont clos
 **Chantiers :** C-05, C-06, C-07, C-18
 
 ---
@@ -35,6 +35,8 @@ Rendre le projet **outillé, testable et correctement identifié**.
 | `LICENSES.md` | Création — notices tierces | Fait |
 | `.gitignore` | Règle anti-retour de `bun.lock` | Fait |
 | `src/components/ui/Dock.tsx` | Notice de provenance | Fait |
+| `src/components/admin/Corbel*.tsx`, `corbel.css` | Notices de provenance | Fait |
+| `vite.config.ts` | Suppression du plugin mort | Fait |
 
 ---
 
@@ -73,7 +75,7 @@ Rendre le projet **outillé, testable et correctement identifié**.
 
 ### C-18 — Licences
 
-- [ ] Identifier la licence de **Corbel** (21st.dev) — **échec, voir §12**
+- [~] Identifier la licence de **Corbel** (21st.dev) — **non identifiable** ; usage autorisé par le propriétaire (D-18.1)
 - [x] Documenter **React Bits** — MIT + Commons Clause
 - [x] Vérifier la conformité de l’usage de `Dock.tsx`
 - [x] Créer le fichier de notices
@@ -93,7 +95,7 @@ Rendre le projet **outillé, testable et correctement identifié**.
 | 7 | `npm test` exécute les 14 tests | **Sortie d’exécution** | **OK** — 14/14 |
 | 8 | Couverture documentée | Tableau | **OK** — §9.3 |
 | 9 | Aucun test désactivé | Revue | **OK** — aucun `skip` ni `todo` |
-| 10 | Notices tierces présentes | Fichier | **Partiel** — Corbel manquant |
+| 10 | Notices tierces présentes | Fichier | **OK** — `LICENSES.md` |
 
 ---
 
@@ -115,7 +117,7 @@ Rendre le projet **outillé, testable et correctement identifié**.
 |---|---|---|
 | `npm install` échoue sur une version | Vérifier les versions déclarées | Conflit `esbuild` déjà corrigé en vague 1 |
 | Les 14 tests échouent | Les documenter tels quels, ne pas les masquer | Ils **passent**, mais exigeaient `tsx` |
-| Licence Corbel inconnue | Bloquer C-18 jusqu’à clarification | **Bloquant confirmé** — voir §12 |
+| Licence Corbel inconnue | Bloquer C-18 jusqu’à clarification | **Tranché par D-18.1** — usage autorisé |
 
 ---
 
@@ -158,7 +160,7 @@ Rendre le projet **outillé, testable et correctement identifié**.
 
 > **`lint` n’est pas un linter.** Il exécute `tsc --noEmit`. Aucun linter
 > (ESLint) n’est installé. Le nom est conservé pour ne rien casser ;
-> `typecheck` est le nom exact. Voir §12, point 6.
+> `typecheck` est le nom exact. Voir §12, point 5.
 
 ### 9.3 C-07 — Tests
 
@@ -225,7 +227,7 @@ Création de `LICENSES.md` à la racine.
 | Composant | Source | Volume | Licence |
 |---|---|---:|---|
 | Dock | React Bits | 1 734 l. | MIT + Commons Clause |
-| Corbel | 21st.dev, @codeandchill | 3 691 l. | **Non identifiée** |
+| Corbel | 21st.dev, @codeandchill | 3 691 l. | Non identifiée — usage autorisé |
 
 **Licences npm — lues dans les paquets installés, pas déduites :**
 
@@ -239,9 +241,16 @@ avaient été supposées MIT :
 
 Les douze autres paquets sont sous MIT.
 
-**Action de conformité réalisée :** une notice de provenance a été ajoutée en
-tête de `src/components/ui/Dock.tsx` (source, copyright, licence, ce qui est
-autorisé et interdit). Le fichier n’en portait **aucune**.
+**Actions de conformité réalisées :**
+
+| Fichier | Action |
+|---|---|
+| `src/components/ui/Dock.tsx` | Notice React Bits ajoutée — source, copyright, licence, autorisations et interdictions |
+| `src/components/admin/CorbelAdminDashboard.tsx` | Notice Corbel ajoutée — source, auteur, licence non identifiée, décision D-18.1, contrainte de préservation |
+| `src/components/admin/CorbelPrimitives.tsx` | Idem |
+| `src/components/admin/corbel.css` | Idem |
+
+Aucun de ces quatre fichiers ne portait de notice avant cette vague.
 
 **Distinction importante :** `src/components/ui/AtelierMotion.tsx` est
 **inspiré** de React Bits mais **réécrit nativement** — le commentaire du
@@ -250,52 +259,55 @@ n’y est due.
 
 ---
 
-## 10. Statut de validation
+## 10. Décisions prises dans cette vague
+
+| # | Décision | Date | Par |
+|---|---|---|---|
+| **D-18.1** | Le composant Corbel est **conservé tel quel**. Usage autorisé. **Contrainte :** son effet visuel est l’objet de la recherche et ne doit jamais être réduit, simplifié ou affaibli. | 26/12/2026 | Propriétaire |
+| **D-18.2** | Le projet est **propriétaire**. Aucun droit de réutilisation n’est concédé. Pas de fichier `LICENSE`. | 26/12/2026 | Propriétaire |
+| **D-05.1** | Le plugin mort `copy-unbundled-src-assets` de `vite.config.ts` est **supprimé**. | 26/12/2026 | Propriétaire |
+| **D-01.1** | La **revue visuelle de la vague 1 est validée**. Les fichiers supprimés l’ont été volontairement ; les fichiers conservés sont présents. | 26/12/2026 | Propriétaire |
+
+---
+
+## 11. Statut de validation
 
 | Élément | État |
 |---|---|
 | Plan | **Validé et exécuté** |
-| Exécution | **Terminée** — 3 chantiers sur 4 |
+| Exécution | **Terminée** — 4 chantiers sur 4 |
 | Build | **Vert** |
 | Typecheck | **Vert** |
 | Tests | **14/14** |
 | `npm ci` | **Vert** |
-| C-18 | **Partiel** — licence Corbel non identifiée |
+| C-18 | **Clos** — D-18.1 et D-18.2 |
 | Bilan | Produit (§9) |
-| **Passage à la vague 3** | **Non autorisé** — validation requise |
+| **Passage à la vague 3** | **Autorisé** — validation obtenue le 26/12/2026 |
 
 ---
 
-## 11. Ce qui a été délibérément non fait
+## 12. Points restants — nécessitant une décision
 
-Ces points sont **hors du périmètre C-05/C-06/C-07/C-18**. Ils sont signalés
-pour décision, pas corrigés.
-
-| # | Point | Pourquoi pas corrigé |
-|---|---|---|
-| 1 | Plugin mort dans `vite.config.ts` | Voir §12 |
-| 2 | `.env.example` obsolète | Voir §12 |
-| 3 | `metadata.json` obsolète | Voir §12 |
-| 4 | `autoprefixer` inutilisé | Voir §12 |
-| 5 | Outils de build en `dependencies` | Voir §12 |
-| 6 | Aucun linter installé | Voir §12 |
-
----
-
-## 12. Points signalés — nécessitant une décision
+Ces points sont **hors du périmètre C-05/C-06/C-07/C-18**. Ils sont signalés,
+pas corrigés.
 
 | # | Point | Gravité | Détail |
 |---|---|---|---|
-| 1 | **Licence de Corbel inconnue** | **Élevée** | 3 691 lignes de code tiers sans licence identifiable. Recherche GitHub sur `@codeandchill` : 9 dépôts, aucun nommé Corbel. `21st.dev` injoignable. **Bloque la clôture de C-18.** |
-| 2 | **Aucun fichier `LICENSE` à la racine** | Moyenne | Décision à prendre : propriétaire, open source, ou aucun. Nécessite validation humaine. |
-| 3 | Plugin mort dans `vite.config.ts` | Faible | `copy-unbundled-src-assets` copie `src/assets/` vers `dist/`. **Ce dossier a été supprimé en vague 1.** Le `fs.existsSync` le rend inoffensif mais mort. Le commentaire dit « Do not remove ». |
-| 4 | `.env.example` obsolète | Faible | Mentionne `GEMINI_API_KEY`, sans effet depuis le retrait de `@google/genai`, et `APP_URL`. Le code source n’utilise **aucune** variable d’environnement. |
-| 5 | `metadata.json` obsolète | Faible | Déclare `MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API` — capacité supprimée. |
-| 6 | `autoprefixer` inutilisé | Faible | Aucun `postcss.config`, et Tailwind v4 gère les préfixes via `@tailwindcss/vite`. Aucune référence ailleurs. |
-| 7 | Outils de build en `dependencies` | Faible | `vite`, `@vitejs/plugin-react`, `@tailwindcss/vite`, `tailwindcss` sont des outils de build. Aucun déploiement n’existant, le déplacement est sans risque immédiat — mais c’est un choix à assumer. |
-| 8 | Aucun linter installé | Faible | `npm run lint` exécute `tsc --noEmit`. ESLint n’est pas installé. |
-| 9 | Bundle JS de 653 Ko | Moyenne | gzip 195 Ko. Reporté à C-14 (vague 5). |
-| 10 | Rendu visuel non vérifié | **Élevée** | Aucun navigateur disponible. Revue humaine requise. |
+| 1 | `.env.example` obsolète | Faible | Mentionne `GEMINI_API_KEY`, sans effet depuis le retrait de `@google/genai`, et `APP_URL`. Le code source n’utilise **aucune** variable d’environnement. |
+| 2 | `metadata.json` obsolète | Faible | Déclare `MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API` — capacité supprimée. |
+| 3 | `autoprefixer` inutilisé | Faible | Aucun `postcss.config`, et Tailwind v4 gère les préfixes via `@tailwindcss/vite`. Aucune référence ailleurs. |
+| 4 | Outils de build en `dependencies` | Faible | `vite`, `@vitejs/plugin-react`, `@tailwindcss/vite`, `tailwindcss` sont des outils de build. Aucun déploiement n’existant, le déplacement est sans risque immédiat — mais c’est un choix à assumer. |
+| 5 | Aucun linter installé | Faible | `npm run lint` exécute `tsc --noEmit`. ESLint n’est pas installé. |
+| 6 | Bundle JS de 653 Ko | Moyenne | gzip 195 Ko. Reporté à C-14 (vague 5). |
+
+**Points résolus depuis la version 1.0 de ce document :**
+
+| Point | Résolution |
+|---|---|
+| Licence de Corbel inconnue | **D-18.1** — usage autorisé, contrainte de préservation consignée |
+| Aucun fichier `LICENSE` | **D-18.2** — projet propriétaire, aucun fichier volontairement |
+| Plugin mort dans `vite.config.ts` | **D-05.1** — supprimé |
+| Revue visuelle de la vague 1 | **D-01.1** — validée par le propriétaire |
 
 ---
 
@@ -303,7 +315,7 @@ pour décision, pas corrigés.
 
 **Vague 3 — Modèle de données (C-08).**
 
-> **Point d’arrêt obligatoire.** La décision C-08 est déjà validée —
+> **Point d’arrêt obligatoire.** La décision C-08 est validée —
 > **option 2** : aligner le SQL sur le frontend, avec quatre exceptions
 > documentées dans `decisions/ADR-001-modele-donnees-metier.md`.
 >

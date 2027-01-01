@@ -1,3 +1,21 @@
+/**
+ * Corbel — composant tiers intégré.
+ *
+ * Source      : 21st.dev
+ * Auteur      : @codeandchill
+ * Licence     : NON IDENTIFIÉE
+ *
+ * Usage autorisé par le propriétaire le 26/12/2026 (décision D-18.1).
+ * Le composant est conservé tel quel.
+ *
+ * CONTRAINTE DE PRÉSERVATION — l'effet visuel du composant est l'objet de la
+ * recherche. Toute modification doit le préserver dans son intégralité.
+ * Ne jamais le réduire, simplifier ou affaiblir pour une préférence
+ * esthétique personnelle.
+ *
+ * Voir LICENSES.md §3 pour le détail.
+ */
+
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'motion/react';
 import {

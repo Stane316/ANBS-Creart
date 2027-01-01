@@ -17,6 +17,11 @@
  * composants dérivé.
  *
  * Voir LICENSES.md §1.1 pour le détail complet.
+ *
+ * Décision du propriétaire (26/12/2026) : le composant est conservé tel quel.
+ * C'est l'effet visuel du composant original qui est recherché. Toute
+ * modification doit préserver cet effet dans son intégralité — ne jamais le
+ * réduire, le simplifier ou l'affaiblir.
  */
 
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
