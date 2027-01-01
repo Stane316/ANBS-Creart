@@ -45,7 +45,7 @@
 
 | ID | Chantier | Statut | Critère d’acceptation |
 |---|---|---|---|
-| **C-08** | Alignement SQL ↔ frontend | **Décidé** (ADR-001) | Modèle documenté **et validé** avant branchement |
+| **C-08** | Alignement SQL ↔ frontend | **En attente de validation** | Migrations `0003` + `0004` écrites et vérifiées (syntaxe, références) ; **non appliquées** ; 8 points à trancher |
 
 ---
 
@@ -87,7 +87,7 @@
 |---|---:|---:|
 | 1 — Assainissement | 4 | **4** |
 | 2 — Outillage | 4 | **4** |
-| 3 — Modèle de données | 1 | **0** (décision prise) |
+| 3 — Modèle de données | 1 | **0** (modèle produit, validation requise) |
 | 4 — Supabase | 3 | **0** |
 | 5 — Navigation, SEO, performance | 4 | **0** |
 | 6 — Structure | 4 | **0** |

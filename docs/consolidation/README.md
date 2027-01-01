@@ -67,7 +67,7 @@ Ces documents existent déjà et **ne sont pas déplacés** :
 |---|---|
 | 1 — Assainissement | **Terminée** — build et typecheck verts, **revue visuelle requise** |
 | 2 — Outillage et fiabilisation | **Terminée** — `npm ci`, 14/14 tests, build verts. C-18 clos par D-18.1 et D-18.2 |
-| 3 — Modèle de données métier | Non démarrée |
+| 3 — Modèle de données métier | **Migrations écrites, non appliquées** — validation requise avant toute exécution |
 | 4 — Intégration Supabase | Non démarrée |
 | 5 — Navigation, SEO et performance | Non démarrée |
 | 6 — Structure et renforcement | Non démarrée |

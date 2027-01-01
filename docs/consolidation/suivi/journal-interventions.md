@@ -198,7 +198,73 @@ extension. Le runner `tsx`, déjà installé, les résout.
 
 ---
 
-## Préparation documentaire (hors développement)
+### 26/12/2026 — Vague 3 : modèle de données métier
+
+- **Vague :** 3
+- **Chantier :** C-08
+- **Commit :** `à compléter après commit`
+- **Fichiers modifiés :** 5 — 2 créations, 3 modifications
+
+**Créations**
+
+| Fichier | Contenu |
+|---|---|
+| `supabase/migrations/0003_align_frontend_model.sql` | 14 instructions — colonnes, enums, remplissage, contrainte |
+| `supabase/migrations/0004_replace_request_enums.sql` | 9 instructions — remplacement des enums + correction RLS |
+
+**Modifications**
+
+| Fichier | Changement |
+|---|---|
+| `docs/consolidation/vagues/vague-03-modele-donnees.md` | Version 1.1 — bilan complet |
+| `docs/consolidation/suivi/backlog-consolidation.md` | C-08 → En attente de validation |
+| `docs/consolidation/README.md` | Vague 3 → Migrations écrites, non appliquées |
+
+**Aucun fichier existant du schéma n'a été modifié.** `0001_init.sql`,
+`0002_rls.sql` et `seed.sql` sont intacts — une migration appliquée fait foi
+d'histoire.
+
+**Défaut découvert pendant l'exécution**
+
+La politique RLS `requests_update_own` (`0002_rls.sql` ligne 205) filtre sur
+`status in ('draft', 'submitted')`. Ces valeurs disparaissent avec `0004`.
+Sans correction, **chaque mise à jour d'une demande par sa propriétaire aurait
+levé une erreur**. Corrigée en `0004` §4.
+
+Ce défaut **n'était pas dans le plan initial**.
+
+**Vérifications exécutées**
+
+| Vérification | Méthode | Résultat |
+|---|---|---|
+| Syntaxe des 5 fichiers SQL | `pglast` v8.9 — parseur officiel PostgreSQL | **5/5 sans erreur** |
+| Colonnes référencées | Script comparant chaque référence au schéma `0001` + `0003` | **Aucune colonne inexistante** |
+| Valeurs d'enum orphelines | `git grep` sur tout le dépôt | **Aucune hors `0001`/`0002`** |
+| Politiques RLS impactées | Revue des 30 politiques | **1 trouvée, 1 corrigée** |
+| Correspondance TS ↔ SQL | Script sur `src/types/index.ts` | **66 champs, 3 écarts** |
+| Build frontend | `npm run verify` | **Vert** — 14/14 tests |
+
+**Non vérifié**
+
+| Élément | Raison |
+|---|---|
+| **Exécution réelle des migrations** | Aucun serveur PostgreSQL disponible |
+| Comportement de la contrainte `check` | Idem |
+| Résultat du `using case` sur données réelles | Idem |
+| Politiques RLS avec de vrais rôles | Idem |
+
+**Problèmes restants**
+
+| Problème | Gravité | Suite |
+|---|---|---|
+| **Aucune migration appliquée** | **Élevée** | Sauvegarde + fenêtre de maintenance ; **0004 hors transaction** |
+| Remplissage `is_available = false → 'sur_commande'` | Moyenne | Hypothèse à valider |
+| `CartItem` : 3 champs sans colonne | Moyenne | Instantanés ou jointure — à trancher |
+| Machine à états non contrainte en base | Moyenne | `with check` ou application seule — à trancher |
+| `financial` jsonb non validé | Moyenne | Trois options — à trancher |
+| `price` TS encore obligatoire | Information | Exception n°2 non appliquée |
+
+**Validation humaine : demandée** — 8 points en §12 du bilan.
 
 | Date | Action | Commit |
 |---|---|---|
