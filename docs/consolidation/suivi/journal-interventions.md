@@ -266,6 +266,76 @@ Ce défaut **n'était pas dans le plan initial**.
 
 **Validation humaine : demandée** — 8 points en §12 du bilan.
 
+---
+
+### 26/12/2026 — Vague 3 : réexamen exhaustif du périmètre
+
+- **Vague :** 3
+- **Chantier :** C-08
+- **Commit :** `à compléter après commit`
+- **Fichiers modifiés :** 5 — 1 création, 4 modifications
+
+**Motif.** Le bilan initial couvrait le périmètre de façon incomplète. Le
+demande explicite a été de le reprendre entièrement.
+
+**Création**
+
+| Fichier | Contenu |
+|---|---|
+| `supabase/migrations/0005_rls_hardening.sql` | 7 instructions — droits d’accès |
+
+**Modifications**
+
+| Fichier | Changement |
+|---|---|
+| `docs/consolidation/vagues/vague-03-modele-donnees.md` | Version 2.0 — bilan exhaustif, 13 points avec recommandations |
+| `docs/consolidation/suivi/backlog-consolidation.md` | C-08 → 13 points |
+| `docs/consolidation/README.md` | Vague 3 → périmètre couvert |
+
+**Trois défauts découverts à la réexamen**
+
+| # | Défaut | Gravité | Corrigé par |
+|---|---|---|---|
+| A | `request_items` **n’a aucune politique d’écriture** — table inutilisable | **Élevée** | `0005` §1 |
+| B | `internal_notes` et `financial` **lisibles par la cliente** | **Élevée** | `0005` §2 |
+| C | **Aucun profil ne peut être créé** — rôles `manager`/`admin` inatteignables, politiques mortes | **Élevée** | `0005` §3 |
+
+Le défaut B est **né de la vague 3 elle-même** : `0003` a ajouté les deux
+colonnes sensibles sans vérifier qui pouvait les lire.
+
+**Quatre types frontend manquants dans l’analyse initiale**
+
+| Type | Couvert maintenant |
+|---|---|
+| `ShopSettings` (12 champs) | §5.7 — clés proposées, aucune ne correspond au seed |
+| `FinancialRecord` (4 champs) | §5.6 |
+| `StoreState` (6 champs) | §5.8 — agrégat client, pas d’équivalent SQL |
+| 6 énumérations + `AppRoute` + `ProductSort` + `ProductFilterOptions` | §5.8 — sans équivalent SQL, assumé |
+
+**Vérifications exécutées**
+
+| Vérification | Méthode | Résultat |
+|---|---|---|
+| Syntaxe des 6 fichiers SQL | `pglast` v8.9 | **6/6 sans erreur** |
+| Références de `0005` | Script sur le schéma | **Toutes valides** |
+| Politiques par table et par commande | Script sur `0002` | **`request_items` sans écriture** |
+| Colonnes sensibles exposées | Revue des politiques de lecture | **2 colonnes exposées** |
+| Création de profil | Recherche de trigger sur `auth.users` | **Aucun** |
+| Inventaire des contraintes | Script sur les 5 migrations | **10 `check`, 8 `unique`, 63 `not null`** |
+| Impact de `price: number \| null` | `grep` sur `src/` | **11 occurrences, 7 fichiers** |
+| Build frontend | `npm run verify` | **Vert** — 14/14 tests |
+
+**Non vérifié**
+
+| Élément | Raison |
+|---|---|
+| **Exécution réelle des migrations** | Aucun serveur PostgreSQL disponible |
+| Effet du `revoke` colonne sur le client | Idem |
+| Déclencheur `handle_new_user` | Idem |
+
+**Validation humaine : demandée** — 13 points en §13 du bilan, chacun avec une
+recommandation.
+
 | Date | Action | Commit |
 |---|---|---|
 | 26/12/2026 | Création du programme de consolidation et de sa structure documentaire | `57824f8` |
