@@ -272,7 +272,7 @@ Ce défaut **n'était pas dans le plan initial**.
 
 - **Vague :** 3
 - **Chantier :** C-08
-- **Commit :** `à compléter après commit`
+- **Commit :** `bbbbfb8`
 - **Fichiers modifiés :** 5 — 1 création, 4 modifications
 
 **Motif.** Le bilan initial couvrait le périmètre de façon incomplète. Le
