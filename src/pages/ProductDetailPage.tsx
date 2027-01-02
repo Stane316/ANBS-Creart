@@ -84,7 +84,9 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
   const category = state.categories.find((c) => c.id === product.categoryId);
   const selectedVariant =
     product.variants.find((v) => v.id === selectedVariantId) ?? product.variants[0];
-  const unitPrice = product.price + (selectedVariant?.priceDelta ?? 0);
+  // Une création sans prix vaut 0 dans le panier : le montant réel est
+  // confirmé avec Vina, comme le précise `depositNotice`.
+  const unitPrice = (product.price ?? 0) + (selectedVariant?.priceDelta ?? 0);
   const activeImage = product.images[activeImageIndex] || product.images[0];
   const imagePosition = isCollagePhoto(activeImage) ? 'object-center' : 'object-top';
 

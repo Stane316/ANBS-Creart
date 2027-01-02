@@ -56,7 +56,7 @@ export const AdminProductModal: React.FC<AdminProductModalProps> = ({
     if (product) {
       setName(product.name);
       setCategoryId(product.categoryId);
-      setPrice(product.price);
+      setPrice(product.price ?? 0);
       setPriceNote(product.priceNote ?? '');
       setShortDescription(product.shortDescription);
       setDescription(product.description);

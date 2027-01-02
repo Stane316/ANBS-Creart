@@ -29,6 +29,8 @@ L’objectif n’est pas de reconstruire l’interface. Il est de la rendre
 | [`00-programme-consolidation.md`](00-programme-consolidation.md) | Le programme : six vagues, dépendances, critères, risques |
 | [`01-audit-etat-initial.md`](01-audit-etat-initial.md) | Vérification de la cohérence entre le bilan et le dépôt |
 | [`vagues/`](vagues/) | Un document par vague |
+| [`vagues/vague-03-modele-donnees.md`](vagues/vague-03-modele-donnees.md) | C-08 — modèle de données (livré) |
+| [`vagues/vague-04-supabase.md`](vagues/vague-04-supabase.md) | C-09 à C-11 — Supabase (livré, 2 points ouverts) |
 | [`decisions/`](decisions/) | Décisions techniques archivées (ADR) |
 | [`suivi/backlog-consolidation.md`](suivi/backlog-consolidation.md) | Backlog des 20 chantiers |
 | [`suivi/journal-interventions.md`](suivi/journal-interventions.md) | Journal chronologique des interventions |

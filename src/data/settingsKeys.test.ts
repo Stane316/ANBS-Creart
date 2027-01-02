@@ -4,6 +4,7 @@ import type { ShopSettings } from '../types';
 import {
   SHOP_SETTINGS_KEYS,
   SHOP_SETTINGS_KEY_LIST,
+  rowsToSettings,
   settingsToRows,
 } from './settingsKeys';
 import { SEED_SETTINGS } from './seed';
@@ -62,6 +63,45 @@ test('settingsToRows produces one row per field, preserving values and types', (
       `clé inconnue dans les lignes générées : ${row.key}`,
     );
   }
+});
+
+test('settingsToRows and rowsToSettings round-trip without loss', () => {
+  const rows = settingsToRows(SEED_SETTINGS);
+  const rebuilt = rowsToSettings(rows, SEED_SETTINGS);
+  assert.deepEqual(rebuilt, SEED_SETTINGS);
+});
+
+test('rowsToSettings falls back to the given defaults for missing keys', () => {
+  const fallback: ShopSettings = { ...SEED_SETTINGS, brandName: 'Repli' };
+  const rebuilt = rowsToSettings([], fallback);
+
+  assert.equal(rebuilt.brandName, 'Repli');
+  assert.equal(rebuilt.isConfiguredForProduction, SEED_SETTINGS.isConfiguredForProduction);
+});
+
+test('rowsToSettings ignores values of the wrong type instead of coercing them', () => {
+  const fallback: ShopSettings = { ...SEED_SETTINGS, brandName: 'Repli' };
+
+  // Le type `SettingsRow` interdit déjà ces valeurs à la compilation. Ce test
+  // verrouille le comportement **à l'exécution** : la colonne `settings.value`
+  // est un jsonb, une valeur inattendue peut donc arriver de la base.
+  const hostile = [
+    { key: 'brand.name', value: 42 }, // nombre : aucun champ texte ne l'accepte
+    { key: 'deployment.productionReady', value: 'true' }, // chaîne, pas booléen
+  ] as unknown as Parameters<typeof rowsToSettings>[0];
+
+  const rebuilt = rowsToSettings(hostile, fallback);
+
+  assert.equal(rebuilt.brandName, 'Repli');
+  assert.equal(rebuilt.isConfiguredForProduction, SEED_SETTINGS.isConfiguredForProduction);
+});
+
+test('rowsToSettings preserves the boolean flag when it is a real boolean', () => {
+  const rebuilt = rowsToSettings(
+    [{ key: 'deployment.productionReady', value: false }],
+    SEED_SETTINGS,
+  );
+  assert.equal(rebuilt.isConfiguredForProduction, false);
 });
 
 test('the SQL seed no longer uses the obsolete site.* keys', () => {

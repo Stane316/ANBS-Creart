@@ -230,7 +230,9 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     (product: Product, variantId: string, quantity: number) => {
       const variant = product.variants.find((v) => v.id === variantId) || product.variants[0];
       const safeQty = Math.max(1, Math.min(50, Math.floor(quantity)));
-      const unitPrice = product.price + (variant?.priceDelta ?? 0);
+      // Une création sans prix vaut 0 dans le panier : le montant réel est
+      // confirmé avec Vina, comme le précise `depositNotice`.
+      const unitPrice = (product.price ?? 0) + (variant?.priceDelta ?? 0);
       const key = `${product.id}::${variant?.id ?? 'default'}`;
 
       persistCart((prev) => {

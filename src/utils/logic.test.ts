@@ -10,6 +10,7 @@ import {
   derivePaymentStatus,
   filterAndSortProducts,
   formatPrice,
+  PRICE_ON_REQUEST_LABEL,
   slugify,
   validateCustomRequestForm,
   validateProductForm,
@@ -20,6 +21,35 @@ test('formatPrice formats FCFA amounts cleanly with non-breaking spaces', () => 
   assert.equal(formatPrice(24000, 'FCFA'), '24\u00A0000 FCFA');
   assert.equal(formatPrice(0, 'FCFA'), '0 FCFA');
   assert.equal(formatPrice(19500.4, 'XOF'), '19\u00A0500 XOF');
+});
+
+test('formatPrice never renders a missing price as zero', () => {
+  // Une création sans prix ne doit jamais s'afficher « 0 FCFA ».
+  assert.equal(formatPrice(null, 'FCFA'), PRICE_ON_REQUEST_LABEL);
+  assert.equal(formatPrice(undefined, 'FCFA'), PRICE_ON_REQUEST_LABEL);
+  assert.equal(formatPrice(Number.NaN, 'FCFA'), PRICE_ON_REQUEST_LABEL);
+  assert.equal(formatPrice(Number.POSITIVE_INFINITY, 'FCFA'), PRICE_ON_REQUEST_LABEL);
+  // Un prix à zéro réel reste un zéro : il est distinct de l'absence de prix.
+  assert.equal(formatPrice(0, 'FCFA'), '0 FCFA');
+});
+
+test('filterAndSortProducts places price-less creations last in both directions', () => {
+  const withoutPrice = {
+    ...SEED_PRODUCTS[0],
+    id: 'sans-prix',
+    name: 'Sans prix',
+    price: null,
+  };
+  const catalog = [...SEED_PRODUCTS, withoutPrice];
+
+  for (const sort of ['prix_asc', 'prix_desc'] as const) {
+    const sorted = filterAndSortProducts(catalog, { sort });
+    assert.equal(sorted[sorted.length - 1].id, 'sans-prix', `${sort} : sans prix en dernier`);
+    assert.ok(
+      sorted.slice(0, -1).every((p) => p.price !== null),
+      `${sort} : aucun sans-prix avant la fin`,
+    );
+  }
 });
 
 test('calculateCartTotals computes unit count and subtotal accurately', () => {
@@ -68,7 +98,18 @@ test('filterAndSortProducts handles category, query, availability, archived, and
   assert.equal(search[0].id, 'prod-sac-terracotta-volants');
 
   const asc = filterAndSortProducts(SEED_PRODUCTS, { sort: 'prix_asc' });
-  assert.ok(asc[0].price <= asc[asc.length - 1].price);
+  // Les créations sans prix se placent en dernier, dans les deux sens de tri.
+  const priced = asc.filter((p) => p.price !== null);
+  assert.ok(
+    priced.every(
+      (p, i) => i === 0 || (priced[i - 1].price as number) <= (p.price as number),
+    ),
+    'les prix doivent être croissants',
+  );
+  assert.ok(
+    asc.slice(priced.length).every((p) => p.price === null),
+    'les créations sans prix doivent être en dernier',
+  );
 
   const withArchived = filterAndSortProducts(
     [

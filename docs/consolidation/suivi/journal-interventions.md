@@ -409,6 +409,66 @@ l’exécution réelle.
 **Validation humaine : obtenue** — les treize points sont validés. Une
 procédure d’application est fournie en §16 du bilan.
 
+### 26/12/2026 — Vague 4 : intégration Supabase (C-09, C-10, C-11)
+
+- **Vague :** 4
+- **Chantiers :** C-09, C-10, C-11
+- **Commit :** en cours
+- **Fichiers créés :** `src/data/supabase/` (`config.ts`, `config.test.ts`,
+  `client.ts`, `errors.ts`, `mappers.ts`, `mappers.test.ts`,
+  `repositories/catalog.ts`, `repositories/requests.ts`,
+  `repositories/settings.ts`), `src/services/connectedAdapter.ts`
+- **Fichiers modifiés :** `src/services/storageAdapter.ts`, `src/main.tsx`,
+  `src/types/index.ts`, `src/utils/logic.ts`, `src/components/layout/Footer.tsx`,
+  `src/data/settingsKeys.ts`, `.env.example`, `package.json`, `package-lock.json`
+
+**Décision architecturale**
+
+`StoreAdapter` est synchrone, Supabase ne l’est pas. Plutôt que de rendre
+l’interface asynchrone — ce qui aurait réécrit ses douze points d’appel —
+l’hydratation a lieu **une fois au démarrage** ; les lectures sont ensuite
+servies par un cache synchrone et les écritures diffusées par diff.
+
+Conséquence assumée : une écriture peut échouer après le retour de
+`saveState()`. L’erreur passe par un gestionnaire injecté plutôt que d’être
+ignorée.
+
+**Vérifications exécutées**
+
+| Contrôle | Méthode | Résultat |
+|---|---|---|
+| Typecheck | `tsc --noEmit` | **exit 0** |
+| Tests unitaires | `tsx --test` | **51/51** — 31 nouveaux |
+| Build | `vite build` | **OK** |
+| Chaîne complète | `npm run verify` | **Vert** |
+| Synchronisation du seed | `npm run seed:settings -- --check` | **Synchronisé** |
+| Audit sécurité (6 contrôles) | `grep` ciblés | **6/6 OK** |
+
+**Non vérifié**
+
+| Élément | Raison |
+|---|---|
+| Parcours lecture réel | Aucun projet Supabase accessible |
+| Parcours écriture réel | Idem |
+| RLS avec de vrais rôles | Idem |
+| Rendu de l’écran d’erreur de démarrage | Aucun navigateur |
+| Rendu de l’indicateur de mode | Idem |
+
+**Points ouverts transmis au propriétaire**
+
+1. 🔴 **RLS** — `requests_insert_own` exige `owner_id = auth.uid()` ; le
+   formulaire public échouera. Trois options documentées.
+2. 🟠 **Bundle +228 Ko** — `supabase-js` entre dans le bundle même en mode
+   démo.
+3. 🟠 **Modifications de catalogue non écrites** — aucun `upsertCreation` ;
+   le manque est signalé explicitement.
+4. 🟡 Table `carts` non exploitée.
+5. 🟡 Table `categories` non lue.
+
+**Statut : code complet, non éprouvé. Aucune suite autorisée.**
+
+---
+
 | Date | Action | Commit |
 |---|---|---|
 | 26/12/2026 | Création du programme de consolidation et de sa structure documentaire | `57824f8` |

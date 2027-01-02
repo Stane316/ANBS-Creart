@@ -53,9 +53,9 @@
 
 | ID | Chantier | Statut | Critère d’acceptation |
 |---|---|---|---|
-| **C-09** | Alignement types / schéma | À faire | Types et schéma concordants ; tests de contrat |
-| **C-10** | Client Supabase centralisé | À faire | Un seul client ; variables d’environnement ; aucune clé `service_role` |
-| **C-11** | Adaptateur connecté | À faire | Mode démo explicite ; aucun comportement ambigu |
+| **C-09** | Alignement types / schéma | **Livré (26 déc. 2026)** | `price: number \| null` ; constantes partagées ; 31 tests ajoutés |
+| **C-10** | Client Supabase centralisé | **Livré (26 déc. 2026)** | Un seul `createClient` ; mode déduit des variables ; audit 6/6 |
+| **C-11** | Adaptateur connecté | **Livré (26 déc. 2026)** | `hydrate()` ajouté ; indicateur de mode ; 2 points bloquants ouverts |
 
 ---
 
@@ -88,7 +88,7 @@
 | 1 — Assainissement | 4 | **4** |
 | 2 — Outillage | 4 | **4** |
 | 3 — Modèle de données | 1 | **0** (décidé, migrations non appliquées) |
-| 4 — Supabase | 3 | **0** |
+| 4 — Supabase | 3 | **3** |
 | 5 — Navigation, SEO, performance | 4 | **0** |
 | 6 — Structure | 4 | **0** |
 | **Total** | **20** | **8** |

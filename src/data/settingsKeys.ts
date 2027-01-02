@@ -55,3 +55,44 @@ export function settingsToRows(settings: ShopSettings): SettingsRow[] {
  */
 export const SHOP_SETTINGS_KEY_LIST: readonly string[] =
   Object.values(SHOP_SETTINGS_KEYS);
+
+/**
+ * Reconstruit un `ShopSettings` à partir des lignes de la table `settings`.
+ *
+ * Une clé absente ou de mauvais type retombe sur `fallback` plutôt que de
+ * produire une valeur `undefined` qui casserait l'affichage. C'est volontaire :
+ * un réglage manquant doit dégrader l'interface, pas la faire planter.
+ */
+export function rowsToSettings(
+  rows: readonly SettingsRow[],
+  fallback: ShopSettings,
+): ShopSettings {
+  const byKey = new Map(rows.map((row) => [row.key, row.value]));
+
+  const readString = (
+    field: Exclude<keyof ShopSettings, 'isConfiguredForProduction'>,
+  ): string => {
+    const value = byKey.get(SHOP_SETTINGS_KEYS[field]);
+    return typeof value === 'string' ? value : fallback[field];
+  };
+
+  const rawFlag = byKey.get(SHOP_SETTINGS_KEYS.isConfiguredForProduction);
+
+  return {
+    brandName: readString('brandName'),
+    artisanName: readString('artisanName'),
+    currencyCode: readString('currencyCode'),
+    currencyLabel: readString('currencyLabel'),
+    whatsappPhone: readString('whatsappPhone'),
+    whatsappDisplay: readString('whatsappDisplay'),
+    instagramHandle: readString('instagramHandle'),
+    locationLabel: readString('locationLabel'),
+    deliveryZones: readString('deliveryZones'),
+    depositNotice: readString('depositNotice'),
+    leadTimeNotice: readString('leadTimeNotice'),
+    isConfiguredForProduction:
+      typeof rawFlag === 'boolean'
+        ? rawFlag
+        : fallback.isConfiguredForProduction,
+  };
+}

@@ -123,8 +123,10 @@ export const Footer: React.FC = () => {
         <div className="pt-6 border-t border-parchment/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-parchment/60">
           <p>© {new Date().getFullYear()} {settings.brandName}. Tous droits réservés.</p>
           <p>
-            Photographies réelles des créations de {settings.artisanName} · Sauvegarde locale en
-            mode démonstration.
+            Photographies réelles des créations de {settings.artisanName} ·{' '}
+            {state.mode === 'connected'
+              ? 'Données en direct depuis la base de l’atelier.'
+              : 'Mode démonstration — données fictives, sauvegarde locale.'}
           </p>
         </div>
       </div>

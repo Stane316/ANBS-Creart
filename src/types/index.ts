@@ -24,8 +24,17 @@ export interface Product {
   categoryId: CategoryId;
   shortDescription: string;
   description: string;
-  /** Indicative price in configured currency (FCFA by default) */
-  price: number;
+  /**
+   * Indicative price in configured currency (FCFA by default).
+   *
+   * `null` lorsque le prix n'est pas encore fixé — Q-102 reste ouverte et
+   * la colonne SQL `creations.price_cfa` est nullable. Exception n°2 de
+   * l'ADR-001.
+   *
+   * Affichage : voir `formatPrice`. Une création sans prix s'affiche
+   * « Prix sur demande », jamais « 0 FCFA ».
+   */
+  price: number | null;
   priceNote?: string;
   availability: AvailabilityStatus;
   publicationStatus: ProductPublicationStatus;
@@ -129,7 +138,16 @@ export interface StoreState {
   requests: AtelierRequest[];
   settings: ShopSettings;
   categories: Category[];
-  mode: 'demo';
+  /**
+   * Origine des données.
+   *
+   * `'demo'` : contenu fictif servi depuis le seed local.
+   * `'connected'` : contenu réel servi depuis Supabase.
+   *
+   * La distinction doit rester visible dans l'interface : un visiteur ne
+   * doit jamais confondre des données de démonstration avec du contenu réel.
+   */
+  mode: 'demo' | 'connected';
   lastSavedAt: string;
 }
 

@@ -14,6 +14,9 @@ coverage/
 # Artefacts d'outils de génération
 .aistudio/
 
+# Sauvegardes de base créées par scripts/apply-migrations.sh
+backup-*.sql
+
 # Système
 .DS_Store
 *.log

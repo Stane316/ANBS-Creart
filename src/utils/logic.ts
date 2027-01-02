@@ -30,8 +30,23 @@ export const PAYMENT_STATUS_LABELS: Record<PaymentStatus, string> = {
   solde: 'Soldé',
 };
 
-export function formatPrice(amount: number, currencyLabel = 'FCFA'): string {
-  const safeAmount = Number.isFinite(amount) ? Math.round(amount) : 0;
+/** Libellé affiché lorsqu'aucun prix n'est fixé. Jamais « 0 FCFA ». */
+export const PRICE_ON_REQUEST_LABEL = 'Prix sur demande';
+
+/**
+ * Formate un montant en francs CFA avec des espaces insécables.
+ *
+ * `null`, `undefined` ou une valeur non finie renvoient « Prix sur demande » :
+ * afficher « 0 FCFA » pour une création sans prix serait faux.
+ */
+export function formatPrice(
+  amount: number | null | undefined,
+  currencyLabel = 'FCFA',
+): string {
+  if (amount === null || amount === undefined || !Number.isFinite(amount)) {
+    return PRICE_ON_REQUEST_LABEL;
+  }
+  const safeAmount = Math.round(amount);
   const formatted = safeAmount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
   return `${formatted} ${currencyLabel}`;
 }
@@ -109,8 +124,14 @@ export function filterAndSortProducts(
 
   const sorted = [...filtered];
   sorted.sort((a, b) => {
-    if (sort === 'prix_asc') return a.price - b.price;
-    if (sort === 'prix_desc') return b.price - a.price;
+    if (sort === 'prix_asc' || sort === 'prix_desc') {
+      // Une création sans prix se place toujours en dernier, dans les deux
+      // sens de tri. `null - 5` vaudrait -5 : le tri serait faux.
+      if (a.price === null && b.price === null) return 0;
+      if (a.price === null) return 1;
+      if (b.price === null) return -1;
+      return sort === 'prix_asc' ? a.price - b.price : b.price - a.price;
+    }
     if (sort === 'nom') return a.name.localeCompare(b.name, 'fr');
     if (a.featured !== b.featured) return a.featured ? -1 : 1;
     return b.updatedAt.localeCompare(a.updatedAt);

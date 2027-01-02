@@ -1,4 +1,9 @@
 import { createSeedState } from '../data/seed';
+import { resolveDataMode } from '../data/supabase/config';
+import {
+  ConnectedAdapter,
+  type ConnectedAdapterOptions,
+} from './connectedAdapter';
 import type { CartItem, StoreState } from '../types';
 
 const STORE_KEY = 'anbs_creart_store_v3';
@@ -10,8 +15,26 @@ const ADMIN_SESSION_KEY = 'anbs_creart_admin_demo_v1';
  * de démonstration par un backend (Firestore, API REST, Cloud SQL)
  * sans réécrire les composants de l'interface.
  */
+export type AdapterMode = 'demo' | 'connected';
+
 export interface StoreAdapter {
-  readonly mode: 'demo';
+  /**
+   * Mode de fonctionnement effectif.
+   *
+   * Déduit de l'environnement, jamais choisi par l'utilisateur. Le mode démo
+   * doit rester **explicitement identifiable** dans l'interface.
+   */
+  readonly mode: AdapterMode;
+
+  /**
+   * Charge l'état initial.
+   *
+   * Doit être attendu **avant le premier rendu** : `loadState()` est
+   * synchrone et renvoie un état vide si l'hydratation n'a pas eu lieu.
+   * En mode démo, cette méthode est une no-op résolue.
+   */
+  hydrate(): Promise<void>;
+
   loadState(): StoreState;
   saveState(state: StoreState): void;
   resetState(): StoreState;
@@ -23,6 +46,14 @@ export interface StoreAdapter {
 
 class LocalDemoAdapter implements StoreAdapter {
   readonly mode = 'demo' as const;
+
+  /**
+   * No-op : l'état démo est lu depuis `localStorage` de façon synchrone dans
+   * `loadState()`. La méthode existe pour respecter l'interface commune.
+   */
+  async hydrate(): Promise<void> {
+    // Rien à charger : `loadState()` lit `localStorage` à la demande.
+  }
 
   loadState(): StoreState {
     try {
@@ -144,4 +175,31 @@ class LocalDemoAdapter implements StoreAdapter {
   }
 }
 
-export const storeAdapter: StoreAdapter = new LocalDemoAdapter();
+/**
+ * Crée l'adaptateur correspondant au mode de l'environnement.
+ *
+ * Le mode est **déduit**, jamais choisi par l'utilisateur : si
+ * `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY` sont renseignées,
+ * l'application est connectée ; sinon elle est en démonstration.
+ *
+ * Il n'existe aucun troisième état et aucun moyen de basculer manuellement.
+ * C'est volontaire : un comportement ambigu entre démo et connecté est plus
+ * dangereux qu'une bascule impossible.
+ */
+export function createStoreAdapter(
+  options?: ConnectedAdapterOptions,
+): StoreAdapter {
+  if (resolveDataMode() === 'connected') {
+    return new ConnectedAdapter(options);
+  }
+  return new LocalDemoAdapter();
+}
+
+/**
+ * Adaptateur unique de l'application.
+ *
+ * Créé au chargement du module, donc **une seule fois**. `StoreContext` et
+ * tout autre consommateur importent cette instance — jamais ils ne créent
+ * leur propre adaptateur.
+ */
+export const storeAdapter: StoreAdapter = createStoreAdapter();
