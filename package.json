@@ -12,7 +12,8 @@
     "lint": "tsc --noEmit",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test \"src/**/*.test.ts\"",
-    "verify": "npm run typecheck && npm test && npm run build"
+    "seed:settings": "tsx scripts/generate-settings-seed.ts",
+    "verify": "npm run typecheck && npm test && npm run seed:settings -- --check && npm run build"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",

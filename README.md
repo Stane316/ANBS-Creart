@@ -46,7 +46,8 @@ Les deux commandes ont été exécutées avec succès.
 | `npm run preview` | Sert le build de production |
 | `npm run typecheck` | Vérifie les types avec `tsc --noEmit` |
 | `npm test` | Exécute les tests unitaires |
-| `npm run verify` | Typecheck, puis tests, puis build |
+| `npm run seed:settings` | Régénère le bloc `settings` du seed SQL |
+| `npm run verify` | Typecheck, tests, contrôle du seed, build |
 | `npm run clean` | Supprime `dist/` |
 
 ### Tests

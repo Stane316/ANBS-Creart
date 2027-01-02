@@ -336,6 +336,79 @@ colonnes sensibles sans vérifier qui pouvait les lire.
 **Validation humaine : demandée** — 13 points en §13 du bilan, chacun avec une
 recommandation.
 
+---
+
+### 26/12/2026 — Vague 3 : application des décisions validées
+
+- **Vague :** 3
+- **Chantier :** C-08
+- **Commit :** `à compléter après commit`
+- **Fichiers modifiés :** 10 — 5 créations, 5 modifications
+
+**Les treize points ont été validés par le propriétaire, sans exception.**
+
+**Créations**
+
+| Fichier | Contenu |
+|---|---|
+| `supabase/migrations/0006_cart_items_snapshots.sql` | Point 3 — instantanés du panier |
+| `supabase/migrations/0007_request_constraints.sql` | Points 4 et 5 — machine à états et finances |
+| `src/data/settingsKeys.ts` | Point 12 — douze clés, source unique de vérité |
+| `scripts/generate-settings-seed.ts` | Génération du SQL depuis la constante |
+| `src/data/settingsKeys.test.ts` | 4 tests de verrouillage |
+
+**Modifications**
+
+| Fichier | Changement |
+|---|---|
+| `supabase/seed.sql` | Bloc settings régénéré — douze clés, quatre obsolètes supprimées |
+| `package.json` | Script `seed:settings` ; intégré à `verify` |
+| `docs/consolidation/vagues/vague-03-modele-donnees.md` | Version 2.1 — §7.4 à §7.6, §14 décisions, §16 procédure |
+| `docs/consolidation/suivi/backlog-consolidation.md` | C-08 → Décidé |
+| `docs/consolidation/README.md` | Vague 3 → Décidé |
+
+**Point 12 — la dérive est rendue impossible**
+
+| Mécanisme | Effet |
+|---|---|
+| `satisfies Record<keyof ShopSettings, string>` | Un champ ajouté sans clé fait échouer `tsc --noEmit` |
+| `npm run seed:settings -- --check` | Un seed désynchronisé fait échouer `npm run verify` |
+| Test sur les clés obsolètes | `site.name`, `site.currency`, `site.locale`, `demo.mode` ne peuvent pas revenir |
+
+**Bug trouvé et corrigé pendant l’exécution**
+
+Le générateur produisait un point-virgule **avant** `on conflict`, ce qui
+coupait l’instruction `INSERT` en deux. `pglast` l’a détecté :
+
+```text
+ERREUR supabase/seed.sql: syntax error at or near "on", at index 3450
+```
+
+Sans le parseur officiel, ce défaut serait passé inaperçu jusqu’à
+l’exécution réelle.
+
+**Vérifications exécutées**
+
+| Vérification | Méthode | Résultat |
+|---|---|---|
+| Syntaxe des 8 fichiers SQL | `pglast` v8.9 | **8/8 sans erreur** |
+| Références de `0006` et `0007` | Script sur le schéma | **Aucune inexistante** |
+| Synchronisation du seed | `npm run seed:settings -- --check` | **Synchronisé** |
+| Tests unitaires | `npm test` | **18/18** — 4 nouveaux |
+| Chaîne complète | `npm run verify` | **Vert** |
+
+**Non vérifié**
+
+| Élément | Raison |
+|---|---|
+| **Exécution des migrations `0003` à `0007`** | Aucun serveur PostgreSQL disponible |
+| Contrainte `?&` sur des données réelles | Idem |
+| Effet du `revoke` colonne sur le client | Idem |
+| Déclencheur `handle_new_user` | Idem |
+
+**Validation humaine : obtenue** — les treize points sont validés. Une
+procédure d’application est fournie en §16 du bilan.
+
 | Date | Action | Commit |
 |---|---|---|
 | 26/12/2026 | Création du programme de consolidation et de sa structure documentaire | `57824f8` |

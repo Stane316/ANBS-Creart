@@ -315,6 +315,55 @@ Comportement voulu.
 
 ---
 
+### 7.4 `0006_cart_items_snapshots.sql` — 8 instructions — POINT 3, OPTION A
+
+| § | Contenu |
+|---|---|
+| 1 | 3 colonnes ajoutées, nullable |
+| 2 | Remplissage depuis `creations`, `variants`, `media` |
+| 3 | `creation_name_snapshot` passé en `not null` |
+| 4 | Requête de contrôle |
+
+Aligné sur `request_items`, qui porte déjà `creation_name_snapshot` et
+`variant_label_snapshot`. Les deux autres colonnes restent **nullables** : une
+création peut n’avoir ni variante ni média.
+
+### 7.5 `0007_request_constraints.sql` — 4 instructions — POINTS 4 ET 5
+
+| § | Contenu |
+|---|---|
+| 1 | Politique `requests_update_own` recréée avec `with check` sur la valeur cible |
+| 2 | Contrainte `requests_financial_structure` sur le jsonb |
+| 3 | Requêtes de contrôle |
+
+**Résidu assumé sur le point 4 :** la cliente peut repasser de
+`en_discussion` à `nouvelle` — une régression d’un état. Le corriger
+exigerait un déclencheur pour comparer l’ancienne et la nouvelle valeur.
+Disproportionné : aucun état terminal n’est atteignable par cette voie, et la
+cliente n’agit que sur sa propre demande.
+
+**Détail de la contrainte financière :** l’opérateur `?&` exige que les quatre
+clés soient **présentes** dès qu’une donnée existe. Sans lui, `jsonb_typeof`
+renverrait `NULL` sur une clé absente — et un `CHECK` passe sur `NULL`. La
+contrainte serait contournable par simple omission.
+
+### 7.6 Ordre d’application
+
+| # | Migration | Nature | Risque |
+|---|---|---|---|
+| 1 | `0003` | Additive | Nul |
+| 2 | `0004` | Recrée deux types | **Élevé** — hors transaction |
+| 3 | `0005` | Droits | Moyen — modifie l’authentification |
+| 4 | `0006` | Additive + remplissage | Faible |
+| 5 | `0007` | Contraintes + politique | Faible |
+
+**L’ordre est imposé par les dépendances**, pas choisi :
+`0005` §2 révoque des colonnes créées par `0003` ; `0007` §1 recrée une
+politique créée par `0002` et corrigée par `0004` ; `0007` §2 contraint une
+colonne créée par `0003`.
+
+---
+
 ## 8. Inventaire des contraintes
 
 | Migration | `check` | `unique` | `not null` | `primary key` | `references` |
@@ -854,21 +903,45 @@ Pourquoi :
 
 ## 14. Synthèse des recommandations
 
-| # | Point | Recommandation | Effort | Risque |
+| # | Point | Décision du propriétaire | Réalisé par | État |
 |---|---|---|---|---|
-| 1 | Appliquer les migrations | **`0003` → `0004` → `0005`, sauvegarde avant `0004`** | Moyen | **Élevé** |
-| 2 | Remplissage disponibilité | **Accepter ; supprimer les booléens en vague 4** | Nul | Faible |
-| 3 | `CartItem` 3 champs | **Option A — instantanés** | Faible | Faible |
-| 4 | Machine à états | **Option A — `with check` sur la cliente** | Faible | Faible |
-| 5 | `financial` jsonb | **Option B — `CHECK` structure + arithmétique** | Moyen | Faible |
-| 6 | `category_id` sans cascade | **Ne rien changer, documenter** | Nul | Nul |
-| 7 | Taxonomie du seed | **Reporter à Q-101 (vague 4)** | Nul | Nul |
-| 8 | `price` nullable en TS | **Appliquer en vague 4, pas maintenant** | Moyen | Moyen |
-| 9 | `request_items` sans écriture | **Valider et appliquer `0005` §1** | Nul | Faible |
-| 10 | Notes internes exposées | **Valider et appliquer `0005` §2** | Nul | Faible |
-| 11 | Aucun profil créé | **Valider et appliquer `0005` §3, en dernier** | Nul | **Moyen** |
-| 12 | Douze clés de réglage | **Constante TypeScript + seed** | Faible | Faible |
-| 13 | `requests` sans `deleted_at` | **Ne rien changer** | Nul | Nul |
+| 1 | Appliquer les migrations | **`0003` → `0004` → `0005` → `0006` → `0007`, sauvegarde avant `0004`** | Procédure — §16 | **En attente d’exécution** |
+| 2 | Remplissage disponibilité | Accepter ; supprimer les booléens en vague 4 | — | Reporté |
+| 3 | `CartItem` 3 champs | **Option A — instantanés** | `0006` | **Écrit** |
+| 4 | Machine à états | **Option A — `with check` sur la cliente** | `0007` §1 | **Écrit** |
+| 5 | `financial` jsonb | **Option B — `CHECK` structure + arithmétique** | `0007` §2 | **Écrit** |
+| 6 | `category_id` sans cascade | Ne rien changer, documenter | — | Clos |
+| 7 | Taxonomie du seed | Reporter à Q-101 (vague 4) | — | Reporté |
+| 8 | `price` nullable en TS | Appliquer en vague 4, pas maintenant | — | Reporté |
+| 9 | `request_items` sans écriture | Valider et appliquer | `0005` §1 | **Écrit** |
+| 10 | Notes internes exposées | Valider et appliquer | `0005` §2 | **Écrit** |
+| 11 | Aucun profil créé | Valider et appliquer, en dernier | `0005` §3 | **Écrit** |
+| 12 | Douze clés de réglage | **Constante TypeScript + seed généré** | `src/data/settingsKeys.ts` | **Réalisé** |
+| 13 | `requests` sans `deleted_at` | Ne rien changer | — | Clos |
+
+**Toutes les recommandations ont été validées par le propriétaire le
+26 décembre 2026**, sans exception.
+
+### Point 12 — réalisé en détail
+
+| Livrable | Contenu |
+|---|---|
+| `src/data/settingsKeys.ts` | `SHOP_SETTINGS_KEYS` — douze clés, `satisfies Record<keyof ShopSettings, string>` |
+| `scripts/generate-settings-seed.ts` | Génère le bloc SQL depuis la constante |
+| `npm run seed:settings` | Affiche le SQL |
+| `npm run seed:settings -- --check` | Vérifie que `seed.sql` est synchronisé |
+| `supabase/seed.sql` | Bloc régénéré, douze clés, balisé |
+| `src/data/settingsKeys.test.ts` | 4 tests — couverture, unicité, types, absence des clés obsolètes |
+
+**Le `satisfies` rend la dérive impossible à la compilation** : ajouter un
+champ à `ShopSettings` sans l’ajouter à `SHOP_SETTINGS_KEYS` fait échouer
+`tsc --noEmit`.
+
+**Les quatre clés obsolètes sont supprimées du seed** : `site.name`,
+`site.currency`, `site.locale`, `demo.mode`. Un test les verrouille.
+
+**Le contrôle de synchronisation est intégré à `npm run verify`** — un seed
+désynchronisé fait échouer la chaîne.
 
 **Trois points n’appellent aucun changement** (6, 7, 13).
 **Trois sont déjà corrigés et n’attendent que la validation** (9, 10, 11).
@@ -886,11 +959,107 @@ Pourquoi :
 | Cartographie | **Produite** — §4 |
 | Correspondance TS ↔ SQL | **Produite et vérifiée** — §5, 66 champs |
 | Divergences | **15 résolues** — §6 |
-| Migrations `0003`, `0004`, `0005` | **Écrites, non appliquées** |
+| Migrations `0003` à `0007` | **Écrites, non appliquées** — procédure en §16 |
 | Défaut `seed.sql` | **Corrigé par 0003** |
 | Contraintes | **Inventoriées** — §8 |
 | Machine à états | **Définie** — §9 |
 | Finances | **Modélisées, droits définis** — §10 |
 | RLS | **33 politiques, 3 défauts corrigés** — §11 |
-| **Validation humaine** | **Requise — 13 points en §13** |
-| **Passage à la vague 4** | **Non autorisé** |
+| **Validation humaine** | **Obtenue** — 13 points validés le 26/12/2026 |
+| **Exécution des migrations** | **En attente** — procédure en §16 |
+| **Passage à la vague 4** | **Non autorisé** — attente d’une autorisation explicite |
+
+---
+
+## 16. Procédure d’application des migrations
+
+> **Aucune migration n’a été exécutée par l’agent.** Aucun serveur PostgreSQL
+> n’était disponible dans l’environnement de travail. La procédure ci-dessous
+> est fournie pour être exécutée par le propriétaire ou son administrateur.
+
+### 16.1 Prérequis
+
+| # | Prérequis | Pourquoi |
+|---|---|---|
+| 1 | **Sauvegarde complète de la base** | `0004` recrée deux types énumérés — opération destructive |
+| 2 | Fenêtre de maintenance | `0004` ne peut pas s’exécuter en transaction |
+| 3 | Aucun client en écriture pendant `0004` | Les colonnes `kind` et `status` changent de type |
+| 4 | `psql` accessible, ou le runner Supabase CLI | Exécution |
+
+### 16.2 Ordre imposé
+
+| # | Fichier | Mode | Remarque |
+|---|---|---|---|
+| 1 | `0003_align_frontend_model.sql` | Transaction possible | Additive |
+| 2 | `0004_replace_request_enums.sql` | **HORS transaction** | `create type` interdit en transaction |
+| 3 | `0005_rls_hardening.sql` | Transaction possible | Modifie l’authentification |
+| 4 | `0006_cart_items_snapshots.sql` | Transaction possible | Remplissage |
+| 5 | `0007_request_constraints.sql` | Transaction possible | Contraintes |
+
+### 16.3 Commandes
+
+```bash
+# 1. Additive — sans risque
+psql "$DATABASE_URL" -f supabase/migrations/0003_align_frontend_model.sql
+
+# 2. SAUVEGARDER ICI, puis appliquer SANS transaction
+pg_dump "$DATABASE_URL" > backup-avant-0004.sql
+psql "$DATABASE_URL" -f supabase/migrations/0004_replace_request_enums.sql
+
+# 3 à 5. Droits, instantanés, contraintes
+psql "$DATABASE_URL" -f supabase/migrations/0005_rls_hardening.sql
+psql "$DATABASE_URL" -f supabase/migrations/0006_cart_items_snapshots.sql
+psql "$DATABASE_URL" -f supabase/migrations/0007_request_constraints.sql
+
+# 6. Données de démonstration
+psql "$DATABASE_URL" -f supabase/seed.sql
+```
+
+> **Ne jamais utiliser `-1` ni `--single-transaction` pour `0004`.**
+
+### 16.4 Contrôles post-application
+
+Chaque migration contient ses propres requêtes de contrôle en dernière
+section. Les trois essentielles :
+
+```sql
+-- 33 politiques attendues, request_items passe de 2 à 5
+select tablename, count(*) from pg_policies
+ where schemaname = 'public' group by tablename order by tablename;
+
+-- Aucune ligne pour 'anon' ni 'authenticated'
+select grantee from information_schema.role_column_grants
+ where table_name = 'requests'
+   and column_name in ('internal_notes', 'financial');
+
+-- Les nouvelles contraintes sont présentes
+select conname from pg_constraint
+ where conrelid in ('requests'::regclass, 'creations'::regclass, 'cart_items'::regclass)
+ order by conname;
+```
+
+### 16.5 Si une étape échoue
+
+| Étape | Conséquence | Retour |
+|---|---|---|
+| `0003` | Rien n’a changé (additive) | Restaurer la sauvegarde ou ignorer |
+| `0004` | **Schéma partiellement converti** | **Restaurer la sauvegarde** — c’est la seule issue propre |
+| `0005` | Droits partiellement appliqués | Restaurer la sauvegarde |
+| `0006` | Colonnes ajoutées, remplissage partiel | Restaurer la sauvegarde |
+| `0007` | Contrainte refusée si une ligne viole la règle | Corriger la ligne, puis réappliquer |
+
+**La sauvegarde prise avant `0004` est le seul point de retour fiable.**
+
+---
+
+## 17. Prochaine vague
+
+**Vague 4 — Connexion Supabase (C-09, C-10, C-11).**
+
+> **Bloquée par deux conditions :**
+>
+> 1. Les migrations `0003` à `0007` doivent être **appliquées** (§16).
+> 2. Une **autorisation explicite** du propriétaire est requise.
+>
+> La vague 4 devra aussi respecter : mode démo identifiable, et **jamais de
+> clé secrète côté client**.

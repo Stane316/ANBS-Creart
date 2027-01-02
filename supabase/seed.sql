@@ -50,10 +50,23 @@ where c.is_illustrative = true;
 -- Paramètres de démonstration
 -- ---------------------------------------------------------------------------
 
+-- >>> settings : début du bloc généré
+-- Généré par `npm run seed:settings`. Ne pas éditer à la main.
+
 insert into settings (key, value)
 values
-  ('site.name', '"ANBS'' Créart"'),
-  ('site.currency', '"XOF"'),
-  ('site.locale', '"fr-BJ"'),
-  ('demo.mode', 'true')
+  ('brand.name', '"ANBS’ Créart"'),
+  ('brand.artisan', '"Vina"'),
+  ('currency.code', '"XOF"'),
+  ('currency.label', '"FCFA"'),
+  ('whatsapp.phone', '"2290162108953"'),
+  ('whatsapp.display', '"+229 01 62 10 89 53"'),
+  ('social.instagram', '"@anbs.creart"'),
+  ('location.label', '"Porto-Novo, Bénin · Afrique de l’Ouest"'),
+  ('delivery.zones', '"Retrait sur rendez-vous à Porto-Novo et livraison possible vers Sèmè-Podji, Abomey-Calavi, Cotonou et l’Afrique de l’Ouest. Les modalités exactes sont confirmées ensemble sur WhatsApp."'),
+  ('notice.deposit', '"Les tarifs affichés sont indicatifs. Les conditions d’acompte et de règlement sont confirmées directement avec Vina avant lancement. Aucun débit en ligne n’a lieu sur ce site."'),
+  ('notice.leadTime', '"Chaque création est façonnée à la main selon le carnet d’atelier. Un délai précis est annoncé lors de la validation de votre commande."'),
+  ('deployment.productionReady', 'true')
 on conflict (key) do update set value = excluded.value;
+
+-- <<< settings : fin du bloc généré
