@@ -342,7 +342,7 @@ recommandation.
 
 - **Vague :** 3
 - **Chantier :** C-08
-- **Commit :** `à compléter après commit`
+- **Commit :** `b40993a`
 - **Fichiers modifiés :** 10 — 5 créations, 5 modifications
 
 **Les treize points ont été validés par le propriétaire, sans exception.**
